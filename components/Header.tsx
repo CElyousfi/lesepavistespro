@@ -28,17 +28,17 @@ const Header = () => {
 
             {/* Desktop Navigation */}
             <nav className="hidden lg:flex items-center gap-1">
-              <Link href="/epaviste" className="px-3 py-2 text-[0.9375rem] font-medium text-brand-navy hover:text-brand-red">
+              <Link href="/epaviste" className="px-2 xl:px-3 py-2 whitespace-nowrap text-[0.9375rem] font-medium text-brand-navy hover:text-brand-red">
                 Enlèvement
               </Link>
-              <Link href="/rachat-voiture" className="px-3 py-2 text-[0.9375rem] font-medium text-brand-navy hover:text-brand-red">
+              <Link href="/rachat-voiture" className="px-2 xl:px-3 py-2 whitespace-nowrap text-[0.9375rem] font-medium text-brand-navy hover:text-brand-red">
                 Rachat
               </Link>
               {/* Île-de-France dropdown — CSS hover/focus, links are in the HTML */}
               <div className="relative group">
                 <Link
                   href="/epaviste/ile-de-france"
-                  className="inline-flex items-center gap-1 px-3 py-2 text-[0.9375rem] font-medium text-brand-navy hover:text-brand-red"
+                  className="inline-flex items-center gap-1 px-2 xl:px-3 py-2 whitespace-nowrap text-[0.9375rem] font-medium text-brand-navy hover:text-brand-red"
                   aria-haspopup="true"
                 >
                   Île-de-France <CaretDown size={12} weight="bold" />
@@ -65,25 +65,26 @@ const Header = () => {
                 </div>
               </div>
               {/* S3.3: the Paris hub gets its own top-level entry on every page */}
-              <Link href="/epaviste/paris-75" title="Épaviste Paris" className="px-3 py-2 text-[0.9375rem] font-medium text-brand-navy hover:text-brand-red">
+              <Link href="/epaviste/paris-75" title="Épaviste Paris" className="px-2 xl:px-3 py-2 whitespace-nowrap text-[0.9375rem] font-medium text-brand-navy hover:text-brand-red">
                 Paris
               </Link>
-              <Link href="/blog" className="px-3 py-2 text-[0.9375rem] font-medium text-brand-navy hover:text-brand-red">
+              <Link href="/blog" className="px-2 xl:px-3 py-2 whitespace-nowrap text-[0.9375rem] font-medium text-brand-navy hover:text-brand-red">
                 Conseils
               </Link>
-              <Link href="/faq" className="px-3 py-2 text-[0.9375rem] font-medium text-brand-navy hover:text-brand-red">
+              <Link href="/faq" className="px-2 xl:px-3 py-2 whitespace-nowrap text-[0.9375rem] font-medium text-brand-navy hover:text-brand-red">
                 FAQ
               </Link>
             </nav>
 
             {/* CTA Buttons */}
             <div className="hidden lg:flex items-center gap-3">
-              <a href="tel:+33602427345" onClick={() => trackCallClick('header')} className="text-[0.9375rem] font-bold text-brand-navy hover:text-brand-red whitespace-nowrap">
+              <a href="tel:+33602427345" onClick={() => trackCallClick('header')} className="hidden xl:inline text-[0.9375rem] font-bold text-brand-navy hover:text-brand-red whitespace-nowrap">
                 06 02 42 73 45
               </a>
               <Button
                 variant="primary"
                 size="sm"
+                className="whitespace-nowrap"
                 onClick={() => {
                   const formSection = document.querySelector('section:has(form)');
                   if (formSection) {
