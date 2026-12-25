@@ -212,7 +212,8 @@ a.text-brand-gold {
 @media (min-width: 1024px) {
   .container > .max-w-4xl.mx-auto,
   .container > .max-w-3xl.mx-auto { margin-left: 0; }
-  section:not(.hero-photo) > .container > .max-w-4xl.mx-auto.text-center { margin-left: auto; }
+  section:not(.hero-photo) > .container > .max-w-4xl.mx-auto.text-center,
+  section:not(.hero-photo) > .container > .max-w-3xl.mx-auto.text-center { margin-left: auto; }
 }
 
 /* Licence plate: how a department is written on every French car. */
