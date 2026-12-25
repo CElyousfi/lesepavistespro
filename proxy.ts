@@ -33,7 +33,7 @@ export function proxy(req: NextRequest) {
 
   // Vercel preview deployments have no www host: redirecting them makes the
   // preview unreachable. Production (VERCEL_ENV=production) is unaffected.
-  if (process.env.VERCEL_ENV === 'preview') return NextResponse.next();
+  if (process.env.VERCEL_ENV === 'preview' && hostname.endsWith('.vercel.app')) return NextResponse.next();
 
   // 1. Domain consolidation: .com → .fr
   let host = hostname.includes('lesepavistespro.com') ? 'www.lesepavistespro.fr' : hostname;
