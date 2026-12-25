@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { HeroMedia } from '@/components/Photo';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import FloatingWhatsApp from '@/components/FloatingWhatsApp';
@@ -84,7 +85,8 @@ export default function ContactPage() {
 
             <main className="bg-white min-h-screen">
                 {/* Hero Section */}
-                <section className="relative bg-white overflow-hidden pt-32 pb-20">
+                <section className="hero-photo hero-photo--short">
+        <HeroMedia name="cles" />
 
                     <div className="container mx-auto px-4 relative z-10 text-center">
                         <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-navy/[0.05] border border-brand-navy/[0.08] text-sm font-medium text-brand-navy/70 mb-8">
@@ -111,8 +113,8 @@ export default function ContactPage() {
                                 </h2>
 
                                 <div className="space-y-4">
-                                    <div className="flex items-start gap-5 p-6 bg-white rounded-2xl border border-neutral-200 hover:border-brand-red/20 hover:shadow-md transition-all">
-                                        <div className="w-11 h-11 rounded-xl bg-brand-red/10 flex items-center justify-center shrink-0">
+                                    <div className="flex items-start gap-5 p-6 bg-white rounded-2xl border border-neutral-200 hover:border-brand-red/20 transition-all">
+                                        <div className="icon-bare flex shrink-0">
                                             <Phone size={20} weight="bold" className="text-brand-red" />
                                         </div>
                                         <div>
@@ -124,7 +126,7 @@ export default function ContactPage() {
                                         </div>
                                     </div>
 
-                                    <div className="flex items-start gap-5 p-6 bg-white rounded-2xl border border-neutral-200 hover:border-whatsapp/20 hover:shadow-md transition-all">
+                                    <div className="flex items-start gap-5 p-6 bg-white rounded-2xl border border-neutral-200 hover:border-whatsapp/20 transition-all">
                                         <div className="w-11 h-11 rounded-xl bg-whatsapp/10 flex items-center justify-center shrink-0">
                                             <WhatsappLogo size={20} weight="fill" className="text-whatsapp" />
                                         </div>
@@ -142,7 +144,7 @@ export default function ContactPage() {
                                         </div>
                                     </div>
 
-                                    <div className="flex items-start gap-5 p-6 bg-white rounded-2xl border border-neutral-200 hover:border-brand-red/20 hover:shadow-md transition-all">
+                                    <div className="flex items-start gap-5 p-6 bg-white rounded-2xl border border-neutral-200 hover:border-brand-red/20 transition-all">
                                         <div className="w-11 h-11 rounded-xl bg-neutral-100 flex items-center justify-center shrink-0">
                                             <EnvelopeSimple size={20} weight="bold" className="text-neutral-500" />
                                         </div>
@@ -155,8 +157,8 @@ export default function ContactPage() {
                                         </div>
                                     </div>
 
-                                    <div className="flex items-start gap-5 p-6 bg-white rounded-2xl border border-neutral-200 hover:border-brand-gold/20 hover:shadow-md transition-all">
-                                        <div className="w-11 h-11 rounded-xl bg-brand-gold/10 flex items-center justify-center shrink-0">
+                                    <div className="flex items-start gap-5 p-6 bg-white rounded-2xl border border-neutral-200 hover:border-brand-gold/20 transition-all">
+                                        <div className="icon-bare flex shrink-0">
                                             <Clock size={20} weight="bold" className="text-brand-gold" />
                                         </div>
                                         <div>
@@ -165,11 +167,11 @@ export default function ContactPage() {
                                                 #business schema (00:00–23:59) and the hero claim 24h/24, 7j/7;
                                                 this block used to say 08h–20h / 09h–19h, which contradicted it. */}
                                             <ul className="space-y-1">
-                                                <li className="flex justify-between w-full min-w-[200px] text-neutral-500 text-sm">
+                                                <li className="flex justify-between gap-4 w-full min-w-[200px] text-neutral-500 text-sm">
                                                     <span>Lundi - Dimanche</span>
                                                     <span className="font-semibold text-brand-navy">24h/24</span>
                                                 </li>
-                                                <li className="flex justify-between w-full min-w-[200px] text-neutral-500 text-sm">
+                                                <li className="flex justify-between gap-4 w-full min-w-[200px] text-neutral-500 text-sm">
                                                     <span>{NAP.streetAddress ? 'Adresse' : 'Zone principale'}</span>
                                                     <span className="font-semibold text-brand-navy">{NAP.streetAddress ? `${NAP.streetAddress}, ${NAP.postalCode} ${NAP.addressLocality}` : NAP.serviceArea}</span>
                                                 </li>

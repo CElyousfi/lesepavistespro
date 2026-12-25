@@ -44,7 +44,7 @@ export default function IdfExtraContent({
       <section className="py-16 sm:py-24 bg-brand-surface">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
-            <span className={`${cls.text} font-semibold tracking-wider uppercase text-sm mb-4 block`}>
+            <span className={`${cls.text} font-semibold text-sm mb-4 block`}>
               Expertise locale
             </span>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-brand-navy mb-6 leading-tight tracking-tight">
@@ -101,7 +101,7 @@ export default function IdfExtraContent({
       <section className="py-16 sm:py-24 bg-white border-y border-neutral-200">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
-            <span className={`${cls.text} font-semibold tracking-wider uppercase text-sm mb-4 block`}>
+            <span className={`${cls.text} font-semibold text-sm mb-4 block`}>
               Témoignage terrain
             </span>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-brand-navy mb-6 leading-tight tracking-tight">
@@ -120,7 +120,7 @@ export default function IdfExtraContent({
       <section className="py-16 sm:py-24 bg-brand-surface">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
-            <span className={`${cls.text} font-semibold tracking-wider uppercase text-sm mb-4 block`}>
+            <span className={`${cls.text} font-semibold text-sm mb-4 block`}>
               Réglementations 2026
             </span>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-brand-navy mb-6 leading-tight tracking-tight">
@@ -139,8 +139,8 @@ export default function IdfExtraContent({
         <section className="py-16 sm:py-24 bg-white border-y border-neutral-200">
           <div className="container mx-auto px-4">
             <div className="max-w-6xl mx-auto">
-              <div className="text-center mb-10 sm:mb-14">
-                <span className={`${cls.text} font-semibold tracking-wider uppercase text-sm mb-4 block`}>
+              <div className="section-head mb-10 sm:mb-14">
+                <span className={`${cls.text} font-semibold text-sm mb-4 block`}>
                   Avis clients IDF
                 </span>
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-brand-navy tracking-tight">

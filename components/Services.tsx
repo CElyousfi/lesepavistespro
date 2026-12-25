@@ -38,7 +38,7 @@ const Services = () => {
     <section id="services" className="py-20 md:py-28 bg-white">
       <div className="container mx-auto px-6">
         {/* Section Header - Clean and minimal */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="section-head max-w-3xl mb-16">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-4 tracking-tight">
             Nos experts au service de votre trésorerie
           </h2>
@@ -54,7 +54,7 @@ const Services = () => {
             return (
               <div
                 key={index}
-                className="bg-white rounded-2xl p-8 shadow-sm hover:shadow-lg transition-all duration-300 border border-gray-100 group"
+                className="bg-white rounded-2xl p-8 shadow-sm transition-all duration-300 border border-gray-100 group"
               >
                 {/* Icon - Minimal circle */}
                 <div className="w-14 h-14 rounded-full bg-accent-purple/10 flex items-center justify-center mb-6 group-hover:bg-accent-purple transition-all duration-300">

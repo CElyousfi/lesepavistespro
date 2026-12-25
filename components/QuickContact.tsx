@@ -69,7 +69,7 @@ export default function QuickContact({ service = 'epaviste', location, className
         <a 
           href="tel:+33602427345"
           onClick={handleCallClick}
-          className={`inline-flex items-center justify-center gap-3 px-6 py-4 bg-brand-navy/5 hover:bg-brand-navy/10 border border-neutral-200 text-brand-navy rounded-full font-semibold transition-all ${isFromAds ? 'ring-2 ring-offset-2 ring-brand-red' : ''}`}
+          className={`inline-flex items-center justify-center gap-3 px-6 py-4 bg-brand-navy/5 hover:bg-brand-navy/10 border border-neutral-200 text-brand-navy rounded-xl font-semibold transition-all ${isFromAds ? 'ring-2 ring-offset-2 ring-brand-red' : ''}`}
         >
           <Phone size={20} weight="bold" />
           <span>06 02 42 73 45</span>
@@ -79,7 +79,7 @@ export default function QuickContact({ service = 'epaviste', location, className
           onClick={handleWhatsAppClick}
           target="_blank"
           rel="noopener noreferrer"
-          className={`inline-flex items-center justify-center gap-3 px-6 py-4 bg-whatsapp text-white rounded-full font-semibold transition-all hover:bg-whatsapp-hover ${isFromAds ? 'opacity-75' : ''}`}
+          className={`inline-flex items-center justify-center gap-3 px-6 py-4 bg-whatsapp text-brand-navy rounded-xl font-semibold transition-all hover:bg-whatsapp-hover ${isFromAds ? 'opacity-75' : ''}`}
         >
           <WhatsappLogo size={20} weight="fill" />
           <span className="hidden sm:inline">WhatsApp</span>

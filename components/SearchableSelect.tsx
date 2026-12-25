@@ -109,7 +109,7 @@ export default function SearchableSelect({
   return (
     <div className="space-y-2">
       {label && (
-        <label className="text-xs font-semibold text-neutral-500 uppercase tracking-wider">
+        <label className="text-sm font-semibold text-brand-navy">
           {label}
         </label>
       )}

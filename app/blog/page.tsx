@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { HeroMedia } from '@/components/Photo';
 import Link from 'next/link';
 import Image from 'next/image';
 import Header from '@/components/Header';
@@ -49,7 +50,8 @@ export default function BlogPage() {
 
       <main className="bg-white min-h-screen">
         {/* Hero Section */}
-        <section className="relative bg-white overflow-hidden pt-32 pb-20">
+        <section className="hero-photo hero-photo--short">
+        <HeroMedia name="signature" />
           <div className="container mx-auto px-4 relative z-10">
             <div className="max-w-4xl mx-auto text-center">
               <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-navy/[0.05] border border-brand-navy/[0.08] text-sm font-medium text-brand-navy/70 mb-8">
@@ -74,7 +76,7 @@ export default function BlogPage() {
                   <Link
                     key={post.slug}
                     href={`/blog/${post.slug}`}
-                    className="group bg-white rounded-2xl overflow-hidden border border-neutral-200 hover:border-brand-red/20 hover:shadow-lg transition-all duration-500 block"
+                    className="group bg-white rounded-2xl overflow-hidden border border-neutral-200 hover:border-brand-red/20 transition-all duration-500 block"
                   >
                     {/* Blog Image */}
                     <div className="relative h-56 overflow-hidden">
@@ -86,7 +88,7 @@ export default function BlogPage() {
                         className="object-cover group-hover:scale-105 transition-transform duration-500"
                       />
                       <div className="absolute top-4 left-4 z-10">
-                        <span className="bg-brand-red text-white px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider">
+                        <span className="bg-brand-red text-white px-3 py-1 rounded-full text-xs font-semibold">
                           {post.category}
                         </span>
                       </div>
@@ -138,13 +140,13 @@ export default function BlogPage() {
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <a
                   href="tel:+33602427345"
-                  className="inline-flex items-center justify-center gap-3 bg-brand-red text-white px-8 py-4 rounded-full font-semibold text-base hover:bg-brand-red/90 hover:scale-[1.02] transition-all shadow-lg w-full sm:w-auto"
+                  className="inline-flex items-center justify-center gap-3 bg-brand-red text-white px-8 py-4 rounded-xl font-semibold text-base hover:bg-brand-red/90 transition-all w-full sm:w-auto"
                 >
                   <span>06 02 42 73 45</span>
                 </a>
                 <Link
                   href="/epaviste"
-                  className="inline-flex items-center justify-center gap-3 bg-white border-2 border-brand-navy text-brand-navy hover:bg-brand-navy hover:text-white px-8 py-4 rounded-full font-semibold text-base transition-all w-full sm:w-auto"
+                  className="inline-flex items-center justify-center gap-3 bg-white border-2 border-brand-navy text-brand-navy hover:bg-brand-navy hover:text-white px-8 py-4 rounded-xl font-semibold text-base transition-all w-full sm:w-auto"
                 >
                   En savoir plus
                 </Link>

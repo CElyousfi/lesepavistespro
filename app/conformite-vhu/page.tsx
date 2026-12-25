@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { HeroMedia } from '@/components/Photo';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import FloatingWhatsApp from '@/components/FloatingWhatsApp';
@@ -32,7 +33,8 @@ export default function ConformiteVHUPage() {
 
             <main className="bg-white min-h-screen">
                 {/* Hero Section */}
-                <section className="relative bg-white overflow-hidden pt-32 pb-20">
+                <section className="hero-photo hero-photo--short">
+        <HeroMedia name="vhu" />
                     <div className="container mx-auto px-4 relative z-10 text-center">
                         <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-navy/[0.05] border border-brand-navy/[0.08] text-sm font-medium text-brand-navy/70 mb-8">
                             Réglementation &amp; Écologie
@@ -51,7 +53,7 @@ export default function ConformiteVHUPage() {
                     <div className="container mx-auto px-4">
                         <div className="max-w-4xl mx-auto space-y-4">
 
-                            <div className="bg-white rounded-2xl p-8 md:p-10 border border-neutral-200 hover:border-brand-red/20 hover:shadow-md transition-all duration-500 flex flex-col md:flex-row gap-6 items-start">
+                            <div className="bg-white rounded-2xl p-8 md:p-10 border border-neutral-200 hover:border-brand-red/20 transition-all duration-500 flex flex-col md:flex-row gap-6 items-start">
                                 <div className="w-12 h-12 bg-brand-red/10 rounded-xl flex items-center justify-center shrink-0">
                                     <ShieldCheck size={24} weight="fill" className="text-brand-red" />
                                 </div>
@@ -66,7 +68,7 @@ export default function ConformiteVHUPage() {
                                 </div>
                             </div>
 
-                            <div className="bg-white rounded-2xl p-8 md:p-10 border border-neutral-200 hover:border-brand-red/20 hover:shadow-md transition-all duration-500 flex flex-col md:flex-row gap-6 items-start">
+                            <div className="bg-white rounded-2xl p-8 md:p-10 border border-neutral-200 hover:border-brand-red/20 transition-all duration-500 flex flex-col md:flex-row gap-6 items-start">
                                 <div className="w-12 h-12 bg-brand-red/10 rounded-xl flex items-center justify-center shrink-0">
                                     <FileText size={24} weight="fill" className="text-brand-red" />
                                 </div>
@@ -81,7 +83,7 @@ export default function ConformiteVHUPage() {
                                 </div>
                             </div>
 
-                            <div className="bg-white rounded-2xl p-8 md:p-10 border border-neutral-200 hover:border-brand-gold/20 hover:shadow-md transition-all duration-500 flex flex-col md:flex-row gap-6 items-start">
+                            <div className="bg-white rounded-2xl p-8 md:p-10 border border-neutral-200 hover:border-brand-gold/20 transition-all duration-500 flex flex-col md:flex-row gap-6 items-start">
                                 <div className="w-12 h-12 bg-brand-gold/10 rounded-xl flex items-center justify-center shrink-0">
                                     <Recycle size={24} weight="fill" className="text-brand-gold" />
                                 </div>

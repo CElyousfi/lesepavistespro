@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { photoForDepartment, AsidePhoto } from '@/components/Photo';
 import { MapPin, CaretRight, CheckCircle, Clock, Shield, CurrencyEur, Truck, FileText, Phone } from '@phosphor-icons/react/dist/ssr';
 import Header from '@/components/Header';
 import LocationHero from '@/components/LocationHero';
@@ -67,7 +68,7 @@ export default function IdfCityPage({ service, city, deptContent, regionFaq, gui
       {/* GA4 page_tier (S3.5) */}
       <span hidden data-page-tier={`city-${city.tier}`} />
 
-      <LocationHero accentColor={isRachat ? 'gold' : 'red'}>
+      <LocationHero accentColor={isRachat ? 'gold' : 'red'} photo={photoForDepartment(ref.deptCode, isRachat)}>
         <div className="mb-6">
           <Breadcrumb
             items={[
@@ -132,9 +133,9 @@ export default function IdfCityPage({ service, city, deptContent, regionFaq, gui
       {isRachat && (
         <section id="estimation" className="py-16 sm:py-20 bg-brand-surface border-b border-neutral-200">
           <div className="container mx-auto px-4">
-            <div className="max-w-4xl mx-auto">
-              <div className="text-center mb-8">
-                <span className="inline-block text-brand-gold text-sm font-semibold tracking-wider uppercase mb-4">Estimation gratuite</span>
+            <div className="form-split max-w-4xl mx-auto">
+              <div className="section-head mb-8">
+                <span className="inline-block text-brand-gold text-sm font-semibold mb-4">Estimation gratuite</span>
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-brand-navy mb-3 tracking-tight">
                   Combien vaut ma voiture à {name}&nbsp;?
                 </h2>
@@ -150,7 +151,7 @@ export default function IdfCityPage({ service, city, deptContent, regionFaq, gui
 
       {/* ── Commune-specific content ──────────────────────────────────────── */}
       <article className="py-16 sm:py-24 bg-white" data-idf-content="unique" data-idf-tier={city.tier} data-idf-source={city.source}>
-        <div className="container mx-auto px-4">
+        <div className="with-aside container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             {gscAnswer && <GscAnswer answer={gscAnswer} className="mb-14" />}
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-brand-navy mb-6 leading-tight tracking-tight">
@@ -242,6 +243,7 @@ export default function IdfCityPage({ service, city, deptContent, regionFaq, gui
               <time dateTime={getPageUpdatedAt(path)}>{formatFrenchDate(getPageUpdatedAt(path))}</time>.
             </p>
           </div>
+          <AsidePhoto name={isRachat ? 'signature' : 'parking'} />
         </div>
       </article>
 
@@ -373,16 +375,16 @@ export default function IdfCityPage({ service, city, deptContent, regionFaq, gui
       <section className="py-16 sm:py-24 bg-white border-t border-neutral-200">
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
-            <h2 className="text-2xl sm:text-3xl font-bold text-brand-navy tracking-tight mb-2 text-center">
+            <h2 className="text-2xl sm:text-3xl font-bold text-brand-navy tracking-tight mb-2">
               {serviceLabel} près de {name}
             </h2>
-            <p className="text-neutral-600 text-center mb-8">Les communes les plus proches, desservies dans la même tournée.</p>
+            <p className="text-neutral-600 mb-8">Les communes les plus proches, desservies dans la même tournée.</p>
             <ul className="grid grid-cols-2 md:grid-cols-3 gap-3 mb-12">
               {city.nearest.map((n) => (
                 <li key={`${n.deptSlug}/${n.slug}`}>
                   <Link
                     href={`/${service}/${n.deptSlug}/${n.slug}`}
-                    className="flex items-center gap-3 p-4 bg-white rounded-xl border border-neutral-200 hover:border-brand-red/30 hover:shadow-md transition-all duration-300 group"
+                    className="flex items-center gap-3 p-4 bg-white rounded-xl border border-neutral-200 hover:border-brand-red/30 transition-all duration-300 group"
                   >
                     <MapPin size={18} weight="bold" className={`${accent} flex-shrink-0`} />
                     <div className="min-w-0">
@@ -432,9 +434,9 @@ export default function IdfCityPage({ service, city, deptContent, regionFaq, gui
       {!isRachat && (
         <section className="py-16 sm:py-24 bg-brand-surface border-t border-neutral-200">
           <div className="container mx-auto px-4">
-            <div className="max-w-4xl mx-auto">
-              <div className="text-center mb-8">
-                <span className="inline-block text-brand-red text-sm font-semibold tracking-wider uppercase mb-4">Devis gratuit</span>
+            <div className="form-split max-w-4xl mx-auto">
+              <div className="section-head mb-8">
+                <span className="inline-block text-brand-red text-sm font-semibold mb-4">Devis gratuit</span>
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-brand-navy mb-3 tracking-tight">Demander un enlèvement à {name}</h2>
                 <p className="text-neutral-600 flex items-center justify-center gap-2"><Phone size={16} weight="bold" /> 06 02 42 73 45 · {RESPONSE_TIME_COPY}</p>
               </div>

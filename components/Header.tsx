@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { List, X, Phone, WhatsappLogo, EnvelopeSimple, CaretDown } from '@phosphor-icons/react';
@@ -12,49 +12,33 @@ import { IDF_NAV_DEPARTMENTS } from './IdfNav';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   return (
     <>
-      <header data-nosnippet className="fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-4">
+      <header data-nosnippet className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-neutral-200">
         <div className="container mx-auto px-4">
-          <div className={`
-            relative mx-auto max-w-6xl rounded-full transition-all duration-500 px-6
-            flex items-center justify-between
-            ${isScrolled
-              ? 'glass py-3'
-              : 'bg-transparent py-3'
-            }
-          `}>
+          <div className="relative mx-auto max-w-6xl h-16 lg:h-[4.5rem] flex items-center justify-between">
             {/* Logo */}
             <Link href="/" className="flex items-center gap-2 group">
-              <Image src="/logo.png" alt="Les Épavistes Pro" width={36} height={36} className="w-9 h-9" />
-              <span className="font-bold text-lg tracking-tight text-brand-navy">
+              <Image src="/logo.png" alt="Les Épavistes Pro" width={64} height={64} className="w-14 h-14 lg:w-16 lg:h-16 -ml-2.5 -mr-2" />
+              <span className="font-bold text-lg text-brand-navy [font-stretch:112%]">
                 LesEpavistes<span className="text-brand-red">pro</span>
               </span>
             </Link>
 
             {/* Desktop Navigation */}
             <nav className="hidden lg:flex items-center gap-1">
-              <Link href="/epaviste" className="px-4 py-2 text-sm font-medium text-neutral-600 hover:text-brand-navy rounded-full hover:bg-neutral-100 transition-all">
+              <Link href="/epaviste" className="px-3 py-2 text-[0.9375rem] font-medium text-brand-navy hover:text-brand-red">
                 Enlèvement
               </Link>
-              <Link href="/rachat-voiture" className="px-4 py-2 text-sm font-medium text-neutral-600 hover:text-brand-navy rounded-full hover:bg-neutral-100 transition-all">
+              <Link href="/rachat-voiture" className="px-3 py-2 text-[0.9375rem] font-medium text-brand-navy hover:text-brand-red">
                 Rachat
               </Link>
               {/* Île-de-France dropdown — CSS hover/focus, links are in the HTML */}
               <div className="relative group">
                 <Link
                   href="/epaviste/ile-de-france"
-                  className="inline-flex items-center gap-1 px-4 py-2 text-sm font-medium text-neutral-600 hover:text-brand-navy rounded-full hover:bg-neutral-100 transition-all"
+                  className="inline-flex items-center gap-1 px-3 py-2 text-[0.9375rem] font-medium text-brand-navy hover:text-brand-red"
                   aria-haspopup="true"
                 >
                   Île-de-France <CaretDown size={12} weight="bold" />
@@ -81,20 +65,20 @@ const Header = () => {
                 </div>
               </div>
               {/* S3.3: the Paris hub gets its own top-level entry on every page */}
-              <Link href="/epaviste/paris-75" title="Épaviste Paris" className="px-4 py-2 text-sm font-medium text-neutral-600 hover:text-brand-navy rounded-full hover:bg-neutral-100 transition-all">
+              <Link href="/epaviste/paris-75" title="Épaviste Paris" className="px-3 py-2 text-[0.9375rem] font-medium text-brand-navy hover:text-brand-red">
                 Paris
               </Link>
-              <Link href="/blog" className="px-4 py-2 text-sm font-medium text-neutral-600 hover:text-brand-navy rounded-full hover:bg-neutral-100 transition-all">
+              <Link href="/blog" className="px-3 py-2 text-[0.9375rem] font-medium text-brand-navy hover:text-brand-red">
                 Conseils
               </Link>
-              <Link href="/faq" className="px-4 py-2 text-sm font-medium text-neutral-600 hover:text-brand-navy rounded-full hover:bg-neutral-100 transition-all">
+              <Link href="/faq" className="px-3 py-2 text-[0.9375rem] font-medium text-brand-navy hover:text-brand-red">
                 FAQ
               </Link>
             </nav>
 
             {/* CTA Buttons */}
             <div className="hidden lg:flex items-center gap-3">
-              <a href="tel:+33602427345" onClick={() => trackCallClick('header')} className="text-sm font-medium text-neutral-600 hover:text-brand-red transition-colors">
+              <a href="tel:+33602427345" onClick={() => trackCallClick('header')} className="text-[0.9375rem] font-bold text-brand-navy hover:text-brand-red whitespace-nowrap">
                 06 02 42 73 45
               </a>
               <Button
@@ -116,7 +100,9 @@ const Header = () => {
             {/* Mobile Menu Button */}
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="lg:hidden p-2 hover:bg-neutral-100 rounded-full transition-colors text-brand-navy"
+              className="lg:hidden w-11 h-11 -mr-2 inline-flex items-center justify-center text-brand-navy"
+              aria-expanded={isMenuOpen}
+              aria-label={isMenuOpen ? "Fermer le menu" : "Ouvrir le menu"}
             >
               {isMenuOpen ? <X size={24} /> : <List size={24} />}
             </button>
@@ -128,15 +114,15 @@ const Header = () => {
       <MobileServiceMenu isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)} />
 
       {/* Sticky Mobile CTAs */}
-      <div data-nosnippet className="lg:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-neutral-200 p-3 z-50 shadow-lg">
+      <div data-nosnippet className="lg:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-neutral-200 px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] z-50">
         <div className="grid grid-cols-3 gap-2 max-w-lg mx-auto">
           <a
             href="tel:+33602427345"
             onClick={() => trackCallClick('mobile_sticky')}
-            className="flex flex-col items-center justify-center bg-brand-red text-white py-3 px-2 rounded-xl font-semibold hover:bg-brand-red/90 transition-colors active:scale-95"
+            className="flex items-center justify-center gap-2 min-h-12 bg-brand-red text-white px-2 rounded-xl font-semibold hover:bg-brand-red/90 transition-colors"
           >
-            <Phone size={20} weight="bold" className="mb-1" />
-            <span className="text-xs">Appeler</span>
+            <Phone size={20} weight="bold" />
+            <span className="text-sm">Appeler</span>
           </a>
 
           <a
@@ -144,10 +130,10 @@ const Header = () => {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackWhatsAppClick('mobile_sticky')}
-            className="flex flex-col items-center justify-center bg-whatsapp text-white py-3 px-2 rounded-xl font-semibold hover:bg-whatsapp-hover transition-colors active:scale-95"
+            className="flex items-center justify-center gap-2 min-h-12 bg-whatsapp text-brand-navy px-2 rounded-xl font-semibold hover:bg-whatsapp-hover transition-colors"
           >
-            <WhatsappLogo size={20} weight="fill" className="mb-1" />
-            <span className="text-xs">WhatsApp</span>
+            <WhatsappLogo size={20} weight="fill" />
+            <span className="text-sm">WhatsApp</span>
           </a>
 
           <button
@@ -158,10 +144,10 @@ const Header = () => {
                 formSection.scrollIntoView({ behavior: 'smooth' });
               }
             }}
-            className="flex flex-col items-center justify-center bg-brand-navy/5 text-brand-navy py-3 px-2 rounded-xl font-semibold hover:bg-brand-navy/10 transition-colors active:scale-95 border border-neutral-200"
+            className="flex items-center justify-center gap-2 min-h-12 bg-brand-navy/5 text-brand-navy px-2 rounded-xl font-semibold hover:bg-brand-navy/10 transition-colors border border-neutral-200"
           >
-            <EnvelopeSimple size={20} weight="bold" className="mb-1" />
-            <span className="text-xs">Devis</span>
+            <EnvelopeSimple size={20} weight="bold" />
+            <span className="text-sm">Devis</span>
           </button>
         </div>
       </div>

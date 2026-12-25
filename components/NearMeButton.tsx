@@ -63,7 +63,7 @@ export default function NearMeButton({ service }: { service: 'epaviste' | 'racha
             <li key={`${c.deptSlug}/${c.slug}`}>
               <Link
                 href={`/${service}/${c.deptSlug}/${c.slug}`}
-                className="flex items-center gap-2 p-3 bg-white rounded-xl border border-neutral-200 hover:border-brand-red/30 hover:shadow-md text-sm"
+                className="flex items-center gap-2 p-3 bg-white rounded-xl border border-neutral-200 hover:border-brand-red/30 text-sm"
               >
                 <MapPin size={16} weight="bold" className="text-brand-red flex-shrink-0" />
                 <span className="font-semibold text-brand-navy">{label} {c.name}</span>
@@ -77,12 +77,12 @@ export default function NearMeButton({ service }: { service: 'epaviste' | 'racha
   }
 
   return (
-    <div className="mt-6 text-center">
+    <div className="mt-6 text-left">
       <button
         type="button"
         onClick={locate}
         disabled={state === 'locating'}
-        className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-brand-navy text-white text-sm font-semibold hover:bg-brand-navy/90 disabled:opacity-60"
+        className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-brand-navy text-white text-sm font-semibold hover:bg-brand-navy/90 disabled:opacity-60"
       >
         <NavigationArrow size={18} weight="bold" />
         {state === 'locating' ? 'Localisation…' : 'Trouver les communes les plus proches de moi'}

@@ -127,7 +127,7 @@ export default function PostalCodeSelect({
 
   return (
     <div className="space-y-2">
-      <label className="text-xs font-semibold text-neutral-500 uppercase tracking-wider">
+      <label className="text-sm font-semibold text-brand-navy ">
         Code Postal & Ville
       </label>
       <div ref={containerRef} className="relative">

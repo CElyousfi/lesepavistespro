@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { photoForDepartment, AsidePhoto } from '@/components/Photo';
 import IdfIntentLinks from '@/components/IdfIntentLinks';
 import { MapPin, CaretRight, Truck, CurrencyEur, CheckCircle, Clock, Shield } from '@phosphor-icons/react/dist/ssr';
 import Header from '@/components/Header';
@@ -64,7 +65,7 @@ export default function IdfDepartmentPage({ service, dept, hub, faqItems, guides
     <>
       <Header />
 
-      <LocationHero accentColor={isRachat ? 'gold' : 'red'}>
+      <LocationHero accentColor={isRachat ? 'gold' : 'red'} photo={photoForDepartment(dept.code, isRachat)}>
         <div className="mb-6">
           <Breadcrumb
             items={[
@@ -120,7 +121,7 @@ export default function IdfDepartmentPage({ service, dept, hub, faqItems, guides
 
       {/* Department-specific hub content */}
       <section className="py-16 sm:py-24 bg-brand-surface" data-idf-content="hub">
-        <div className="container mx-auto px-4">
+        <div className="with-aside container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             {gscAnswer && <GscAnswer answer={gscAnswer} className="mb-14" />}
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-brand-navy mb-6 leading-tight tracking-tight">
@@ -179,6 +180,7 @@ export default function IdfDepartmentPage({ service, dept, hub, faqItems, guides
               <time dateTime={getPageUpdatedAt(path)}>{formatFrenchDate(getPageUpdatedAt(path))}</time>.
             </p>
           </div>
+          <AsidePhoto name={isRachat ? 'signature' : 'parking'} />
         </div>
       </section>
 
@@ -189,8 +191,8 @@ export default function IdfDepartmentPage({ service, dept, hub, faqItems, guides
       <section className="py-16 sm:py-24 bg-white border-t border-neutral-200">
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
-            <div className="text-center mb-10">
-              <span className={`inline-block ${accent} text-sm font-semibold tracking-wider uppercase mb-4`}>Villes principales</span>
+            <div className="section-head mb-10">
+              <span className={`inline-block ${accent} text-sm font-semibold mb-4`}>Villes principales</span>
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-brand-navy tracking-tight">
                 {serviceLabel} dans les grandes villes {genitive}
               </h2>
@@ -200,7 +202,7 @@ export default function IdfDepartmentPage({ service, dept, hub, faqItems, guides
                 <li key={city.slug}>
                   <Link
                     href={`/${service}/${dept.slug}/${city.slug}`}
-                    className="flex items-center gap-3 p-4 bg-white rounded-xl border border-neutral-200 hover:border-brand-red/30 hover:shadow-md transition-all duration-300 group"
+                    className="flex items-center gap-3 p-4 bg-white rounded-xl border border-neutral-200 hover:border-brand-red/30 transition-all duration-300 group"
                   >
                     <MapPin size={18} weight="bold" className={`${accent} flex-shrink-0`} />
                     <div className="min-w-0">
@@ -226,9 +228,9 @@ export default function IdfDepartmentPage({ service, dept, hub, faqItems, guides
       {/* Conversion form, pre-filled with the department */}
       <section className="py-16 sm:py-24 bg-brand-surface border-t border-neutral-200">
         <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-8">
-              <span className={`inline-block ${accent} text-sm font-semibold tracking-wider uppercase mb-4`}>{isRachat ? 'Estimation gratuite' : 'Devis gratuit'}</span>
+          <div className="form-split max-w-4xl mx-auto">
+            <div className="section-head mb-8">
+              <span className={`inline-block ${accent} text-sm font-semibold mb-4`}>{isRachat ? 'Estimation gratuite' : 'Devis gratuit'}</span>
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-brand-navy mb-3 tracking-tight">
                 {isRachat ? `Combien vaut votre voiture ${locative} ?` : `Demander un enlèvement ${locative}`}
               </h2>
@@ -247,7 +249,7 @@ export default function IdfDepartmentPage({ service, dept, hub, faqItems, guides
               <h2 className="text-lg font-bold text-brand-navy mb-4">Autre service {locative}</h2>
               <Link
                 href={`/${otherService}/${dept.slug}`}
-                className={`inline-flex items-center gap-2 px-5 py-3 rounded-full font-semibold text-sm text-white ${isRachat ? 'bg-brand-red hover:bg-brand-red/90' : 'bg-brand-gold hover:bg-brand-gold/90'} transition-all`}
+                className={`inline-flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm text-white ${isRachat ? 'bg-brand-red hover:bg-brand-red/90' : 'bg-brand-gold hover:bg-brand-gold/90'} transition-all`}
               >
                 {isRachat ? <Truck size={18} weight="bold" /> : <CurrencyEur size={18} weight="bold" />}
                 {otherLabel} {dept.name} ({dept.code})

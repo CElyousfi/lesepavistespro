@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { AsidePhoto } from '@/components/Photo';
 import dynamic from 'next/dynamic';
 import { Phone, WhatsappLogo, CheckCircle, Clock, Shield, MapPin, CaretDown } from '@phosphor-icons/react';
 import Link from 'next/link';
@@ -52,7 +53,7 @@ export default function DepartmentClientPage({ dept, parentRegion, isIdf, idfCon
     <>
       <Header />
       {/* Hero Section */}
-      <LocationHero>
+      <LocationHero photo="route">
         <div className="inline-flex items-center gap-2 sm:gap-2.5 px-4 sm:px-5 py-2 rounded-full bg-brand-navy/[0.05] border border-brand-navy/[0.08] mb-4 sm:mb-5">
           <span className="w-2 h-2 rounded-full bg-brand-red animate-pulse"></span>
           <span className="text-xs sm:text-sm font-medium text-brand-navy/70">
@@ -90,7 +91,7 @@ export default function DepartmentClientPage({ dept, parentRegion, isIdf, idfCon
             departmentName={dept.name}
             className="w-full sm:w-auto sm:min-w-[280px]"
           />
-          <a href="tel:+33602427345" className="inline-flex items-center justify-center gap-3 px-6 py-4 bg-brand-navy/5 hover:bg-brand-navy/10 border border-neutral-200 text-brand-navy rounded-full font-semibold transition-all">
+          <a href="tel:+33602427345" className="inline-flex items-center justify-center gap-3 px-6 py-4 bg-brand-navy/5 hover:bg-brand-navy/10 border border-neutral-200 text-brand-navy rounded-xl font-semibold transition-all">
             <Phone size={20} weight="bold" />
             06 02 42 73 45
           </a>
@@ -98,7 +99,7 @@ export default function DepartmentClientPage({ dept, parentRegion, isIdf, idfCon
             href={whatsappUrl(`Bonjour, je souhaite un devis pour l'enlèvement d'une épave dans le ${dept.name}`)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-3 px-6 py-4 bg-whatsapp text-white rounded-full font-semibold transition-all hover:bg-whatsapp-hover"
+            className="inline-flex items-center justify-center gap-3 px-6 py-4 bg-whatsapp text-brand-navy rounded-xl font-semibold transition-all hover:bg-whatsapp-hover"
           >
             <WhatsappLogo size={20} weight="fill" />
             WhatsApp
@@ -124,7 +125,7 @@ export default function DepartmentClientPage({ dept, parentRegion, isIdf, idfCon
 
       {/* Service Description */}
       <section className="py-16 sm:py-24 bg-brand-surface">
-        <div className="container mx-auto px-4">
+        <div className="with-aside container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold text-brand-navy mb-6 sm:mb-8 leading-tight tracking-tight">
               Service d&apos;enlèvement d&apos;épave dans le {dept.name}
@@ -146,6 +147,7 @@ export default function DepartmentClientPage({ dept, parentRegion, isIdf, idfCon
               </p>
             </div>
           </div>
+          <AsidePhoto name="parking" />
         </div>
       </section>
 
@@ -153,8 +155,8 @@ export default function DepartmentClientPage({ dept, parentRegion, isIdf, idfCon
       <section className="py-16 sm:py-24 bg-white border-y border-neutral-200">
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
-            <div className="text-center mb-10 sm:mb-16">
-              <span className="inline-block text-brand-red text-sm font-semibold tracking-wider uppercase mb-4">Zones d&apos;intervention</span>
+            <div className="section-head mb-10 sm:mb-16">
+              <span className="inline-block text-brand-red text-sm font-semibold mb-4">Zones d&apos;intervention</span>
               <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold text-brand-navy mb-6 tracking-tight">
                 Villes desservies dans le {dept.name}
               </h2>
@@ -168,7 +170,7 @@ export default function DepartmentClientPage({ dept, parentRegion, isIdf, idfCon
                 <Link
                   key={city.slug}
                   href={`/epaviste/${dept.slug}/${city.slug}`}
-                  className="flex items-center gap-3 p-4 bg-white rounded-xl border border-neutral-200 hover:border-brand-red/30 hover:shadow-md transition-all duration-300 group"
+                  className="flex items-center gap-3 p-4 bg-white rounded-xl border border-neutral-200 hover:border-brand-red/30 transition-all duration-300 group"
                 >
                   <MapPin size={18} weight="bold" className="text-brand-red flex-shrink-0" />
                   <div className="min-w-0">
@@ -185,7 +187,7 @@ export default function DepartmentClientPage({ dept, parentRegion, isIdf, idfCon
               <div className="text-center mt-8">
                 <button
                   onClick={() => setVisibleCities(prev => prev + CITIES_PER_PAGE)}
-                  className="inline-flex items-center gap-2 px-8 py-3 bg-white border border-neutral-200 hover:border-brand-red/30 text-brand-navy hover:text-brand-red rounded-full font-semibold transition-all hover:shadow-md"
+                  className="inline-flex items-center gap-2 px-8 py-3 bg-white border border-neutral-200 hover:border-brand-red/30 text-brand-navy hover:text-brand-red rounded-xl font-semibold transition-all"
                 >
                   <CaretDown size={20} weight="bold" />
                   Voir plus de communes ({dept.cities.length - visibleCities} restantes)
@@ -235,17 +237,17 @@ export default function DepartmentClientPage({ dept, parentRegion, isIdf, idfCon
       <section className="py-16 sm:py-24 bg-brand-surface">
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
-            <div className="text-center mb-10 sm:mb-16">
-              <span className="text-brand-red font-semibold tracking-wider uppercase text-sm mb-4 block">Nos Engagements</span>
+            <div className="section-head mb-10 sm:mb-16">
+              <span className="text-brand-red font-semibold text-sm mb-4 block">Nos Engagements</span>
               <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold text-brand-navy tracking-tight">
                 Pourquoi choisir notre service dans le {dept.name} ?
               </h2>
             </div>
             
             <div className="grid md:grid-cols-2 gap-4">
-              <div className="bg-white p-5 sm:p-8 rounded-2xl border border-neutral-200 hover:border-brand-red/20 hover:shadow-md transition-all duration-500 group">
+              <div className="bg-white p-5 sm:p-8 rounded-2xl border border-neutral-200 hover:border-brand-red/20 transition-all duration-500 group">
                 <div className="flex gap-5">
-                  <div className="w-12 h-12 rounded-xl bg-brand-red/10 flex items-center justify-center flex-shrink-0 group-hover:bg-brand-red/20 transition-colors text-brand-red">
+                  <div className="icon-bare flex flex-shrink-0 transition-colors text-brand-red">
                     <CheckCircle size={24} weight="fill" />
                   </div>
                   <div>
@@ -257,9 +259,9 @@ export default function DepartmentClientPage({ dept, parentRegion, isIdf, idfCon
                 </div>
               </div>
 
-              <div className="bg-white p-5 sm:p-8 rounded-2xl border border-neutral-200 hover:border-brand-red/20 hover:shadow-md transition-all duration-500 group">
+              <div className="bg-white p-5 sm:p-8 rounded-2xl border border-neutral-200 hover:border-brand-red/20 transition-all duration-500 group">
                 <div className="flex gap-5">
-                  <div className="w-12 h-12 rounded-xl bg-brand-red/10 flex items-center justify-center flex-shrink-0 group-hover:bg-brand-red/20 transition-colors text-brand-red">
+                  <div className="icon-bare flex flex-shrink-0 transition-colors text-brand-red">
                     <Clock size={24} weight="fill" />
                   </div>
                   <div>
@@ -271,9 +273,9 @@ export default function DepartmentClientPage({ dept, parentRegion, isIdf, idfCon
                 </div>
               </div>
 
-              <div className="bg-white p-5 sm:p-8 rounded-2xl border border-neutral-200 hover:border-brand-red/20 hover:shadow-md transition-all duration-500 group">
+              <div className="bg-white p-5 sm:p-8 rounded-2xl border border-neutral-200 hover:border-brand-red/20 transition-all duration-500 group">
                 <div className="flex gap-5">
-                  <div className="w-12 h-12 rounded-xl bg-brand-red/10 flex items-center justify-center flex-shrink-0 group-hover:bg-brand-red/20 transition-colors text-brand-red">
+                  <div className="icon-bare flex flex-shrink-0 transition-colors text-brand-red">
                     <Shield size={24} weight="fill" />
                   </div>
                   <div>
@@ -285,9 +287,9 @@ export default function DepartmentClientPage({ dept, parentRegion, isIdf, idfCon
                 </div>
               </div>
 
-              <div className="bg-white p-5 sm:p-8 rounded-2xl border border-neutral-200 hover:border-brand-red/20 hover:shadow-md transition-all duration-500 group">
+              <div className="bg-white p-5 sm:p-8 rounded-2xl border border-neutral-200 hover:border-brand-red/20 transition-all duration-500 group">
                 <div className="flex gap-5">
-                  <div className="w-12 h-12 rounded-xl bg-brand-red/10 flex items-center justify-center flex-shrink-0 group-hover:bg-brand-red/20 transition-colors text-brand-red">
+                  <div className="icon-bare flex flex-shrink-0 transition-colors text-brand-red">
                     <MapPin size={24} weight="fill" />
                   </div>
                   <div>
@@ -308,8 +310,8 @@ export default function DepartmentClientPage({ dept, parentRegion, isIdf, idfCon
       <section className="py-16 sm:py-24 bg-white border-t border-neutral-200">
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
-            <div className="text-center mb-10 sm:mb-16">
-              <span className="inline-block text-brand-red text-sm font-semibold tracking-wider uppercase mb-4">Services associés</span>
+            <div className="section-head mb-10 sm:mb-16">
+              <span className="inline-block text-brand-red text-sm font-semibold mb-4">Services associés</span>
               <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold text-brand-navy tracking-tight">
                 Nos autres services dans le {dept.name}
               </h2>
@@ -317,7 +319,7 @@ export default function DepartmentClientPage({ dept, parentRegion, isIdf, idfCon
             <div className="grid md:grid-cols-2 gap-4">
               <Link
                 href={`/rachat-voiture/${dept.slug}`}
-                className="group p-5 sm:p-8 bg-white rounded-2xl border border-neutral-200 hover:border-brand-gold/30 hover:shadow-md transition-all duration-500"
+                className="group p-5 sm:p-8 bg-white rounded-2xl border border-neutral-200 hover:border-brand-gold/30 transition-all duration-500"
               >
                 <h3 className="text-lg font-bold text-brand-navy mb-2 group-hover:text-brand-gold transition-colors">
                   Rachat voiture {dept.name} ({dept.code})
@@ -331,7 +333,7 @@ export default function DepartmentClientPage({ dept, parentRegion, isIdf, idfCon
               </Link>
               <Link
                 href={parentRegion ? `/epaviste/${parentRegion.slug}` : '/epaviste'}
-                className="group p-5 sm:p-8 bg-white rounded-2xl border border-neutral-200 hover:border-brand-red/20 hover:shadow-md transition-all duration-500"
+                className="group p-5 sm:p-8 bg-white rounded-2xl border border-neutral-200 hover:border-brand-red/20 transition-all duration-500"
               >
                 <h3 className="text-lg font-bold text-brand-navy mb-2 group-hover:text-brand-red transition-colors">
                   Épaviste {parentRegion ? parentRegion.name : 'France'}
@@ -351,9 +353,9 @@ export default function DepartmentClientPage({ dept, parentRegion, isIdf, idfCon
       {/* Conversion Form Section */}
       <section className="py-16 sm:py-24 bg-white relative overflow-hidden border-t border-b border-neutral-200">
         <div className="container mx-auto px-4 relative z-10">
-          <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-8 sm:mb-10">
-              <span className="inline-block text-brand-red text-sm font-semibold tracking-wider uppercase mb-4">Devis gratuit</span>
+          <div className="form-split max-w-4xl mx-auto">
+            <div className="section-head mb-8 sm:mb-10">
+              <span className="inline-block text-brand-red text-sm font-semibold mb-4">Devis gratuit</span>
               <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold text-brand-navy mb-4 tracking-tight">
                 Demandez votre enlèvement gratuit
               </h2>

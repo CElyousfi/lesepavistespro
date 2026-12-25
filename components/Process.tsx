@@ -26,7 +26,7 @@ const Process = () => {
     <section id="comment-ca-marche" className="py-20 bg-white">
       <div className="container mx-auto px-4">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="section-head max-w-3xl mb-16">
           <h2 className="text-3xl md:text-5xl font-bold text-[#2D3250] mb-4">
             Comment ça marche ?
           </h2>
@@ -45,7 +45,7 @@ const Process = () => {
             return (
               <div key={index} className="relative">
                 {/* Step Card */}
-                <div className="bg-gray-50 rounded-2xl p-8 text-center hover:shadow-lg transition-shadow">
+                <div className="bg-gray-50 rounded-2xl p-8 text-center transition-shadow">
                   {/* Step Number */}
                   <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-[#2D3250] text-white w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg">
                     {step.number}

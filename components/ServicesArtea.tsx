@@ -56,7 +56,7 @@ const ServicesArtea = () => {
       <div className="container mx-auto px-[5%]">
         <div className="max-w-6xl mx-auto">
           {/* Section Header */}
-          <div className="text-center max-w-3xl mx-auto mb-16">
+          <div className="section-head max-w-3xl mb-16">
             <h2 className="text-3xl md:text-4xl font-bold text-neutral-900 mb-4 tracking-tight">
               Nos services d&apos;épaviste en France
             </h2>
@@ -72,14 +72,14 @@ const ServicesArtea = () => {
             return (
             <div
               key={service.id}
-              className={`${service.bgColor} rounded-3xl p-8 relative group hover:shadow-xl transition-all duration-300 border border-transparent hover:border-brand-blue/20`}
+              className={`${service.bgColor} rounded-3xl p-8 relative group transition-all duration-300 border border-transparent hover:border-brand-blue/20`}
             >
               {/* Top row: Icon and Arrow */}
               <div className="flex items-start justify-between mb-6">
                 <div className="w-14 h-14 bg-white rounded-xl flex items-center justify-center">
                   <IconComponent size={28} weight="bold" className="text-brand-navy" />
                 </div>
-                <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-sm group-hover:shadow-md transition-all group-hover:bg-brand-blue group-hover:text-white">
+                <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-sm group- transition-all group-hover:bg-brand-blue group-hover:text-white">
                   <ArrowUpRight size={20} weight="bold" className="transition-colors" />
                 </div>
               </div>

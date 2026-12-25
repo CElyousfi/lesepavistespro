@@ -91,12 +91,12 @@ export default function Home() {
           <NearMe service="epaviste" />
 
           {/* Services Section */}
-          <section className="py-24 md:py-32 bg-white">
+          <section className="py-20 md:py-24 bg-white">
             <div className="container mx-auto px-4">
               <ScrollAnimation className="w-full">
                 <div className="max-w-6xl mx-auto">
-                  <div className="text-center mb-16">
-                    <span className="inline-block text-brand-red text-sm font-semibold tracking-wider uppercase mb-4">Nos services</span>
+                  <div className="section-head mb-16">
+                    <span className="inline-block text-brand-red text-sm font-semibold mb-4">Nos services</span>
                     <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-brand-navy mb-6 tracking-tight">
                       Votre solution complète
                     </h2>
@@ -110,17 +110,15 @@ export default function Home() {
             </div>
           </section>
 
-          <div className="divider-glow"></div>
-
           {/* Process */}
           <ProcessNew />
 
           {/* Conversion Form Section */}
-          <section className="py-24 md:py-32 bg-white relative overflow-hidden border-t border-b border-neutral-200">
+          <section className="py-20 md:py-24 bg-brand-surface">
             <div className="container mx-auto px-4 relative z-10">
-              <div className="max-w-4xl mx-auto">
-                <div className="text-center mb-10">
-                  <span className="inline-block text-brand-red text-sm font-semibold tracking-wider uppercase mb-4">Devis gratuit</span>
+              <div className="form-split max-w-4xl mx-auto">
+                <div className="section-head mb-10">
+                  <span className="inline-block text-brand-red text-sm font-semibold mb-4">Devis gratuit</span>
                   <h2 className="text-3xl md:text-5xl font-bold text-brand-navy mb-4 tracking-tight">
                     Obtenez votre devis en 2 minutes
                   </h2>
@@ -141,8 +139,6 @@ export default function Home() {
 
           {/* Testimonials */}
           <Testimonials />
-
-          <div className="divider-glow"></div>
 
           {/* CTA */}
           <DualServiceCTA />

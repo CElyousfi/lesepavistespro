@@ -53,7 +53,7 @@ export default function IdfAeoSection({
     <section className={`py-16 sm:py-24 bg-white border-y border-neutral-200 ${className}`}>
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto">
-          <span className={`${accentCls} font-semibold tracking-wider uppercase text-sm mb-4 block`}>
+          <span className={`${accentCls} font-semibold text-sm mb-4 block`}>
             Questions fréquentes — cas particuliers
           </span>
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-brand-navy mb-4 leading-tight tracking-tight">
@@ -66,7 +66,7 @@ export default function IdfAeoSection({
           <div className="space-y-14">
             {(Object.entries(grouped) as [AeoBlock['cluster'], AeoBlock[]][]).map(([cluster, items]) => (
               <div key={cluster}>
-                <div className={`inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest mb-6 ${bgCls} ${accentCls} border ${borderCls}`}>
+                <div className={`inline-block px-3 py-1 rounded-full text-xs font-bold mb-6 ${bgCls} ${accentCls} border ${borderCls}`}>
                   {clusterLabels[cluster]}
                 </div>
                 <div className="space-y-8">
@@ -98,7 +98,7 @@ export default function IdfAeoSection({
             </div>
             <a
               href="tel:+33602427345"
-              className={`shrink-0 px-6 py-3 rounded-full font-bold text-white transition-all hover:scale-[1.02] ${isGold ? 'bg-brand-gold hover:bg-brand-gold/90' : 'bg-brand-red hover:bg-brand-red/90'}`}
+              className={`shrink-0 px-6 py-3 rounded-xl font-bold text-white transition-all ${isGold ? 'bg-brand-gold hover:bg-brand-gold/90' : 'bg-brand-red hover:bg-brand-red/90'}`}
             >
               06 02 42 73 45
             </a>

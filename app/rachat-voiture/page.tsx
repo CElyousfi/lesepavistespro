@@ -1,4 +1,6 @@
 import { Phone, WhatsappLogo, CheckCircle, CurrencyEur, Shield, MapPin, Clock } from '@phosphor-icons/react/dist/ssr';
+import { AsidePhoto } from '@/components/Photo';
+import { HeroMedia } from '@/components/Photo';
 import Link from 'next/link';
 import { regions } from '@/lib/locations-complete';
 import Header from '@/components/Header';
@@ -53,10 +55,8 @@ export default function RachatVoiturePage() {
       <Header />
 
       {/* Hero Section */}
-      <section className="relative bg-white overflow-hidden pt-32 pb-20 lg:pt-40 lg:pb-32">
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute -top-[300px] left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-brand-gold/[0.05] rounded-full blur-[120px]"></div>
-        </div>
+      <section className="hero-photo">
+        <HeroMedia name="cles" />
 
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-4xl mx-auto text-center">
@@ -86,7 +86,7 @@ export default function RachatVoiturePage() {
               />
               <a
                 href="tel:+33602427345"
-                className="inline-flex items-center justify-center gap-3 px-6 py-4 bg-brand-navy/5 hover:bg-brand-navy/10 border border-neutral-200 text-brand-navy rounded-full font-semibold transition-all"
+                className="inline-flex items-center justify-center gap-3 px-6 py-4 bg-brand-navy/5 hover:bg-brand-navy/10 border border-neutral-200 text-brand-navy rounded-xl font-semibold transition-all"
               >
                 <Phone size={20} weight="bold" />
                 06 02 42 73 45
@@ -95,7 +95,7 @@ export default function RachatVoiturePage() {
                 href={whatsappUrl('Bonjour, je souhaite vendre ma voiture')}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-3 px-6 py-4 bg-whatsapp text-white rounded-full font-semibold transition-all hover:bg-whatsapp-hover"
+                className="inline-flex items-center justify-center gap-3 px-6 py-4 bg-whatsapp text-brand-navy rounded-xl font-semibold transition-all hover:bg-whatsapp-hover"
               >
                 <WhatsappLogo size={20} weight="fill" />
                 WhatsApp
@@ -128,7 +128,7 @@ export default function RachatVoiturePage() {
 
       {/* Service Description */}
       <section className="py-24 bg-brand-surface">
-        <div className="container mx-auto px-4">
+        <div className="with-aside container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             <h2 className="text-3xl md:text-5xl font-bold text-brand-navy mb-8 leading-tight tracking-tight">
               Rachat de voiture <span className="text-brand-gold">partout en France</span>
@@ -149,6 +149,7 @@ export default function RachatVoiturePage() {
               </div>
             </div>
           </div>
+          <AsidePhoto name="signature" />
         </div>
       </section>
 
@@ -156,17 +157,17 @@ export default function RachatVoiturePage() {
       <section className="py-24 bg-white border-y border-neutral-200">
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
-            <div className="text-center mb-16">
-              <span className="text-brand-gold font-semibold tracking-wider uppercase text-sm mb-4 block">Types de véhicules</span>
+            <div className="section-head mb-16">
+              <span className="text-brand-gold font-semibold text-sm mb-4 block">Types de véhicules</span>
               <h2 className="text-3xl md:text-5xl font-bold text-brand-navy tracking-tight">
                 Nous rachetons tous types de véhicules
               </h2>
             </div>
 
             <div className="grid md:grid-cols-2 gap-4">
-              <div className="bg-white p-8 rounded-2xl border border-neutral-200 hover:border-brand-gold/30 hover:shadow-md transition-all duration-500 group">
+              <div className="bg-white p-8 rounded-2xl border border-neutral-200 hover:border-brand-gold/30 transition-all duration-500 group">
                 <div className="flex gap-5">
-                  <div className="w-12 h-12 rounded-xl bg-brand-gold/10 flex items-center justify-center flex-shrink-0 group-hover:bg-brand-gold/20 transition-colors text-brand-gold">
+                  <div className="icon-bare flex flex-shrink-0 transition-colors text-brand-gold">
                     <CheckCircle size={24} weight="fill" />
                   </div>
                   <div>
@@ -178,9 +179,9 @@ export default function RachatVoiturePage() {
                 </div>
               </div>
 
-              <div className="bg-white p-8 rounded-2xl border border-neutral-200 hover:border-brand-gold/30 hover:shadow-md transition-all duration-500 group">
+              <div className="bg-white p-8 rounded-2xl border border-neutral-200 hover:border-brand-gold/30 transition-all duration-500 group">
                 <div className="flex gap-5">
-                  <div className="w-12 h-12 rounded-xl bg-brand-gold/10 flex items-center justify-center flex-shrink-0 group-hover:bg-brand-gold/20 transition-colors text-brand-gold">
+                  <div className="icon-bare flex flex-shrink-0 transition-colors text-brand-gold">
                     <CheckCircle size={24} weight="fill" />
                   </div>
                   <div>
@@ -192,9 +193,9 @@ export default function RachatVoiturePage() {
                 </div>
               </div>
 
-              <div className="bg-white p-8 rounded-2xl border border-neutral-200 hover:border-brand-gold/30 hover:shadow-md transition-all duration-500 group">
+              <div className="bg-white p-8 rounded-2xl border border-neutral-200 hover:border-brand-gold/30 transition-all duration-500 group">
                 <div className="flex gap-5">
-                  <div className="w-12 h-12 rounded-xl bg-brand-gold/10 flex items-center justify-center flex-shrink-0 group-hover:bg-brand-gold/20 transition-colors text-brand-gold">
+                  <div className="icon-bare flex flex-shrink-0 transition-colors text-brand-gold">
                     <CheckCircle size={24} weight="fill" />
                   </div>
                   <div>
@@ -206,9 +207,9 @@ export default function RachatVoiturePage() {
                 </div>
               </div>
 
-              <div className="bg-white p-8 rounded-2xl border border-neutral-200 hover:border-brand-gold/30 hover:shadow-md transition-all duration-500 group">
+              <div className="bg-white p-8 rounded-2xl border border-neutral-200 hover:border-brand-gold/30 transition-all duration-500 group">
                 <div className="flex gap-5">
-                  <div className="w-12 h-12 rounded-xl bg-brand-gold/10 flex items-center justify-center flex-shrink-0 group-hover:bg-brand-gold/20 transition-colors text-brand-gold">
+                  <div className="icon-bare flex flex-shrink-0 transition-colors text-brand-gold">
                     <CheckCircle size={24} weight="fill" />
                   </div>
                   <div>
@@ -228,8 +229,8 @@ export default function RachatVoiturePage() {
       <section className="py-24 bg-brand-surface">
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
-            <div className="text-center mb-16">
-              <span className="inline-block text-brand-gold text-sm font-semibold tracking-wider uppercase mb-4">Zones d&apos;intervention</span>
+            <div className="section-head mb-16">
+              <span className="inline-block text-brand-gold text-sm font-semibold mb-4">Zones d&apos;intervention</span>
               <h2 className="text-3xl md:text-5xl font-bold text-brand-navy mb-6 tracking-tight">
                 Rachat de voiture partout en France
               </h2>
@@ -245,9 +246,9 @@ export default function RachatVoiturePage() {
                   <Link
                     key={region.slug}
                     href={`/rachat-voiture/${region.slug}`}
-                    className="flex items-center gap-3 p-4 bg-white rounded-xl border border-neutral-200 hover:border-brand-gold/30 hover:shadow-md transition-all duration-300 group"
+                    className="flex items-center gap-3 p-4 bg-white rounded-xl border border-neutral-200 hover:border-brand-gold/30 transition-all duration-300 group"
                   >
-                    <div className="w-9 h-9 rounded-lg bg-brand-gold/10 flex items-center justify-center flex-shrink-0 group-hover:bg-brand-gold/20 transition-colors">
+                    <div className="icon-bare flex flex-shrink-0 transition-colors">
                       <MapPin size={18} weight="bold" className="text-brand-gold" />
                     </div>
                     <div>
@@ -268,9 +269,9 @@ export default function RachatVoiturePage() {
                   <Link
                     key={region.slug}
                     href={`/rachat-voiture/${region.slug}`}
-                    className="flex items-center gap-3 p-4 bg-white rounded-xl border border-neutral-200 hover:border-brand-gold/30 hover:shadow-md transition-all duration-300 group"
+                    className="flex items-center gap-3 p-4 bg-white rounded-xl border border-neutral-200 hover:border-brand-gold/30 transition-all duration-300 group"
                   >
-                    <div className="w-9 h-9 rounded-lg bg-brand-gold/10 flex items-center justify-center flex-shrink-0 group-hover:bg-brand-gold/20 transition-colors">
+                    <div className="icon-bare flex flex-shrink-0 transition-colors">
                       <MapPin size={18} weight="bold" className="text-brand-gold" />
                     </div>
                     <div>
@@ -291,9 +292,9 @@ export default function RachatVoiturePage() {
       <section className="py-24 bg-white relative overflow-hidden border-t border-b border-neutral-200">
 
         <div className="container mx-auto px-4 relative z-10">
-          <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-10">
-              <span className="inline-block text-brand-gold text-sm font-semibold tracking-wider uppercase mb-4">Estimation gratuite</span>
+          <div className="form-split max-w-4xl mx-auto">
+            <div className="section-head mb-10">
+              <span className="inline-block text-brand-gold text-sm font-semibold mb-4">Estimation gratuite</span>
               <h2 className="text-3xl md:text-5xl font-bold text-brand-navy mb-4 tracking-tight">
                 Obtenez votre estimation gratuite
               </h2>

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { HeroMedia } from '@/components/Photo';
 import Link from 'next/link';
 import { MapPin } from '@phosphor-icons/react/dist/ssr';
 import Header from '@/components/Header';
@@ -42,7 +43,8 @@ export default function ZonesPage() {
       <Header />
       
       {/* Hero Section */}
-      <section className="relative bg-white pt-32 pb-20 md:pt-40 md:pb-28">
+      <section className="hero-photo hero-photo--short">
+        <HeroMedia name="route" />
         
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-4xl mx-auto text-center">
@@ -63,7 +65,7 @@ export default function ZonesPage() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a
                 href="tel:+33602427345"
-                className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-brand-red text-white rounded-full font-semibold hover:bg-brand-red/90 hover:scale-[1.02] transition-all shadow-lg"
+                className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-brand-red text-white rounded-xl font-semibold hover:bg-brand-red/90 transition-all"
               >
                 06 02 42 73 45
               </a>
@@ -71,7 +73,7 @@ export default function ZonesPage() {
                 href={whatsappUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-whatsapp text-white rounded-full font-semibold hover:bg-whatsapp-hover transition-all"
+                className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-whatsapp text-brand-navy rounded-xl font-semibold hover:bg-whatsapp-hover transition-all"
               >
                 WhatsApp
               </a>
@@ -171,7 +173,7 @@ export default function ZonesPage() {
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <a
                   href="tel:+33602427345"
-                  className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-brand-red text-white rounded-full font-semibold hover:bg-brand-red/90 hover:scale-[1.02] transition-all shadow-lg"
+                  className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-brand-red text-white rounded-xl font-semibold hover:bg-brand-red/90 transition-all"
                 >
                   06 02 42 73 45
                 </a>
@@ -179,7 +181,7 @@ export default function ZonesPage() {
                   href={whatsappUrl('Bonjour, je souhaite obtenir un devis')}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-whatsapp text-white rounded-full font-semibold hover:bg-whatsapp-hover transition-all"
+                  className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-whatsapp text-brand-navy rounded-xl font-semibold hover:bg-whatsapp-hover transition-all"
                 >
                   Nous contacter
                 </a>

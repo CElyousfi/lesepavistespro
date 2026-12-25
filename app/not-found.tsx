@@ -29,13 +29,13 @@ export default function NotFound() {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
           <Link
             href="/epaviste"
-            className="w-full sm:w-auto px-6 py-3 rounded-full bg-brand-red text-white font-semibold hover:bg-brand-red/90 transition-colors text-center"
+            className="w-full sm:w-auto px-6 py-3 rounded-xl bg-brand-red text-white font-semibold hover:bg-brand-red/90 transition-colors text-center"
           >
             Enlèvement d&apos;épave
           </Link>
           <Link
             href="/rachat-voiture"
-            className="w-full sm:w-auto px-6 py-3 rounded-full border border-neutral-200 text-brand-navy font-semibold hover:bg-neutral-50 transition-colors text-center"
+            className="w-full sm:w-auto px-6 py-3 rounded-xl border border-neutral-200 text-brand-navy font-semibold hover:bg-neutral-50 transition-colors text-center"
           >
             Rachat de voiture
           </Link>

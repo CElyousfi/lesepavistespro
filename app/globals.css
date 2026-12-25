@@ -5,7 +5,7 @@
 :root {
   --background: #FFFFFF;
   --foreground: #142641;
-  --font-sans: var(--font-inter);
+  --font-sans: var(--font-archivo);
 }
 
 * {
@@ -25,7 +25,6 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   line-height: 1.6;
-  letter-spacing: -0.01em;
 }
 
 h1,
@@ -36,8 +35,10 @@ h5,
 h6 {
   font-family: var(--font-sans), system-ui, sans-serif;
   font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
+  font-stretch: 112%;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  text-wrap: balance;
 }
 
 /* Hide scrollbar but keep functionality */
@@ -96,9 +97,13 @@ h6 {
 
 /* Smooth transitions */
 a,
-button,
-.transition-all {
-  transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+button {
+  transition: color 0.18s, background-color 0.18s, border-color 0.18s;
+}
+
+:where(a, button, summary):focus-visible {
+  outline: 3px solid #D4B372;
+  outline-offset: 2px;
 }
 
 .hover-lift:hover {
@@ -134,13 +139,7 @@ button,
 
 @media (min-width: 1280px) {
   .container {
-    max-width: 1280px;
-  }
-}
-
-@media (min-width: 1536px) {
-  .container {
-    max-width: 1440px;
+    max-width: 1184px;
   }
 }
 
@@ -183,3 +182,182 @@ button,
 .delay-300 { animation-delay: 300ms; }
 .delay-400 { animation-delay: 400ms; }
 .delay-500 { animation-delay: 500ms; }
+
+/* ==========================================================================
+   Refonte UI — presentation only. Colours are the brand's own:
+   navy #142641, red #A92020, gold #D4B372, white.
+   ========================================================================== */
+
+/* Accents inside a heading read as one line, not as two colours. */
+h1 .text-brand-red, h1 .text-brand-gold,
+h2 .text-brand-red, h2 .text-brand-gold { color: inherit; }
+
+/* Gold is too light for text on white: navy text, gold underline. */
+a.text-brand-gold {
+  color: #142641;
+  text-decoration: underline;
+  text-decoration-color: #D4B372;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+:where(span, div).text-brand-gold.text-sm { color: #142641; }
+.bg-brand-navy .text-brand-gold { color: #D4B372; }
+
+.icon-bare { align-self: flex-start; margin-top: 0.125rem; align-items: center; justify-content: flex-start; color: #A92020; }
+
+.section-head { max-width: 44rem; }
+.section-head .mx-auto { margin-left: 0; margin-right: 0; }
+.section-head .justify-center { justify-content: flex-start; }
+
+@media (min-width: 1024px) {
+  .container > .max-w-4xl.mx-auto,
+  .container > .max-w-3xl.mx-auto { margin-left: 0; }
+  section:not(.hero-photo) > .container > .max-w-4xl.mx-auto.text-center { margin-left: auto; }
+}
+
+/* Licence plate: how a department is written on every French car. */
+.plate {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.125rem;
+  min-width: 4.5rem;
+  padding: 0 0.75rem 0 1.375rem;
+  border: 1.5px solid #142641;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #142641 0.7rem, #fff 0.7rem);
+  color: #142641;
+  font-weight: 700;
+  font-stretch: 116%;
+  font-size: 1.0625rem;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.plate-input {
+  background: linear-gradient(90deg, #142641 1.1rem, #fff 1.1rem, #fff calc(100% - 1.1rem), #142641 calc(100% - 1.1rem)) !important;
+  border: 1.5px solid #142641 !important;
+  padding-left: 1.75rem !important;
+  padding-right: 1.75rem !important;
+  text-align: center;
+  font-weight: 700;
+  font-stretch: 116%;
+  font-size: 1.125rem;
+  letter-spacing: 0.05em;
+}
+.plate-input::placeholder { font-weight: 600; color: #a3a3a3; }
+
+/* Photo hero ---------------------------------------------------------------- */
+.hero-photo {
+  position: relative;
+  overflow: hidden;
+  background: #142641;
+  color: #fff;
+  padding-top: 14rem;
+  padding-bottom: 3rem;
+}
+.hero-photo__media { position: absolute; inset: 4rem 0 auto 0; height: 13.5rem; }
+.hero-photo__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(20, 38, 65, 0) 25%, rgba(20, 38, 65, 0.8) 72%, #142641 100%);
+}
+.hero-photo > .container { position: relative; z-index: 1; }
+
+@media (min-width: 1024px) {
+  .hero-photo {
+    display: flex;
+    align-items: center;
+    min-height: min(46rem, 88vh);
+    padding-top: 8rem;
+    padding-bottom: 4rem;
+  }
+  .hero-photo--short { min-height: 27rem; }
+  .hero-photo__media { inset: 4.5rem 0 0 24%; height: auto; }
+  .hero-photo__media::after {
+    background:
+      linear-gradient(90deg, #142641 0%, rgba(20, 38, 65, 0.86) 16%, rgba(20, 38, 65, 0.5) 38%, rgba(20, 38, 65, 0.08) 62%, rgba(20, 38, 65, 0) 100%),
+      linear-gradient(0deg, rgba(20, 38, 65, 0.35), rgba(20, 38, 65, 0) 22%);
+  }
+  .hero-photo > .container > div { max-width: 45rem; }
+}
+
+.hero-photo > .container > div,
+.hero-photo > .container.text-center { margin-left: 0; margin-right: 0; text-align: left; }
+.hero-photo > .container { margin-left: auto !important; margin-right: auto !important; }
+.hero-photo .text-center { text-align: left; }
+.hero-photo div > a, .hero-photo div > button { white-space: nowrap; }
+.hero-photo .sm\:flex-row { flex-wrap: wrap; }
+.hero-photo a.bg-whatsapp, .hero-photo a.bg-brand-gold { color: #142641; }
+@media (max-width: 639px) {
+  .hero-photo .flex-col.sm\:flex-row { align-items: stretch; margin-bottom: 1.75rem; }
+}
+.hero-photo .mx-auto { margin-left: 0; margin-right: 0; }
+.hero-photo div.justify-center, .hero-photo p.justify-center { justify-content: flex-start; }
+
+.hero-photo h1 {
+  color: #fff;
+  max-width: 40rem;
+  font-size: clamp(2rem, 1.4rem + 2.2vw, 3.25rem);
+  line-height: 1.06;
+  margin-bottom: 1.25rem;
+}
+.hero-photo p { max-width: 36rem; color: rgba(255, 255, 255, 0.86); font-size: 1.0625rem; line-height: 1.6; }
+.hero-photo .text-brand-navy, .hero-photo .text-neutral-700 { color: #fff; }
+.hero-photo .text-brand-navy\/70, .hero-photo .text-neutral-600,
+.hero-photo .text-neutral-500, .hero-photo .text-neutral-400 { color: rgba(255, 255, 255, 0.82); }
+.hero-photo .text-brand-red, .hero-photo .text-brand-gold { color: #D4B372; }
+.hero-photo h1 .text-brand-red, .hero-photo h1 .text-brand-gold { color: inherit; }
+.hero-photo a.text-brand-red, .hero-photo a.text-brand-gold {
+  color: #fff; text-decoration: underline; text-decoration-color: #D4B372; text-underline-offset: 4px;
+}
+.hero-photo .border-neutral-200 { border-color: rgba(255, 255, 255, 0.22); }
+
+/* status line: text, not a pill */
+.hero-photo .inline-flex.rounded-full {
+  background: none; border: 0; padding: 0; margin-left: 0; margin-bottom: 1rem; display: flex;
+}
+.hero-photo .inline-flex.rounded-full .rounded-full { background-color: #D4B372; animation: none; }
+
+/* secondary actions on the photo */
+.hero-photo a.bg-brand-navy\/5, .hero-photo button.bg-brand-navy\/5,
+.hero-photo a.bg-white, .hero-photo button.border-2 {
+  background: rgba(20, 38, 65, 0.35); border: 1.5px solid rgba(255, 255, 255, 0.55); color: #fff;
+}
+.hero-photo a.bg-brand-navy\/5:hover, .hero-photo button.bg-brand-navy\/5:hover,
+.hero-photo a.bg-white:hover, .hero-photo button.border-2:hover { background: #fff; color: #142641; }
+
+/* proof points in one row */
+.hero-photo .grid.border-t { gap: 0.75rem 1.5rem; padding-top: 1.25rem; }
+.hero-photo .grid.border-t > .flex-col { flex-direction: row; align-items: center; gap: 0.5rem; }
+
+/* Photo band (closing call) uses the same scrim, taller on phones */
+.photo-band { position: relative; overflow: hidden; background: #142641; color: #fff; }
+.photo-band__media { position: absolute; inset: 0; }
+.photo-band__media::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(20, 38, 65, 0.94) 0%, rgba(20, 38, 65, 0.78) 45%, rgba(20, 38, 65, 0.25) 100%);
+}
+
+/* Text + sticky photo ------------------------------------------------------- */
+.aside-photo { position: relative; overflow: hidden; border-radius: 10px; aspect-ratio: 16 / 10; margin-top: 2rem; }
+@media (min-width: 1024px) {
+  .with-aside { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; gap: 4rem; align-items: start; }
+  .with-aside > .max-w-4xl { max-width: none; margin: 0; }
+  .aside-photo { position: sticky; top: 6.5rem; aspect-ratio: 4 / 5; margin-top: 0; }
+}
+
+/* Form: heading on the left, form on the right */
+@media (min-width: 1024px) {
+  .container > .form-split.max-w-4xl {
+    max-width: none; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 4rem; align-items: start;
+  }
+  .form-split > .section-head { position: sticky; top: 7rem; margin-bottom: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

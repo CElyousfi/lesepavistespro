@@ -34,7 +34,7 @@ export default function MobileServiceMenu({ isOpen, onClose }: MobileServiceMenu
         </div>
 
         {/* Navigation Links */}
-        <div className="p-6 space-y-1">
+        <div className="px-6 py-3">
           {[
             { href: '/', label: 'Accueil' },
             { href: '/epaviste', label: 'Enlèvement' },
@@ -50,7 +50,7 @@ export default function MobileServiceMenu({ isOpen, onClose }: MobileServiceMenu
               key={link.href}
               href={link.href}
               onClick={onClose}
-              className="block px-4 py-3 text-neutral-600 hover:text-brand-navy hover:bg-neutral-50 rounded-xl font-medium transition-all text-sm"
+              className="block px-1 py-3 text-brand-navy hover:text-brand-red border-b border-neutral-200 font-semibold text-lg"
             >
               {link.label}
             </Link>
@@ -59,7 +59,7 @@ export default function MobileServiceMenu({ isOpen, onClose }: MobileServiceMenu
 
         {/* Île-de-France departments */}
         <div className="px-6 pb-6">
-          <p className="text-xs font-semibold text-neutral-500 uppercase tracking-wider mb-3 px-1">Île-de-France</p>
+          <p className="text-xs font-semibold text-neutral-500 mb-3 px-1">Île-de-France</p>
           <ul className="grid grid-cols-2 gap-1">
             {IDF_NAV_DEPARTMENTS.map((d) => (
               <li key={d.slug} className="flex items-center justify-between px-3 py-2 rounded-lg hover:bg-neutral-50 text-sm">
@@ -76,7 +76,7 @@ export default function MobileServiceMenu({ isOpen, onClose }: MobileServiceMenu
 
         {/* Services */}
         <div className="px-6 pb-6 space-y-3">
-          <p className="text-xs font-semibold text-neutral-500 uppercase tracking-wider mb-3 px-1">Services</p>
+          <p className="text-xs font-semibold text-neutral-500 mb-3 px-1">Services</p>
 
           <Link
             href="/epaviste"
@@ -84,7 +84,7 @@ export default function MobileServiceMenu({ isOpen, onClose }: MobileServiceMenu
             className="block bg-brand-red/5 border border-brand-red/15 rounded-2xl p-5 text-brand-navy active:scale-[0.98] transition-transform"
           >
             <div className="flex items-center gap-3 mb-3">
-              <div className="w-10 h-10 rounded-xl bg-brand-red/10 flex items-center justify-center flex-shrink-0">
+              <div className="icon-bare flex flex-shrink-0">
                 <Truck size={20} weight="bold" className="text-brand-red" />
               </div>
               <div>
@@ -105,7 +105,7 @@ export default function MobileServiceMenu({ isOpen, onClose }: MobileServiceMenu
             className="block bg-brand-gold/5 border border-brand-gold/20 rounded-2xl p-5 text-brand-navy active:scale-[0.98] transition-transform"
           >
             <div className="flex items-center gap-3 mb-3">
-              <div className="w-10 h-10 rounded-xl bg-brand-gold/10 flex items-center justify-center flex-shrink-0">
+              <div className="icon-bare flex flex-shrink-0">
                 <CurrencyEur size={20} weight="bold" className="text-brand-gold" />
               </div>
               <div>
@@ -126,7 +126,7 @@ export default function MobileServiceMenu({ isOpen, onClose }: MobileServiceMenu
             href="tel:+33602427345"
             className="flex items-center gap-3 p-4 bg-neutral-50 rounded-xl border border-neutral-200 hover:bg-neutral-100 active:scale-[0.98] transition-all"
           >
-            <div className="w-10 h-10 rounded-xl bg-brand-red/10 flex items-center justify-center">
+            <div className="icon-bare flex">
               <Phone size={18} weight="bold" className="text-brand-red" />
             </div>
             <div>

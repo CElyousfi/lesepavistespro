@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { HeroMedia } from '@/components/Photo';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import FloatingWhatsApp from '@/components/FloatingWhatsApp';
@@ -41,7 +42,8 @@ export default function FAQPage() {
 
             <main className="bg-white min-h-screen">
                 {/* Hero Section */}
-                <section className="relative bg-white overflow-hidden pt-32 pb-20">
+                <section className="hero-photo hero-photo--short">
+        <HeroMedia name="pavillon" />
 
                     <div className="container mx-auto px-4 relative z-10 text-center">
                         <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-navy/[0.05] border border-brand-navy/[0.08] text-sm font-medium text-brand-navy/70 mb-8">
@@ -74,7 +76,7 @@ export default function FAQPage() {
                                 </p>
                                 <a
                                     href="tel:+33602427345"
-                                    className="inline-flex items-center justify-center bg-brand-red text-white font-semibold py-3 px-8 rounded-full hover:bg-brand-red/90 transition-all hover:scale-[1.02]"
+                                    className="inline-flex items-center justify-center bg-brand-red text-white font-semibold py-3 px-8 rounded-xl hover:bg-brand-red/90 transition-all"
                                 >
                                     Contactez-nous au 06 02 42 73 45
                                 </a>

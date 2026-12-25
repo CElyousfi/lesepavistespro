@@ -51,7 +51,7 @@ export default function IdfRegionPage({ service, faqItems, guides }: IdfRegionPa
     <>
       <Header />
 
-      <LocationHero accentColor={isRachat ? 'gold' : 'red'}>
+      <LocationHero accentColor={isRachat ? 'gold' : 'red'} photo={isRachat ? 'cles' : 'paris'}>
         <div className="mb-6">
           <Breadcrumb items={[{ label: serviceLabel, href: `/${service}` }, { label: 'Île-de-France' }]} />
         </div>
@@ -96,8 +96,8 @@ export default function IdfRegionPage({ service, faqItems, guides }: IdfRegionPa
         <div className="container mx-auto px-4">
           {gscAnswer && <GscAnswer answer={gscAnswer} className="max-w-4xl mx-auto mb-16" />}
           <div className="max-w-6xl mx-auto">
-            <div className="text-center mb-10">
-              <span className={`inline-block ${accent} text-sm font-semibold tracking-wider uppercase mb-4`}>8 départements</span>
+            <div className="section-head mb-10">
+              <span className={`inline-block ${accent} text-sm font-semibold mb-4`}>8 départements</span>
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-brand-navy tracking-tight">
                 {serviceLabel} dans chaque département d&apos;Île-de-France
               </h2>
@@ -106,9 +106,9 @@ export default function IdfRegionPage({ service, faqItems, guides }: IdfRegionPa
               {departments.map((dept) => {
                 const hub = idfDeptHubs.find((h) => h.deptCode === dept.code);
                 return (
-                  <li key={dept.slug} className="bg-white rounded-2xl border border-neutral-200 p-6 hover:shadow-md transition-all">
+                  <li key={dept.slug} className="bg-white rounded-2xl border border-neutral-200 p-6 transition-all">
                     <div className="flex items-center gap-3 mb-3">
-                      <div className="w-10 h-10 rounded-lg bg-brand-red/10 flex items-center justify-center flex-shrink-0">
+                      <div className="icon-bare flex flex-shrink-0">
                         <span className="text-brand-red font-bold text-sm">{dept.code}</span>
                       </div>
                       <div>
@@ -146,7 +146,7 @@ export default function IdfRegionPage({ service, faqItems, guides }: IdfRegionPa
       <section className="py-16 sm:py-20 bg-white border-t border-neutral-200">
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
-            <h2 className="text-2xl sm:text-3xl font-bold text-brand-navy tracking-tight text-center mb-8">
+            <h2 className="text-2xl sm:text-3xl font-bold text-brand-navy tracking-tight mb-8">
               {serviceLabel} dans les grandes villes d&apos;Île-de-France
             </h2>
             <ul className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2">
@@ -173,9 +173,9 @@ export default function IdfRegionPage({ service, faqItems, guides }: IdfRegionPa
       {/* Form */}
       <section className="py-16 sm:py-24 bg-white border-t border-neutral-200">
         <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-8">
-              <span className={`inline-block ${accent} text-sm font-semibold tracking-wider uppercase mb-4`}>{isRachat ? 'Estimation gratuite' : 'Devis gratuit'}</span>
+          <div className="form-split max-w-4xl mx-auto">
+            <div className="section-head mb-8">
+              <span className={`inline-block ${accent} text-sm font-semibold mb-4`}>{isRachat ? 'Estimation gratuite' : 'Devis gratuit'}</span>
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-brand-navy mb-3 tracking-tight">
                 {isRachat ? 'Combien vaut votre voiture ?' : "Demander un enlèvement d'épave"}
               </h2>
@@ -198,7 +198,7 @@ export default function IdfRegionPage({ service, faqItems, guides }: IdfRegionPa
             <div className="flex items-center gap-4">
               <Link
                 href={`/${otherService}/ile-de-france`}
-                className={`inline-flex items-center gap-2 px-5 py-3 rounded-full font-semibold text-sm text-white ${isRachat ? 'bg-brand-red hover:bg-brand-red/90' : 'bg-brand-gold hover:bg-brand-gold/90'} transition-all`}
+                className={`inline-flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm text-white ${isRachat ? 'bg-brand-red hover:bg-brand-red/90' : 'bg-brand-gold hover:bg-brand-gold/90'} transition-all`}
               >
                 {isRachat ? <Truck size={18} weight="bold" /> : <CurrencyEur size={18} weight="bold" />}
                 {otherLabel} en Île-de-France

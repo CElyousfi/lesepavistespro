@@ -1,21 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Playfair_Display } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import "../styles/icon-animations.css";
 import Script from "next/script";
 import { getLocalBusinessSchema, getOrganizationSchema, getWebSiteSchema } from "@/lib/schema";
 import AnalyticsGuarded from "@/components/AnalyticsGuarded";
 
-const inter = Inter({
-  subsets: ["latin"],
+// Archivo (OFL), self-hosted: one variable file for text and headings.
+const archivo = localFont({
+  src: "./fonts/archivo-var.woff2",
   display: "swap",
-  variable: "--font-inter",
-});
-
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-playfair",
+  weight: "400 750",
+  variable: "--font-archivo",
+  declarations: [{ prop: "font-stretch", value: "100% 118%" }],
 });
 
 export const viewport: Viewport = {
@@ -110,8 +107,6 @@ export default function RootLayout({
     <html lang="fr" dir="ltr">
       <head>
         {/* Preconnect to critical third-party origins */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://www.googletagmanager.com" />
         <link rel="dns-prefetch" href="https://www.google-analytics.com" />
 
@@ -145,7 +140,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${inter.variable} ${playfair.variable} font-sans pb-20 lg:pb-0 bg-white text-brand-navy`}>
+      <body className={`${archivo.variable} font-sans pb-20 lg:pb-0 bg-white text-brand-navy`}>
         {/*
           JSON-LD schemas — must live in <body>. Next.js App Router strips
           arbitrary <script> tags placed in <head> and streams them via React,

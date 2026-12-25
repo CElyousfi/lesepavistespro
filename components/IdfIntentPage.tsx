@@ -39,7 +39,7 @@ export default function IdfIntentPage({ intent, siblings }: IdfIntentPageProps) 
     <>
       <Header />
 
-      <LocationHero accentColor={isRachat ? 'gold' : 'red'}>
+      <LocationHero accentColor={isRachat ? 'gold' : 'red'} photo={intent.slug === 'parking-souterrain' ? 'parking' : undefined}>
         <div className="mb-6">
           <Breadcrumb
             items={[
@@ -120,9 +120,9 @@ export default function IdfIntentPage({ intent, siblings }: IdfIntentPageProps) 
       {/* CTA block with the form */}
       <section id="contact" className="py-16 sm:py-20 bg-brand-surface border-y border-neutral-200">
         <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-8">
-              <span className={`inline-block ${accent} text-sm font-semibold tracking-wider uppercase mb-4`}>
+          <div className="form-split max-w-4xl mx-auto">
+            <div className="section-head mb-8">
+              <span className={`inline-block ${accent} text-sm font-semibold mb-4`}>
                 {isRachat ? 'Estimation gratuite' : 'Enlèvement gratuit'}
               </span>
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-brand-navy mb-3 tracking-tight">

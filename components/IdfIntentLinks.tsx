@@ -60,8 +60,8 @@ export default function IdfIntentLinks({ service, variant = 'cards', kind = 'sit
     <section className="py-16 sm:py-20 bg-white border-t border-neutral-200" aria-labelledby={`${kind}-title`}>
       <div className="container mx-auto px-4">
         <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-10">
-            <span className={`inline-block ${isRachat ? 'text-brand-gold' : 'text-brand-red'} text-sm font-semibold tracking-wider uppercase mb-4`}>{h.eyebrow}</span>
+          <div className="section-head mb-10">
+            <span className={`inline-block ${isRachat ? 'text-brand-gold' : 'text-brand-red'} text-sm font-semibold mb-4`}>{h.eyebrow}</span>
             <h2 id={`${kind}-title`} className="text-2xl sm:text-3xl md:text-4xl font-bold text-brand-navy tracking-tight">
               {isRachat ? h.title[0] : h.title[1]}
             </h2>

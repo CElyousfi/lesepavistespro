@@ -343,7 +343,7 @@ export default function ConversionFormNew({
             </p>
             <button
               onClick={() => setShowSuccess(false)}
-              className="w-full px-8 py-4 bg-brand-red text-white rounded-full font-bold hover:bg-brand-red/90 transition-colors"
+              className="w-full px-8 py-4 bg-brand-red text-white rounded-xl font-bold hover:bg-brand-red/90 transition-colors"
             >
               Fermer
             </button>
@@ -359,7 +359,7 @@ export default function ConversionFormNew({
     return (
       <button
         onClick={() => setIsOpen(true)}
-        className={`w-full sm:w-auto px-8 py-4 bg-brand-red text-white hover:bg-brand-red/90 rounded-full font-semibold transition-all shadow-lg hover:shadow-xl flex items-center justify-center gap-3 active:scale-95 group hover:scale-[1.02] ${className}`}
+        className={`w-full sm:w-auto px-8 py-4 bg-brand-red text-white hover:bg-brand-red/90 rounded-xl font-semibold transition-all flex items-center justify-center gap-3 active:scale-95 group ${className}`}
       >
         <Phone size={20} weight="bold" />
         {buttonText}
@@ -369,7 +369,7 @@ export default function ConversionFormNew({
 
   const formContent = (
     <div className={`${trigger === 'inline' ? 'relative' : 'fixed inset-0 z-[100] flex items-end sm:items-center justify-center sm:p-4 bg-black/85 backdrop-blur-md'}`}>
-      <div className={`bg-white shadow-xl w-full border border-neutral-200 ${trigger === 'inline' ? 'max-w-2xl mx-auto rounded-2xl' : 'max-w-2xl max-h-[95vh] sm:max-h-[90vh] overflow-y-auto rounded-t-2xl sm:rounded-2xl'}`}>
+      <div className={`bg-white shadow-sm w-full border border-neutral-200 ${trigger === 'inline' ? 'max-w-2xl mx-auto rounded-2xl' : 'max-w-2xl max-h-[95vh] sm:max-h-[90vh] overflow-y-auto rounded-t-2xl sm:rounded-2xl'}`}>
         {/* Header */}
         <div className="bg-brand-surface p-5 sm:p-6 md:p-8 rounded-t-2xl relative border-b border-neutral-200">
           {trigger === 'button' && (
@@ -383,7 +383,7 @@ export default function ConversionFormNew({
           )}
 
           <div className="mb-6">
-            <div className="text-xs font-bold text-brand-red tracking-wider uppercase mb-2">
+            <div className="text-xs font-bold text-brand-red  mb-2">
               Étape {step} sur 4
             </div>
             <h2 className="text-2xl md:text-3xl font-bold text-brand-navy">
@@ -430,13 +430,13 @@ export default function ConversionFormNew({
                       updateField('service', 'epaviste');
                       setStep(2);
                     }}
-                    className={`p-5 rounded-xl border transition-all text-left group hover:-translate-y-0.5 ${formData.service === 'epaviste'
+                    className={`p-5 rounded-xl border transition-all text-left group ${formData.service === 'epaviste'
                       ? 'border-brand-red/30 bg-brand-red/5'
                       : 'border-neutral-200 bg-white hover:border-brand-red/20 hover:bg-neutral-50'
                       }`}
                   >
                     <div className="flex items-center gap-4">
-                      <div className={`w-11 h-11 rounded-xl flex items-center justify-center transition-colors ${formData.service === 'epaviste' ? 'bg-brand-red text-white' : 'bg-neutral-100 text-neutral-400 group-hover:bg-brand-red/10 group-hover:text-brand-red'
+                      <div className={`w-11 h-11 rounded-xl flex items-center justify-center transition-colors ${formData.service === 'epaviste' ? 'bg-brand-red text-white' : 'bg-brand-surface text-brand-navy'
                         }`}>
                         <span className="font-bold text-lg">1</span>
                       </div>
@@ -454,13 +454,13 @@ export default function ConversionFormNew({
                       updateField('service', 'rachat');
                       setStep(2);
                     }}
-                    className={`p-5 rounded-xl border transition-all text-left group hover:-translate-y-0.5 ${formData.service === 'rachat'
+                    className={`p-5 rounded-xl border transition-all text-left group ${formData.service === 'rachat'
                       ? 'border-brand-gold/30 bg-brand-gold/5'
                       : 'border-neutral-200 bg-white hover:border-brand-gold/20 hover:bg-neutral-50'
                       }`}
                   >
                     <div className="flex items-center gap-4">
-                      <div className={`w-11 h-11 rounded-xl flex items-center justify-center transition-colors ${formData.service === 'rachat' ? 'bg-brand-gold text-white' : 'bg-neutral-100 text-neutral-400 group-hover:bg-brand-gold/10 group-hover:text-brand-gold'
+                      <div className={`w-11 h-11 rounded-xl flex items-center justify-center transition-colors ${formData.service === 'rachat' ? 'bg-brand-gold text-brand-navy' : 'bg-brand-surface text-brand-navy'
                         }`}>
                         <span className="font-bold text-lg">&euro;</span>
                       </div>
@@ -480,7 +480,7 @@ export default function ConversionFormNew({
               <div className="space-y-4 animate-fadeIn">
                 {/* Auto / Moto toggle */}
                 <div className="space-y-2">
-                  <label className="text-xs font-semibold text-neutral-500 uppercase tracking-wider">Type de véhicule</label>
+                  <label className="text-sm font-semibold text-brand-navy ">Type de véhicule</label>
                   <div className="flex gap-2">
                     <button
                       type="button"
@@ -527,15 +527,15 @@ export default function ConversionFormNew({
                   />
                 </div>
 
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid sm:grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <label className="text-xs font-semibold text-neutral-500 uppercase tracking-wider">Immatriculation</label>
+                    <label className="text-sm font-semibold text-brand-navy ">Immatriculation</label>
                     <input
                       type="text"
                       value={formData.immatriculation}
                       onChange={(e) => updateField('immatriculation', e.target.value.toUpperCase())}
                       placeholder="AA-123-BB"
-                      className="w-full h-12 px-4 rounded-xl border border-neutral-200 bg-white text-brand-navy focus:border-brand-red/40 focus:ring-2 focus:ring-brand-red/10 outline-none transition-all placeholder:text-neutral-400 uppercase"
+                      className="plate-input w-full h-12 px-4 rounded-xl border border-neutral-200 bg-white text-brand-navy focus:border-brand-red/40 focus:ring-2 focus:ring-brand-red/10 outline-none transition-all placeholder:text-neutral-400 uppercase"
                     />
                     {errors.immatriculation && <p className="text-xs text-brand-red font-semibold">{errors.immatriculation}</p>}
                   </div>
@@ -570,7 +570,7 @@ export default function ConversionFormNew({
                 />
 
                 <div className="space-y-2">
-                  <label className="text-xs font-semibold text-neutral-500 uppercase tracking-wider">Sous-sol / Parking difficile ?</label>
+                  <label className="text-sm font-semibold text-brand-navy ">Sous-sol / Parking difficile ?</label>
                   <div className="flex gap-3">
                     <button
                       type="button"
@@ -601,7 +601,7 @@ export default function ConversionFormNew({
             {step === 4 && (
               <div className="space-y-5 animate-fadeIn">
                 <div className="space-y-2">
-                  <label className="text-xs font-semibold text-neutral-500 uppercase tracking-wider">Prénom</label>
+                  <label className="text-sm font-semibold text-brand-navy ">Prénom</label>
                   <input
                     type="text"
                     value={formData.prenom}
@@ -613,7 +613,7 @@ export default function ConversionFormNew({
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-xs font-semibold text-neutral-500 uppercase tracking-wider">Email</label>
+                  <label className="text-sm font-semibold text-brand-navy ">Email</label>
                   <input
                     type="email"
                     inputMode="email"
@@ -626,7 +626,7 @@ export default function ConversionFormNew({
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-xs font-semibold text-neutral-500 uppercase tracking-wider">Téléphone</label>
+                  <label className="text-sm font-semibold text-brand-navy ">Téléphone</label>
                   <input
                     type="tel"
                     inputMode="tel"
@@ -664,7 +664,7 @@ export default function ConversionFormNew({
               <button
                 type="button"
                 onClick={handleBack}
-                className="px-5 py-3.5 rounded-full border border-neutral-200 text-neutral-500 font-semibold hover:bg-neutral-50 transition-colors"
+                className="px-5 py-3.5 rounded-xl border border-neutral-300 text-brand-navy font-semibold hover:bg-neutral-50 transition-colors"
                 aria-label="Retour"
               >
                 <ArrowLeft size={18} weight="bold" />
@@ -676,7 +676,7 @@ export default function ConversionFormNew({
               onClick={step === totalSteps ? undefined : handleNext}
               disabled={isSubmitting}
               aria-busy={isSubmitting}
-              className={`flex-1 px-6 py-3.5 rounded-full font-semibold transition-all hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-3 ${isSubmitting ? 'bg-neutral-200 text-neutral-400 cursor-not-allowed pointer-events-none' : 'bg-brand-red text-white hover:bg-brand-red/90 shadow-lg'
+              className={`flex-1 px-6 py-3.5 rounded-xl font-semibold transition-all active:scale-95 flex items-center justify-center gap-3 ${isSubmitting ? 'bg-neutral-200 text-neutral-400 cursor-not-allowed pointer-events-none' : 'bg-brand-red text-white hover:bg-brand-red/90'
                 }`}
             >
               {isSubmitting ? (

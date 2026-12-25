@@ -2,7 +2,9 @@
 
 import { useState } from 'react';
 import { Phone, Truck, FileText, CurrencyEur } from '@phosphor-icons/react';
-import ScrollAnimation from './ScrollAnimation';
+import { Photo, type PhotoName } from './Photo';
+
+const STEP_PHOTOS: PhotoName[] = ['appel', 'pavillon', 'vhu', 'cles'];
 
 const steps = [
   {
@@ -32,70 +34,73 @@ const steps = [
 ];
 
 const ProcessNew = () => {
-  const [openStep, setOpenStep] = useState<number | null>(null);
+  const [openStep, setOpenStep] = useState<number | null>(0);
 
   const toggleStep = (index: number) => {
     setOpenStep(openStep === index ? null : index);
   };
 
-  return (
-    <section id="comment-ca-marche" className="py-24 md:py-32 bg-brand-surface relative">
+  const photoIndex = openStep ?? 0;
 
-      <div className="container mx-auto px-4 relative z-10">
-        <ScrollAnimation className="w-full">
-          <div className="max-w-4xl mx-auto">
-            {/* Section Header */}
-            <div className="mb-16 text-center">
-              <span className="inline-block text-brand-red text-sm font-semibold tracking-wider uppercase mb-4">Comment ça marche</span>
-              <h2 className="text-3xl md:text-5xl font-bold text-brand-navy tracking-tight">
+  return (
+    <section id="comment-ca-marche" className="py-20 md:py-28 bg-brand-navy text-white">
+      <div className="container mx-auto px-4">
+        <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-10 lg:gap-16 lg:items-stretch">
+          <div className="relative overflow-hidden rounded-2xl aspect-[16/10] lg:aspect-auto lg:order-2 lg:min-h-[34rem]" aria-hidden="true">
+            {STEP_PHOTOS.map((name, i) => (
+              <div key={name} className={`absolute inset-0 transition-opacity duration-500 ${i === photoIndex ? 'opacity-100' : 'opacity-0'}`}>
+                <Photo name={name} sizes="(max-width: 1023px) 100vw, 1080px" />
+              </div>
+            ))}
+          </div>
+          <div>
+            <div className="mb-8">
+              <span className="block text-sm font-semibold text-brand-gold mb-3">Comment ça marche</span>
+              <h2 className="text-3xl md:text-5xl font-bold">
                 Notre méthodologie
               </h2>
             </div>
 
-            {/* Steps List */}
-            <ul className="space-y-3">
+            <ul className="border-t border-white/20">
               {steps.map((step, index) => {
                 const Icon = step.icon;
                 const isOpen = openStep === index;
 
                 return (
-                  <ScrollAnimation key={index} delay={index * 0.1} className="w-full">
-                    <li
-                      className={`rounded-2xl overflow-hidden transition-all duration-500 border ${isOpen ? 'border-brand-red/30 bg-white shadow-md' : 'border-neutral-200 bg-white hover:border-neutral-300 hover:shadow-sm'}`}
-                    >
+                  <li key={index} className="border-b border-white/20">
                       <button
                         onClick={() => toggleStep(index)}
-                        className="w-full p-6 md:p-8 flex items-center justify-between gap-6 text-left group"
+                        aria-expanded={isOpen}
+                        className="w-full py-5 flex items-center justify-between gap-4 text-left"
                       >
-                        <div className="flex items-center gap-6 flex-1">
-                          <div className={`text-4xl md:text-5xl font-bold transition-colors ${isOpen ? 'text-brand-red' : 'text-neutral-200 group-hover:text-neutral-300'}`}>
+                        <div className="flex items-center gap-4 flex-1">
+                          <div className={`w-10 text-lg font-bold tabular-nums ${isOpen ? 'text-brand-gold' : 'text-white/60'}`}>
                             {step.number}
                           </div>
-                          <h3 className={`text-lg md:text-xl font-bold transition-colors ${isOpen ? 'text-brand-navy' : 'text-neutral-700 group-hover:text-brand-navy'}`}>
+                          <h3 className="text-xl md:text-2xl font-bold text-white">
                             {step.title}
                           </h3>
                         </div>
-                        <div className={`w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 transition-all ${isOpen ? 'bg-brand-red text-white' : 'bg-neutral-100 text-neutral-400 group-hover:bg-neutral-200 group-hover:text-neutral-600'}`}>
+                        <div className={`flex-shrink-0 ${isOpen ? 'text-brand-gold' : 'text-white/60'}`}>
                           <Icon size={24} weight="bold" />
                         </div>
                       </button>
 
                       <div className={`grid transition-all duration-300 ease-in-out ${isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}>
                         <div className="overflow-hidden">
-                          <div className="px-6 md:px-8 pb-6 md:pb-8 pt-0 md:pl-[88px]">
-                            <p className="text-neutral-600 leading-relaxed">
+                          <div className="pb-6 pl-14">
+                            <p className="text-white/85 leading-relaxed">
                               {step.description}
                             </p>
                           </div>
                         </div>
                       </div>
                     </li>
-                  </ScrollAnimation>
                 );
               })}
             </ul>
           </div>
-        </ScrollAnimation>
+        </div>
       </div>
     </section>
   );

@@ -26,14 +26,14 @@ const FAQ = ({ items }: FAQProps) => {
 
   return (
     <>
-      <section className="py-24 md:py-32 bg-brand-surface border-t border-neutral-200">
+      <section className="py-20 md:py-28 bg-white">
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
               {/* Left Column - Title & CTA */}
               <div className="lg:col-span-5 lg:sticky lg:top-24">
                 <ScrollAnimation>
-                  <span className="inline-block text-brand-red text-sm font-semibold tracking-wider uppercase mb-4">Support</span>
+                  <span className="inline-block text-brand-red text-sm font-semibold mb-4">Support</span>
                   <h2 className="text-3xl md:text-5xl font-bold text-brand-navy mb-6 leading-tight tracking-tight">
                     Questions fréquentes
                   </h2>
@@ -47,7 +47,7 @@ const FAQ = ({ items }: FAQProps) => {
                       href="tel:+33602427345"
                       className="flex items-center gap-4 px-6 py-4 bg-white hover:bg-neutral-50 border border-neutral-200 hover:border-neutral-300 text-brand-navy rounded-2xl font-medium transition-all group shadow-sm"
                     >
-                      <div className="w-10 h-10 bg-brand-red/10 rounded-xl flex items-center justify-center group-hover:bg-brand-red/20 transition-colors">
+                      <div className="w-10 h-10 bg-brand-red/10 rounded-xl flex items-center justify-center transition-colors">
                         <Phone size={20} weight="bold" className="text-brand-red" />
                       </div>
                       <div>
@@ -72,26 +72,22 @@ const FAQ = ({ items }: FAQProps) => {
               </div>
 
               {/* Right Column - Accordion */}
-              <div className="lg:col-span-7 space-y-3">
+              <div className="lg:col-span-7 border-t border-neutral-200">
                 {faqs.map((faq, index) => (
                   <ScrollAnimation key={index} delay={index * 0.05}>
                     <div
-                      className={`group rounded-2xl overflow-hidden transition-all duration-500 border ${openIndex === index
-                          ? 'border-brand-red/20 bg-white shadow-sm'
-                          : 'border-neutral-200 bg-white hover:border-neutral-300 hover:shadow-sm'
-                        }`}
+                      className="group border-b border-neutral-200"
                     >
                       <button
                         onClick={() => toggleFAQ(index)}
-                        className="w-full text-left px-6 py-5 flex items-center justify-between gap-4 focus:outline-none"
+                        className="w-full text-left py-5 flex items-center justify-between gap-6" aria-expanded={openIndex === index}
                       >
-                        <h3 className={`font-semibold text-[15px] transition-colors ${openIndex === index ? 'text-brand-navy' : 'text-neutral-700 group-hover:text-brand-navy'
+                        <h3 className={`font-semibold text-lg transition-colors ${openIndex === index ? 'text-brand-navy' : 'text-brand-navy group-hover:text-brand-red'
                           }`}>
                           {faq.question}
                         </h3>
-                        <div className={`w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0 transition-all duration-300 ${openIndex === index ? 'bg-brand-red text-white rotate-180' : 'bg-neutral-100 text-neutral-400 group-hover:bg-neutral-200'
-                          }`}>
-                          <CaretDown size={14} weight="bold" />
+                        <div className={`flex-shrink-0 transition-transform duration-200 text-brand-red ${openIndex === index ? 'rotate-180' : ''}`}>
+                          <CaretDown size={18} weight="bold" />
                         </div>
                       </button>
 
@@ -100,7 +96,7 @@ const FAQ = ({ items }: FAQProps) => {
                           }`}
                       >
                         <div className="overflow-hidden">
-                          <div className="px-6 pb-6 text-neutral-600 leading-relaxed text-sm">
+                          <div className="pb-6 pr-10 text-neutral-600 leading-relaxed">
                             {faq.answer}
                           </div>
                         </div>

@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { AsidePhoto } from '@/components/Photo';
+import { HeroMedia } from '@/components/Photo';
 import { Phone, WhatsappLogo, CheckCircle, Clock, Shield, MapPin } from '@phosphor-icons/react/dist/ssr';
 import Link from 'next/link';
 import { regions } from '@/lib/locations-complete';
@@ -60,10 +62,8 @@ export default function EpavistePage() {
       <Header />
 
       {/* Hero Section */}
-      <section className="relative bg-white overflow-hidden pt-32 pb-20 lg:pt-40 lg:pb-32">
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute -top-[300px] left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-brand-red/[0.04] rounded-full blur-[120px]"></div>
-        </div>
+      <section className="hero-photo">
+        <HeroMedia name="pavillon" />
 
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-4xl mx-auto text-center">
@@ -93,7 +93,7 @@ export default function EpavistePage() {
               />
               <a
                 href="tel:+33602427345"
-                className="inline-flex items-center justify-center gap-3 px-6 py-4 bg-brand-navy/5 hover:bg-brand-navy/10 border border-neutral-200 text-brand-navy rounded-full font-semibold transition-all"
+                className="inline-flex items-center justify-center gap-3 px-6 py-4 bg-brand-navy/5 hover:bg-brand-navy/10 border border-neutral-200 text-brand-navy rounded-xl font-semibold transition-all"
               >
                 <Phone size={20} weight="bold" />
                 06 02 42 73 45
@@ -102,7 +102,7 @@ export default function EpavistePage() {
                 href={whatsappUrl('Bonjour, je souhaite un devis')}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-3 px-6 py-4 bg-whatsapp text-white rounded-full font-semibold transition-all hover:bg-whatsapp-hover"
+                className="inline-flex items-center justify-center gap-3 px-6 py-4 bg-whatsapp text-brand-navy rounded-xl font-semibold transition-all hover:bg-whatsapp-hover"
               >
                 <WhatsappLogo size={20} weight="fill" />
                 WhatsApp
@@ -135,7 +135,7 @@ export default function EpavistePage() {
 
       {/* Service Description */}
       <section className="py-24 bg-brand-surface">
-        <div className="container mx-auto px-4">
+        <div className="with-aside container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             <h2 className="text-3xl md:text-5xl font-bold text-brand-navy mb-8 leading-tight tracking-tight">
               Service d&apos;enlèvement d&apos;épave <span className="text-brand-red">partout en France</span>
@@ -159,6 +159,7 @@ export default function EpavistePage() {
               </div>
             </div>
           </div>
+          <AsidePhoto name="parking" />
         </div>
       </section>
 
@@ -166,17 +167,17 @@ export default function EpavistePage() {
       <section className="py-24 bg-white border-y border-neutral-200">
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
-            <div className="text-center mb-16">
-              <span className="text-brand-red font-semibold tracking-wider uppercase text-sm mb-4 block">Nos Engagements</span>
+            <div className="section-head mb-16">
+              <span className="text-brand-red font-semibold text-sm mb-4 block">Nos Engagements</span>
               <h2 className="text-3xl md:text-5xl font-bold text-brand-navy tracking-tight">
                 Pourquoi choisir notre service ?
               </h2>
             </div>
 
             <div className="grid md:grid-cols-2 gap-4">
-              <div className="bg-white p-8 rounded-2xl border border-neutral-200 hover:border-brand-red/20 hover:shadow-md transition-all duration-500 group">
+              <div className="bg-white p-8 rounded-2xl border border-neutral-200 hover:border-brand-red/20 transition-all duration-500 group">
                 <div className="flex gap-5">
-                  <div className="w-12 h-12 rounded-xl bg-brand-red/10 flex items-center justify-center flex-shrink-0 group-hover:bg-brand-red/20 transition-colors text-brand-red">
+                  <div className="icon-bare flex flex-shrink-0 transition-colors text-brand-red">
                     <CheckCircle size={24} weight="fill" />
                   </div>
                   <div>
@@ -188,9 +189,9 @@ export default function EpavistePage() {
                 </div>
               </div>
 
-              <div className="bg-white p-8 rounded-2xl border border-neutral-200 hover:border-brand-red/20 hover:shadow-md transition-all duration-500 group">
+              <div className="bg-white p-8 rounded-2xl border border-neutral-200 hover:border-brand-red/20 transition-all duration-500 group">
                 <div className="flex gap-5">
-                  <div className="w-12 h-12 rounded-xl bg-brand-red/10 flex items-center justify-center flex-shrink-0 group-hover:bg-brand-red/20 transition-colors text-brand-red">
+                  <div className="icon-bare flex flex-shrink-0 transition-colors text-brand-red">
                     <Clock size={24} weight="fill" />
                   </div>
                   <div>
@@ -202,9 +203,9 @@ export default function EpavistePage() {
                 </div>
               </div>
 
-              <div className="bg-white p-8 rounded-2xl border border-neutral-200 hover:border-brand-red/20 hover:shadow-md transition-all duration-500 group">
+              <div className="bg-white p-8 rounded-2xl border border-neutral-200 hover:border-brand-red/20 transition-all duration-500 group">
                 <div className="flex gap-5">
-                  <div className="w-12 h-12 rounded-xl bg-brand-red/10 flex items-center justify-center flex-shrink-0 group-hover:bg-brand-red/20 transition-colors text-brand-red">
+                  <div className="icon-bare flex flex-shrink-0 transition-colors text-brand-red">
                     <Shield size={24} weight="fill" />
                   </div>
                   <div>
@@ -216,9 +217,9 @@ export default function EpavistePage() {
                 </div>
               </div>
 
-              <div className="bg-white p-8 rounded-2xl border border-neutral-200 hover:border-brand-red/20 hover:shadow-md transition-all duration-500 group">
+              <div className="bg-white p-8 rounded-2xl border border-neutral-200 hover:border-brand-red/20 transition-all duration-500 group">
                 <div className="flex gap-5">
-                  <div className="w-12 h-12 rounded-xl bg-brand-red/10 flex items-center justify-center flex-shrink-0 group-hover:bg-brand-red/20 transition-colors text-brand-red">
+                  <div className="icon-bare flex flex-shrink-0 transition-colors text-brand-red">
                     <MapPin size={24} weight="fill" />
                   </div>
                   <div>
@@ -238,8 +239,8 @@ export default function EpavistePage() {
       <section className="py-24 bg-brand-surface">
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
-            <div className="text-center mb-16">
-              <span className="inline-block text-brand-red text-sm font-semibold tracking-wider uppercase mb-4">Zones d&apos;intervention</span>
+            <div className="section-head mb-16">
+              <span className="inline-block text-brand-red text-sm font-semibold mb-4">Zones d&apos;intervention</span>
               <h2 className="text-3xl md:text-5xl font-bold text-brand-navy mb-6 tracking-tight">
                 Choisissez votre région
               </h2>
@@ -255,9 +256,9 @@ export default function EpavistePage() {
                   <Link
                     key={region.slug}
                     href={`/epaviste/${region.slug}`}
-                    className="flex items-center gap-3 p-4 bg-white rounded-xl border border-neutral-200 hover:border-brand-red/30 hover:shadow-md transition-all duration-300 group"
+                    className="flex items-center gap-3 p-4 bg-white rounded-xl border border-neutral-200 hover:border-brand-red/30 transition-all duration-300 group"
                   >
-                    <div className="w-9 h-9 rounded-lg bg-brand-red/10 flex items-center justify-center flex-shrink-0 group-hover:bg-brand-red/20 transition-colors">
+                    <div className="icon-bare flex flex-shrink-0 transition-colors">
                       <MapPin size={18} weight="bold" className="text-brand-red" />
                     </div>
                     <div>
@@ -278,9 +279,9 @@ export default function EpavistePage() {
                   <Link
                     key={region.slug}
                     href={`/epaviste/${region.slug}`}
-                    className="flex items-center gap-3 p-4 bg-white rounded-xl border border-neutral-200 hover:border-brand-red/30 hover:shadow-md transition-all duration-300 group"
+                    className="flex items-center gap-3 p-4 bg-white rounded-xl border border-neutral-200 hover:border-brand-red/30 transition-all duration-300 group"
                   >
-                    <div className="w-9 h-9 rounded-lg bg-brand-red/10 flex items-center justify-center flex-shrink-0 group-hover:bg-brand-red/20 transition-colors">
+                    <div className="icon-bare flex flex-shrink-0 transition-colors">
                       <MapPin size={18} weight="bold" className="text-brand-red" />
                     </div>
                     <div>
@@ -301,9 +302,9 @@ export default function EpavistePage() {
       <section className="py-24 bg-white relative overflow-hidden border-t border-b border-neutral-200">
 
         <div className="container mx-auto px-4 relative z-10">
-          <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-10">
-              <span className="inline-block text-brand-red text-sm font-semibold tracking-wider uppercase mb-4">Devis gratuit</span>
+          <div className="form-split max-w-4xl mx-auto">
+            <div className="section-head mb-10">
+              <span className="inline-block text-brand-red text-sm font-semibold mb-4">Devis gratuit</span>
               <h2 className="text-3xl md:text-5xl font-bold text-brand-navy mb-4 tracking-tight">
                 Demandez votre enlèvement gratuit
               </h2>

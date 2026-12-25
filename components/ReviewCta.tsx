@@ -31,7 +31,7 @@ function ReviewCtaInner() {
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => trackReviewCtaClick(src)}
-          className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-brand-navy text-white font-semibold hover:bg-brand-navy/90 transition-colors"
+          className="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-brand-navy text-white font-semibold hover:bg-brand-navy/90 transition-colors"
         >
           <GoogleLogo size={22} weight="bold" />
           Laisser un avis sur Google

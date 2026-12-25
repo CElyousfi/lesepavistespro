@@ -138,7 +138,7 @@ export default async function BlogPost({ params }: Props) {
             {/* Article Header */}
             <header className="mb-8">
               <div className="flex flex-wrap items-center gap-3 mb-6">
-                <span className="bg-brand-red text-white px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider">
+                <span className="bg-brand-red text-white px-4 py-1.5 rounded-full text-xs font-semibold">
                   {post.category}
                 </span>
                 <div className="flex items-center gap-4 text-sm text-neutral-500 font-medium">
@@ -246,14 +246,14 @@ export default async function BlogPost({ params }: Props) {
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
                   <a
                     href="tel:+33602427345"
-                    className="inline-flex items-center justify-center gap-2 bg-brand-red text-white px-8 py-4 rounded-full font-semibold hover:bg-brand-red/90 hover:scale-[1.02] transition-all shadow-lg"
+                    className="inline-flex items-center justify-center gap-2 bg-brand-red text-white px-8 py-4 rounded-xl font-semibold hover:bg-brand-red/90 transition-all"
                   >
                     <Phone size={20} weight="bold" />
                     <span>06 02 42 73 45</span>
                   </a>
                   <Link
                     href="/blog"
-                    className="inline-flex items-center justify-center gap-2 bg-white/10 border border-white/20 text-white hover:bg-white/20 px-8 py-4 rounded-full font-semibold transition-all"
+                    className="inline-flex items-center justify-center gap-2 bg-white/10 border border-white/20 text-white hover:bg-white/20 px-8 py-4 rounded-xl font-semibold transition-all"
                   >
                     <ArrowLeft size={20} weight="bold" />
                     <span>Retour au blog</span>
@@ -275,9 +275,9 @@ export default async function BlogPost({ params }: Props) {
                     <Link
                       key={relatedPost.slug}
                       href={`/blog/${relatedPost.slug}`}
-                      className="bg-white rounded-2xl p-6 border border-neutral-200 hover:border-brand-red/20 hover:shadow-md transition-all duration-500 group block"
+                      className="bg-white rounded-2xl p-6 border border-neutral-200 hover:border-brand-red/20 transition-all duration-500 group block"
                     >
-                      <span className="text-xs font-semibold text-brand-red mb-3 block uppercase tracking-wide">
+                      <span className="text-xs font-semibold text-brand-red mb-3 block">
                         {relatedPost.category}
                       </span>
                       <h4 className="text-lg font-bold text-brand-navy mb-3 group-hover:text-brand-red transition-colors line-clamp-2">

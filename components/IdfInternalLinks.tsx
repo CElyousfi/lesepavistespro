@@ -97,8 +97,8 @@ export default function IdfInternalLinks({ service, currentDeptSlug, currentCity
     <section className="py-16 sm:py-20 bg-white border-t border-neutral-200">
       <div className="container mx-auto px-4">
         <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-10 sm:mb-14">
-            <span className={`${isGold ? 'text-brand-gold' : 'text-brand-red'} font-semibold tracking-wider uppercase text-sm mb-4 block`}>
+          <div className="section-head mb-10 sm:mb-14">
+            <span className={`${isGold ? 'text-brand-gold' : 'text-brand-red'} font-semibold text-sm mb-4 block`}>
               Maillage Île-de-France
             </span>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-brand-navy tracking-tight">
@@ -160,11 +160,11 @@ export default function IdfInternalLinks({ service, currentDeptSlug, currentCity
             <p className="text-neutral-500 text-sm mb-3">Vous cherchez un autre service en Île-de-France ?</p>
             <Link
               href={`/${otherService}/ile-de-france`}
-              className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold transition-all ${
-                isGold
-                  ? 'bg-brand-red/10 text-brand-red hover:bg-brand-red/20'
-                  : 'bg-brand-gold/10 text-brand-gold hover:bg-brand-gold/20'
-              }`}
+              className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all ${
+ isGold
+ ? 'bg-brand-red/10 text-brand-red hover:bg-brand-red/20'
+ : 'bg-brand-gold/10 text-brand-gold hover:bg-brand-gold/20'
+ }`}
             >
               {otherServiceLabel} en Île-de-France →
             </Link>

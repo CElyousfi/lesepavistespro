@@ -1,6 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
+import { AsidePhoto } from '@/components/Photo';
 import { Phone, WhatsappLogo, CheckCircle, Clock, Shield, MapPin, CurrencyEur } from '@phosphor-icons/react';
 import Link from 'next/link';
 import Header from '@/components/Header';
@@ -85,7 +86,7 @@ export default function RachatRegionClientPage({ region, isIdf, idfRegionContent
             pageType="department"
             className="w-full sm:w-auto sm:min-w-[280px]"
           />
-          <a href="tel:+33602427345" className="inline-flex items-center justify-center gap-3 px-6 py-4 bg-brand-navy/5 hover:bg-brand-navy/10 border border-neutral-200 text-brand-navy rounded-full font-semibold transition-all">
+          <a href="tel:+33602427345" className="inline-flex items-center justify-center gap-3 px-6 py-4 bg-brand-navy/5 hover:bg-brand-navy/10 border border-neutral-200 text-brand-navy rounded-xl font-semibold transition-all">
             <Phone size={20} weight="bold" />
             06 02 42 73 45
           </a>
@@ -93,7 +94,7 @@ export default function RachatRegionClientPage({ region, isIdf, idfRegionContent
             href={whatsappUrl(`Bonjour, je souhaite vendre ma voiture en ${region.name}`)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-3 px-6 py-4 bg-whatsapp text-white rounded-full font-semibold transition-all hover:bg-whatsapp-hover"
+            className="inline-flex items-center justify-center gap-3 px-6 py-4 bg-whatsapp text-brand-navy rounded-xl font-semibold transition-all hover:bg-whatsapp-hover"
           >
             <WhatsappLogo size={20} weight="fill" />
             Estimation WhatsApp
@@ -119,7 +120,7 @@ export default function RachatRegionClientPage({ region, isIdf, idfRegionContent
 
       {/* Service Description */}
       <section className="py-16 sm:py-24 bg-brand-surface">
-        <div className="container mx-auto px-4">
+        <div className="with-aside container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold text-brand-navy mb-6 sm:mb-8 leading-tight tracking-tight">
               Rachat de voiture <span className="text-brand-gold">en {region.name}</span>
@@ -141,6 +142,7 @@ export default function RachatRegionClientPage({ region, isIdf, idfRegionContent
               </p>
             </div>
           </div>
+          <AsidePhoto name="signature" />
         </div>
       </section>
 
@@ -148,8 +150,8 @@ export default function RachatRegionClientPage({ region, isIdf, idfRegionContent
       <section className="py-16 sm:py-24 bg-white border-y border-neutral-200">
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
-            <div className="text-center mb-10 sm:mb-16">
-              <span className="inline-block text-brand-gold text-sm font-semibold tracking-wider uppercase mb-4">Zones d&apos;intervention</span>
+            <div className="section-head mb-10 sm:mb-16">
+              <span className="inline-block text-brand-gold text-sm font-semibold mb-4">Zones d&apos;intervention</span>
               <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold text-brand-navy mb-6 tracking-tight">
                 Rachat de voiture dans tous les départements
               </h2>
@@ -163,9 +165,9 @@ export default function RachatRegionClientPage({ region, isIdf, idfRegionContent
                 <Link
                   key={dept.slug}
                   href={`/rachat-voiture/${dept.slug}`}
-                  className="flex items-center gap-3 p-4 bg-white rounded-xl border border-neutral-200 hover:border-brand-gold/30 hover:shadow-md transition-all duration-300 group"
+                  className="flex items-center gap-3 p-4 bg-white rounded-xl border border-neutral-200 hover:border-brand-gold/30 transition-all duration-300 group"
                 >
-                  <div className="w-9 h-9 rounded-lg bg-brand-gold/10 flex items-center justify-center flex-shrink-0 group-hover:bg-brand-gold/20 transition-colors">
+                  <div className="icon-bare flex flex-shrink-0 transition-colors">
                     <MapPin size={18} weight="bold" className="text-brand-gold" />
                   </div>
                   <div className="min-w-0">
@@ -185,17 +187,17 @@ export default function RachatRegionClientPage({ region, isIdf, idfRegionContent
       <section className="py-16 sm:py-24 bg-brand-surface">
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
-            <div className="text-center mb-10 sm:mb-16">
-              <span className="text-brand-gold font-semibold tracking-wider uppercase text-sm mb-4 block">Types de véhicules</span>
+            <div className="section-head mb-10 sm:mb-16">
+              <span className="text-brand-gold font-semibold text-sm mb-4 block">Types de véhicules</span>
               <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold text-brand-navy tracking-tight">
                 Nous rachetons tous types de véhicules
               </h2>
             </div>
 
             <div className="grid md:grid-cols-2 gap-4">
-              <div className="bg-white p-5 sm:p-8 rounded-2xl border border-neutral-200 hover:border-brand-gold/30 hover:shadow-md transition-all duration-500 group">
+              <div className="bg-white p-5 sm:p-8 rounded-2xl border border-neutral-200 hover:border-brand-gold/30 transition-all duration-500 group">
                 <div className="flex gap-5">
-                  <div className="w-12 h-12 rounded-xl bg-brand-gold/10 flex items-center justify-center flex-shrink-0 group-hover:bg-brand-gold/20 transition-colors text-brand-gold">
+                  <div className="icon-bare flex flex-shrink-0 transition-colors text-brand-gold">
                     <CheckCircle size={24} weight="fill" />
                   </div>
                   <div>
@@ -207,9 +209,9 @@ export default function RachatRegionClientPage({ region, isIdf, idfRegionContent
                 </div>
               </div>
 
-              <div className="bg-white p-5 sm:p-8 rounded-2xl border border-neutral-200 hover:border-brand-gold/30 hover:shadow-md transition-all duration-500 group">
+              <div className="bg-white p-5 sm:p-8 rounded-2xl border border-neutral-200 hover:border-brand-gold/30 transition-all duration-500 group">
                 <div className="flex gap-5">
-                  <div className="w-12 h-12 rounded-xl bg-brand-gold/10 flex items-center justify-center flex-shrink-0 group-hover:bg-brand-gold/20 transition-colors text-brand-gold">
+                  <div className="icon-bare flex flex-shrink-0 transition-colors text-brand-gold">
                     <CheckCircle size={24} weight="fill" />
                   </div>
                   <div>
@@ -221,9 +223,9 @@ export default function RachatRegionClientPage({ region, isIdf, idfRegionContent
                 </div>
               </div>
 
-              <div className="bg-white p-5 sm:p-8 rounded-2xl border border-neutral-200 hover:border-brand-gold/30 hover:shadow-md transition-all duration-500 group">
+              <div className="bg-white p-5 sm:p-8 rounded-2xl border border-neutral-200 hover:border-brand-gold/30 transition-all duration-500 group">
                 <div className="flex gap-5">
-                  <div className="w-12 h-12 rounded-xl bg-brand-gold/10 flex items-center justify-center flex-shrink-0 group-hover:bg-brand-gold/20 transition-colors text-brand-gold">
+                  <div className="icon-bare flex flex-shrink-0 transition-colors text-brand-gold">
                     <CheckCircle size={24} weight="fill" />
                   </div>
                   <div>
@@ -235,9 +237,9 @@ export default function RachatRegionClientPage({ region, isIdf, idfRegionContent
                 </div>
               </div>
 
-              <div className="bg-white p-5 sm:p-8 rounded-2xl border border-neutral-200 hover:border-brand-gold/30 hover:shadow-md transition-all duration-500 group">
+              <div className="bg-white p-5 sm:p-8 rounded-2xl border border-neutral-200 hover:border-brand-gold/30 transition-all duration-500 group">
                 <div className="flex gap-5">
-                  <div className="w-12 h-12 rounded-xl bg-brand-gold/10 flex items-center justify-center flex-shrink-0 group-hover:bg-brand-gold/20 transition-colors text-brand-gold">
+                  <div className="icon-bare flex flex-shrink-0 transition-colors text-brand-gold">
                     <CheckCircle size={24} weight="fill" />
                   </div>
                   <div>
@@ -257,8 +259,8 @@ export default function RachatRegionClientPage({ region, isIdf, idfRegionContent
       <section className="py-16 sm:py-24 bg-white border-t border-neutral-200">
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
-            <div className="text-center mb-10 sm:mb-16">
-              <span className="inline-block text-brand-gold text-sm font-semibold tracking-wider uppercase mb-4">Services associés</span>
+            <div className="section-head mb-10 sm:mb-16">
+              <span className="inline-block text-brand-gold text-sm font-semibold mb-4">Services associés</span>
               <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold text-brand-navy tracking-tight">
                 Nos autres services en {region.name}
               </h2>
@@ -266,7 +268,7 @@ export default function RachatRegionClientPage({ region, isIdf, idfRegionContent
             <div className="grid md:grid-cols-2 gap-4">
               <Link
                 href={`/epaviste/${region.slug}`}
-                className="group p-5 sm:p-8 bg-white rounded-2xl border border-neutral-200 hover:border-brand-red/20 hover:shadow-md transition-all duration-500"
+                className="group p-5 sm:p-8 bg-white rounded-2xl border border-neutral-200 hover:border-brand-red/20 transition-all duration-500"
               >
                 <h3 className="text-lg font-bold text-brand-navy mb-2 group-hover:text-brand-red transition-colors">
                   Épaviste en {region.name}
@@ -280,7 +282,7 @@ export default function RachatRegionClientPage({ region, isIdf, idfRegionContent
               </Link>
               <Link
                 href="/rachat-voiture"
-                className="group p-5 sm:p-8 bg-white rounded-2xl border border-neutral-200 hover:border-brand-gold/30 hover:shadow-md transition-all duration-500"
+                className="group p-5 sm:p-8 bg-white rounded-2xl border border-neutral-200 hover:border-brand-gold/30 transition-all duration-500"
               >
                 <h3 className="text-lg font-bold text-brand-navy mb-2 group-hover:text-brand-gold transition-colors">
                   Rachat voiture partout en France
@@ -300,9 +302,9 @@ export default function RachatRegionClientPage({ region, isIdf, idfRegionContent
       {/* Conversion Form Section */}
       <section className="py-16 sm:py-24 bg-white relative overflow-hidden border-t border-b border-neutral-200">
         <div className="container mx-auto px-4 relative z-10">
-          <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-8 sm:mb-10">
-              <span className="inline-block text-brand-gold text-sm font-semibold tracking-wider uppercase mb-4">Estimation gratuite</span>
+          <div className="form-split max-w-4xl mx-auto">
+            <div className="section-head mb-8 sm:mb-10">
+              <span className="inline-block text-brand-gold text-sm font-semibold mb-4">Estimation gratuite</span>
               <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold text-brand-navy mb-4 tracking-tight">
                 Obtenez votre estimation gratuite
               </h2>

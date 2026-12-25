@@ -222,7 +222,7 @@ export default async function CentreVhuPage({ params }: { params: Promise<{ depa
             </section>
 
             <section>
-              <h2 className="text-2xl sm:text-3xl font-bold text-brand-navy tracking-tight mb-6 text-center">Demander un enlèvement {d.locative}</h2>
+              <h2 className="text-2xl sm:text-3xl font-bold text-brand-navy tracking-tight mb-6">Demander un enlèvement {d.locative}</h2>
               <ConversionForm trigger="inline" defaultService="epaviste" pageType="department" departmentName={d.name} />
             </section>
           </div>

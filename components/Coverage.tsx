@@ -25,13 +25,13 @@ interface CoverageProps {
 const Coverage = ({ regions, topCities }: CoverageProps) => {
 
   return (
-    <section id="couverture" className="py-24 md:py-32 bg-white relative">
+    <section id="couverture" className="py-20 md:py-28 bg-brand-surface relative">
 
       <div className="container mx-auto px-4 relative z-10">
         <div className="max-w-6xl mx-auto">
           <ScrollAnimation>
-            <div className="text-center max-w-3xl mx-auto mb-16">
-              <span className="inline-block text-brand-red text-sm font-semibold tracking-wider uppercase mb-4">Couverture nationale</span>
+            <div className="section-head max-w-3xl mb-16">
+              <span className="inline-block text-brand-red text-sm font-semibold mb-4">Couverture nationale</span>
               <h2 className="text-3xl md:text-5xl font-bold text-brand-navy mb-4 tracking-tight">
                 Nous intervenons aussi partout en France
               </h2>
@@ -44,8 +44,8 @@ const Coverage = ({ regions, topCities }: CoverageProps) => {
 
           {/* IDF priority signal */}
           <ScrollAnimation>
-            <div className="flex justify-center mb-8">
-              <div className="inline-flex items-center gap-2 px-4 py-2 bg-brand-red/5 border border-brand-red/20 rounded-full text-sm">
+            <div className="mb-8">
+              <div className="inline-flex items-center gap-2 text-base">
                 <MapPin size={16} weight="bold" className="text-brand-red" />
                 <span className="font-semibold text-brand-navy">Notre base&nbsp;:</span>
                 <Link href="/epaviste/ile-de-france" className="text-brand-red font-bold hover:underline">
@@ -60,15 +60,15 @@ const Coverage = ({ regions, topCities }: CoverageProps) => {
           </ScrollAnimation>
 
           {/* Regions Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 mb-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2 mb-12">
             {regions.map((region, index) => (
               <ScrollAnimation key={region.slug} delay={index * 0.03}>
                 <Link
                   href={`/epaviste/${region.slug}`}
-                  className="block bg-white rounded-xl p-5 border border-neutral-200 hover:border-brand-red/30 hover:shadow-md transition-all duration-300 group"
+                  className="block bg-white rounded-xl p-5 border border-neutral-200 hover:border-brand-navy transition-all duration-300 group"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-lg bg-brand-red/10 flex items-center justify-center flex-shrink-0 group-hover:bg-brand-red/20 transition-colors">
+                    <div className="icon-bare flex flex-shrink-0 transition-colors">
                       <MapPin size={18} weight="bold" className="text-brand-red" />
                     </div>
                     <div className="flex-1 min-w-0">
@@ -87,8 +87,8 @@ const Coverage = ({ regions, topCities }: CoverageProps) => {
 
           {/* Key Cities */}
           <ScrollAnimation>
-            <div className="bg-brand-surface rounded-2xl p-8 md:p-10 border border-neutral-200">
-              <h3 className="text-xl md:text-2xl font-bold text-brand-navy mb-8 text-center tracking-tight">
+            <div className="">
+              <h3 className="text-xl md:text-2xl font-bold text-brand-navy mb-6">
                 Principales villes desservies hors Île-de-France
               </h3>
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2">
@@ -103,10 +103,10 @@ const Coverage = ({ regions, topCities }: CoverageProps) => {
                   </Link>
                 ))}
               </div>
-              <div className="mt-8 text-center">
+              <div className="mt-8">
                 <Link 
                   href="/zones"
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-brand-red text-white rounded-full font-semibold text-sm hover:bg-brand-red/90 transition-all"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-brand-red text-white rounded-xl font-semibold text-sm hover:bg-brand-red/90 transition-all"
                 >
                   Voir toutes les zones
                   <ArrowRight size={16} weight="bold" />

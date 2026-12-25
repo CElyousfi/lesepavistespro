@@ -24,8 +24,8 @@ export default function ParisHubExtras({ service }: { service: 'epaviste' | 'rac
       <section className="py-16 sm:py-24 bg-white border-t border-neutral-200" id="arrondissements">
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
-            <div className="text-center mb-10">
-              <span className={`inline-block ${accent} text-sm font-semibold tracking-wider uppercase mb-4`}>20 arrondissements</span>
+            <div className="section-head mb-10">
+              <span className={`inline-block ${accent} text-sm font-semibold mb-4`}>20 arrondissements</span>
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-brand-navy tracking-tight">
                 {isRachat ? 'Rachat de voiture dans votre arrondissement' : 'Épaviste dans votre arrondissement'}
               </h2>
@@ -35,7 +35,7 @@ export default function ParisHubExtras({ service }: { service: 'epaviste' | 'rac
                 <li key={a.slug}>
                   <Link
                     href={`/${service}/paris-75/${a.slug}`}
-                    className="flex flex-col h-full p-5 bg-brand-surface rounded-2xl border border-neutral-200 hover:border-brand-red/30 hover:shadow-md transition-all group"
+                    className="flex flex-col h-full p-5 bg-brand-surface rounded-2xl border border-neutral-200 hover:border-brand-red/30 transition-all group"
                   >
                     <span className="flex items-center gap-2 font-bold text-brand-navy group-hover:text-brand-red">
                       <MapPin size={16} weight="bold" className={accent} />

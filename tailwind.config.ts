@@ -62,11 +62,14 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
-        display: ['var(--font-inter)', 'system-ui', 'sans-serif'],
-        serif: ['var(--font-playfair)', 'serif'],
+        sans: ['var(--font-archivo)', 'system-ui', 'sans-serif'],
+        display: ['var(--font-archivo)', 'system-ui', 'sans-serif'],
+        serif: ['var(--font-archivo)', 'system-ui', 'sans-serif'],
       },
       borderRadius: {
+        'lg': '6px',
+        'xl': '8px',
+        '2xl': '10px',
         'pill': '9999px',
         'card': '20px',
         'card-lg': '24px',

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { HeroMedia } from '@/components/Photo';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import FloatingWhatsApp from '@/components/FloatingWhatsApp';
@@ -31,7 +32,8 @@ export default function DocumentsPage() {
 
             <main className="bg-white min-h-screen">
                 {/* Hero Section */}
-                <section className="relative bg-white overflow-hidden pt-32 pb-20">
+                <section className="hero-photo hero-photo--short">
+        <HeroMedia name="signature" />
 
                     <div className="container mx-auto px-4 relative z-10 text-center">
                         <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-navy/[0.05] border border-brand-navy/[0.08] text-sm font-medium text-brand-navy/70 mb-8">
@@ -52,7 +54,7 @@ export default function DocumentsPage() {
                         <div className="max-w-4xl mx-auto grid gap-8">
 
                             {/* Doc 1: Carte Grise */}
-                            <div className="bg-white rounded-2xl p-8 border border-neutral-200 border-l-2 border-l-brand-red hover:shadow-md transition-all duration-500 flex flex-col md:flex-row gap-6">
+                            <div className="bg-white rounded-2xl p-8 border border-neutral-200 border-l-2 border-l-brand-red transition-all duration-500 flex flex-col md:flex-row gap-6">
                                 <div className="shrink-0">
                                     <div className="w-12 h-12 bg-brand-red/10 text-brand-red rounded-xl flex items-center justify-center">
                                         <IdentificationCard size={24} weight="fill" />
@@ -80,7 +82,7 @@ export default function DocumentsPage() {
                             </div>
 
                             {/* Doc 2: Identité */}
-                            <div className="bg-white rounded-2xl p-8 border border-neutral-200 border-l-2 border-l-neutral-300 hover:shadow-md transition-all duration-500 flex flex-col md:flex-row gap-6">
+                            <div className="bg-white rounded-2xl p-8 border border-neutral-200 border-l-2 border-l-neutral-300 transition-all duration-500 flex flex-col md:flex-row gap-6">
                                 <div className="shrink-0">
                                     <div className="w-12 h-12 bg-neutral-100 text-neutral-500 rounded-xl flex items-center justify-center">
                                         <IdentificationCard size={24} weight="fill" />
@@ -109,7 +111,7 @@ export default function DocumentsPage() {
                             </div>
 
                             {/* Doc 3: Non-Gage */}
-                            <div className="bg-white rounded-2xl p-8 border border-neutral-200 border-l-2 border-l-brand-gold hover:shadow-md transition-all duration-500 flex flex-col md:flex-row gap-6">
+                            <div className="bg-white rounded-2xl p-8 border border-neutral-200 border-l-2 border-l-brand-gold transition-all duration-500 flex flex-col md:flex-row gap-6">
                                 <div className="shrink-0">
                                     <div className="w-12 h-12 bg-brand-gold/10 text-brand-gold rounded-xl flex items-center justify-center">
                                         <FileText size={24} weight="fill" />
@@ -125,7 +127,7 @@ export default function DocumentsPage() {
                                             href="https://siv.interieur.gouv.fr/map-usg-ui/do/accueil_certificat"
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="inline-flex items-center gap-2 px-6 py-3 bg-brand-red text-white rounded-full font-semibold text-sm hover:bg-brand-red/90 transition-colors"
+                                            className="inline-flex items-center gap-2 px-6 py-3 bg-brand-red text-white rounded-xl font-semibold text-sm hover:bg-brand-red/90 transition-colors"
                                         >
                                             <DownloadSimple size={18} weight="bold" />
                                             Télécharger sur le site officiel
@@ -138,7 +140,7 @@ export default function DocumentsPage() {
                             </div>
 
                             {/* Doc 4: Certificat de Cession */}
-                            <div className="bg-white rounded-2xl p-8 border border-neutral-200 border-l-2 border-l-neutral-300 hover:shadow-md transition-all duration-500 flex flex-col md:flex-row gap-6">
+                            <div className="bg-white rounded-2xl p-8 border border-neutral-200 border-l-2 border-l-neutral-300 transition-all duration-500 flex flex-col md:flex-row gap-6">
                                 <div className="shrink-0">
                                     <div className="w-12 h-12 bg-neutral-100 text-neutral-500 rounded-xl flex items-center justify-center">
                                         <FileText size={24} weight="fill" />

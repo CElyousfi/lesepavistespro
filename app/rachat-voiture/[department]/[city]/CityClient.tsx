@@ -1,6 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
+import { AsidePhoto } from '@/components/Photo';
 import { CurrencyEur, Shield, MapPin, Clock, CaretRight, Car } from '@phosphor-icons/react';
 import Link from 'next/link';
 import Header from '@/components/Header';
@@ -109,7 +110,7 @@ export default function CityRachatClient({
 
       {/* Service Description */}
       <section className="py-16 sm:py-24 bg-brand-surface">
-        <div className="container mx-auto px-4">
+        <div className="with-aside container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold text-brand-navy mb-6 sm:mb-8 leading-tight tracking-tight">
               Rachat de voiture <span className="text-brand-gold">à {city.name} ({city.postalCode})</span>
@@ -126,6 +127,7 @@ export default function CityRachatClient({
               </p>
             </div>
           </div>
+          <AsidePhoto name="signature" />
         </div>
       </section>
 
@@ -133,8 +135,8 @@ export default function CityRachatClient({
       <section className="py-16 sm:py-24 bg-white border-y border-neutral-200">
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
-            <div className="text-center mb-10 sm:mb-16">
-              <span className="text-brand-gold font-semibold tracking-wider uppercase text-sm mb-4 block">Nos Engagements</span>
+            <div className="section-head mb-10 sm:mb-16">
+              <span className="text-brand-gold font-semibold text-sm mb-4 block">Nos Engagements</span>
               <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold text-brand-navy tracking-tight">
                 Pourquoi nous choisir à {city.name} ?
               </h2>
@@ -175,8 +177,8 @@ export default function CityRachatClient({
         <section className="py-16 sm:py-24 bg-brand-surface">
           <div className="container mx-auto px-4">
             <div className="max-w-4xl mx-auto">
-              <div className="text-center mb-10 sm:mb-16">
-                <span className="inline-block text-brand-gold text-sm font-semibold tracking-wider uppercase mb-4">Villes proches</span>
+              <div className="section-head mb-10 sm:mb-16">
+                <span className="inline-block text-brand-gold text-sm font-semibold mb-4">Villes proches</span>
                 <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold text-brand-navy tracking-tight">
                   Rachat de voiture près de {city.name}
                 </h2>
@@ -187,7 +189,7 @@ export default function CityRachatClient({
                   <Link
                     key={nearbyCity.slug}
                     href={`/rachat-voiture/${nearbyCity.deptSlug ?? department.slug}/${nearbyCity.slug}`}
-                    className="flex items-center gap-3 p-4 bg-white rounded-xl border border-neutral-200 hover:border-brand-gold/30 hover:shadow-md transition-all duration-300 group"
+                    className="flex items-center gap-3 p-4 bg-white rounded-xl border border-neutral-200 hover:border-brand-gold/30 transition-all duration-300 group"
                   >
                     <MapPin size={18} weight="bold" className="text-brand-gold flex-shrink-0" />
                     <div className="min-w-0">
@@ -220,9 +222,9 @@ export default function CityRachatClient({
       {/* Conversion Form */}
       <section className="py-16 sm:py-24 bg-white relative overflow-hidden border-t border-b border-neutral-200">
         <div className="container mx-auto px-4 relative z-10">
-          <div className="max-w-4xl mx-auto">
-            <div className="text-center mb-8 sm:mb-10">
-              <span className="inline-block text-brand-gold text-sm font-semibold tracking-wider uppercase mb-4">Estimation gratuite</span>
+          <div className="form-split max-w-4xl mx-auto">
+            <div className="section-head mb-8 sm:mb-10">
+              <span className="inline-block text-brand-gold text-sm font-semibold mb-4">Estimation gratuite</span>
               <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold text-brand-navy mb-4 tracking-tight">
                 Demandez votre estimation gratuite à {city.name}
               </h2>
@@ -240,7 +242,7 @@ export default function CityRachatClient({
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
             {/* Cross-link to Épaviste */}
-            <div className="mb-8 sm:mb-12 p-5 sm:p-8 bg-white rounded-2xl border border-neutral-200 hover:shadow-md transition-all duration-500">
+            <div className="mb-8 sm:mb-12 p-5 sm:p-8 bg-white rounded-2xl border border-neutral-200 transition-all duration-500">
               <h3 className="text-lg font-bold text-brand-navy mb-3 flex items-center gap-2">
                 <Car size={24} weight="fill" className="text-brand-red" />
                 Votre voiture est une épave ?
@@ -250,7 +252,7 @@ export default function CityRachatClient({
               </p>
               <Link
                 href={`/epaviste/${department.slug}/${city.slug}`}
-                className="inline-flex items-center gap-2 px-6 py-3 bg-brand-red hover:bg-brand-red/90 text-white rounded-full font-semibold transition-all shadow-sm hover:shadow-md text-sm"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-brand-red hover:bg-brand-red/90 text-white rounded-xl font-semibold transition-all shadow-sm text-sm"
               >
                 Épaviste à {city.name}
                 <CaretRight size={16} weight="bold" />
@@ -303,7 +305,7 @@ export default function CityRachatClient({
                       <Link
                         key={neighborCity.slug}
                         href={`/rachat-voiture/${neighborCity.deptSlug ?? department.slug}/${neighborCity.slug}`}
-                        className="flex items-center gap-3 p-4 bg-white rounded-xl border border-neutral-200 hover:border-brand-gold/30 hover:shadow-md transition-all duration-300 group"
+                        className="flex items-center gap-3 p-4 bg-white rounded-xl border border-neutral-200 hover:border-brand-gold/30 transition-all duration-300 group"
                       >
                         <MapPin size={18} weight="bold" className="text-brand-gold flex-shrink-0" />
                         <div className="min-w-0">
