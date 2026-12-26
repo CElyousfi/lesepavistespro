@@ -448,9 +448,12 @@ a.cell:hover { color: var(--red); border-top-color: var(--red) !important; }
 
 @media (min-width: 1024px) {
   .hero-photo { min-height: clamp(40rem, min(92svh, 60vw), 56rem); padding: 7rem 0 4.5rem; justify-content: center; }
-  .hero-photo > .container > div, .hero-photo > .container.text-center > * { max-width: 47vw; }
+  /* --arc: where the red circle starts. The text column always ends before it. */
+  .hero-photo { --arc: 53vw; --col: calc(var(--arc) - var(--pad) - 2.5vw); }
+  .hero-photo--short { --arc: 56vw; }
+  .hero-photo > .container > div, .hero-photo > .container.text-center > * { max-width: var(--col); }
   .hero-photo h1 { font-size: clamp(2.75rem, 4.55vw, 5rem); margin-bottom: 1.5rem; }
-  .hero-photo p { font-size: clamp(1.0625rem, 1.25vw, 1.25rem); max-width: min(38rem, 42vw); }
+  .hero-photo p { font-size: clamp(1.0625rem, 1.25vw, 1.25rem); max-width: min(38rem, var(--col)); }
   .hero-photo__media { position: absolute; inset: 0 0 0 auto; width: 50vw; height: auto; margin: 0; }
   .hero-photo__media::before, .hero-photo__lens { width: min(47vw, 50rem); }
   .hero-photo__media::before { left: 3vw; top: 7.5rem; }
@@ -708,7 +711,6 @@ table thead { background: none; } table th { font-weight: 700; } table :is(th, t
 .cross a.text-sm:not(.rounded-xl) { font-size: 1.0625rem; }
 @media (min-width: 1024px) { .cross { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4rem; } }
 ul.space-y-2.text-sm, .space-y-2 .text-sm { font-size: 1rem; line-height: 1.45; }
-.hero-photo--short > .container.text-center > h1 { max-width: 54vw; }
 section .text-center.max-w-6xl, section .text-center > .max-w-3xl { text-align: left; }
 section:has(.form-split) { padding-top: clamp(4rem, 7.5vw, 7.5rem) !important; }
 .cell > .w-12:first-child, .cell > .w-14:first-child, .cell > .w-10:first-child, .cell :is(h2, h3) > svg { display: none; }
@@ -887,3 +889,9 @@ body:has(.lead input:focus, .combo.is-open) .call-bar { transform: translateY(10
 /* hero buttons go to the next line rather than shrink */
 .hero-photo .flex-col.sm\:flex-row { flex-wrap: wrap; } .hero-photo .flex-col.sm\:flex-row > * { flex-shrink: 0; }
 @media (max-width: 639px) { .hero-photo .flex-col.sm\:flex-row { flex-wrap: nowrap; } }
+
+/* headlines: even lines, and a very long word breaks rather than leaving its column */
+.hero-photo h1 { text-wrap: balance; overflow-wrap: break-word; }
+/* the two parts of a headline are balanced separately, so no word is left alone */
+.hero-photo h1 > br:has(+ span) { display: none; } .hero-photo h1 > br + span { display: block; text-wrap: balance; }
+@media (max-width: 359px) { main.pt-28 h1, main h1.text-3xl { font-size: 1.875rem !important; } }
