@@ -884,3 +884,6 @@ body:has(.lead input:focus, .combo.is-open) .call-bar { transform: translateY(10
 @media (max-width: 1023px) { .pm__side { grid-template-columns: 1fr auto; } .pm__side > .svc { grid-column: 1 / -1; } .pm__side > .pm__france { grid-row: 2; grid-column: 2; } .pm__side > :is(.idf__plates, .pm__regions) { grid-column: 1 / -1; } .pm__side > .pm__name { align-self: center; align-content: center; } .pm__france svg { width: 7rem; } }
 @media (max-width: 639px) { .pm__regions { display: none; } .pm__side { gap: 1.25rem; } }
 
+/* hero buttons go to the next line rather than shrink */
+.hero-photo .flex-col.sm\:flex-row { flex-wrap: wrap; } .hero-photo .flex-col.sm\:flex-row > * { flex-shrink: 0; }
+@media (max-width: 639px) { .hero-photo .flex-col.sm\:flex-row { flex-wrap: nowrap; } }
