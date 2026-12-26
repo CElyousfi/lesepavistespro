@@ -80,7 +80,7 @@ export default function EpavistePage() {
             <p className="text-lg md:text-xl text-neutral-600 mb-12 leading-relaxed max-w-2xl mx-auto">
               Service d&apos;enlèvement d&apos;épave 100% gratuit partout en France.
               Épaviste agréé VHU, intervention 24h/24, certificat de destruction fourni.
-              18 régions couvertes. 06 02 42 73 45.
+              18 régions couvertes. 06&nbsp;02&nbsp;42&nbsp;73&nbsp;45.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
@@ -151,7 +151,7 @@ export default function EpavistePage() {
                 trop ancien, nous nous chargeons de son enlèvement gratuit et de toutes les démarches
                 administratives. Le certificat de destruction vous est remis immédiatement.
               </p>
-              <div className="bg-white p-6 rounded-2xl border-l-2 border-brand-red shadow-sm">
+              <div className="cell bg-white p-6 rounded-2xl border-l-2 border-brand-red shadow-sm">
                 <p className="font-medium text-neutral-700 m-0">
                   Notre réseau d&apos;épavistes professionnels dispose de l&apos;équipement nécessaire pour intervenir
                   même dans les situations difficiles : parking souterrain, terrain enclavé, voirie publique, etc.
@@ -175,7 +175,7 @@ export default function EpavistePage() {
             </div>
 
             <div className="grid md:grid-cols-2 gap-4">
-              <div className="bg-white p-8 rounded-2xl border border-neutral-200 hover:border-brand-red/20 transition-all duration-500 group">
+              <div className="cell bg-white p-8 rounded-2xl border border-neutral-200 hover:border-brand-red/20 transition-all duration-500 group">
                 <div className="flex gap-5">
                   <div className="icon-bare flex flex-shrink-0 transition-colors text-brand-red">
                     <CheckCircle size={24} weight="fill" />
@@ -189,7 +189,7 @@ export default function EpavistePage() {
                 </div>
               </div>
 
-              <div className="bg-white p-8 rounded-2xl border border-neutral-200 hover:border-brand-red/20 transition-all duration-500 group">
+              <div className="cell bg-white p-8 rounded-2xl border border-neutral-200 hover:border-brand-red/20 transition-all duration-500 group">
                 <div className="flex gap-5">
                   <div className="icon-bare flex flex-shrink-0 transition-colors text-brand-red">
                     <Clock size={24} weight="fill" />
@@ -203,7 +203,7 @@ export default function EpavistePage() {
                 </div>
               </div>
 
-              <div className="bg-white p-8 rounded-2xl border border-neutral-200 hover:border-brand-red/20 transition-all duration-500 group">
+              <div className="cell bg-white p-8 rounded-2xl border border-neutral-200 hover:border-brand-red/20 transition-all duration-500 group">
                 <div className="flex gap-5">
                   <div className="icon-bare flex flex-shrink-0 transition-colors text-brand-red">
                     <Shield size={24} weight="fill" />
@@ -217,7 +217,7 @@ export default function EpavistePage() {
                 </div>
               </div>
 
-              <div className="bg-white p-8 rounded-2xl border border-neutral-200 hover:border-brand-red/20 transition-all duration-500 group">
+              <div className="cell bg-white p-8 rounded-2xl border border-neutral-200 hover:border-brand-red/20 transition-all duration-500 group">
                 <div className="flex gap-5">
                   <div className="icon-bare flex flex-shrink-0 transition-colors text-brand-red">
                     <MapPin size={24} weight="fill" />
@@ -256,7 +256,7 @@ export default function EpavistePage() {
                   <Link
                     key={region.slug}
                     href={`/epaviste/${region.slug}`}
-                    className="flex items-center gap-3 p-4 bg-white rounded-xl border border-neutral-200 hover:border-brand-red/30 transition-all duration-300 group"
+                    className="row-link flex items-center gap-3 p-4 bg-white rounded-xl border border-neutral-200 hover:border-brand-red/30 transition-all duration-300 group"
                   >
                     <div className="icon-bare flex flex-shrink-0 transition-colors">
                       <MapPin size={18} weight="bold" className="text-brand-red" />
@@ -279,7 +279,7 @@ export default function EpavistePage() {
                   <Link
                     key={region.slug}
                     href={`/epaviste/${region.slug}`}
-                    className="flex items-center gap-3 p-4 bg-white rounded-xl border border-neutral-200 hover:border-brand-red/30 transition-all duration-300 group"
+                    className="row-link flex items-center gap-3 p-4 bg-white rounded-xl border border-neutral-200 hover:border-brand-red/30 transition-all duration-300 group"
                   >
                     <div className="icon-bare flex flex-shrink-0 transition-colors">
                       <MapPin size={18} weight="bold" className="text-brand-red" />

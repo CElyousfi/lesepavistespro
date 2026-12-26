@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { HeroMedia } from '@/components/Photo';
+import { AsidePhoto } from '@/components/Photo';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import FloatingWhatsApp from '@/components/FloatingWhatsApp';
@@ -51,10 +52,10 @@ export default function DocumentsPage() {
                 {/* Checklist Section */}
                 <section className="py-16">
                     <div className="container mx-auto px-4">
-                        <div className="max-w-4xl mx-auto grid gap-8">
+                        <div className="docs-grid">
 
                             {/* Doc 1: Carte Grise */}
-                            <div className="bg-white rounded-2xl p-8 border border-neutral-200 border-l-2 border-l-brand-red transition-all duration-500 flex flex-col md:flex-row gap-6">
+                            <div className="cell bg-white rounded-2xl p-8 border border-neutral-200 border-l-2 border-l-brand-red transition-all duration-500 flex flex-col md:flex-row gap-6">
                                 <div className="shrink-0">
                                     <div className="w-12 h-12 bg-brand-red/10 text-brand-red rounded-xl flex items-center justify-center">
                                         <IdentificationCard size={24} weight="fill" />
@@ -82,7 +83,7 @@ export default function DocumentsPage() {
                             </div>
 
                             {/* Doc 2: Identité */}
-                            <div className="bg-white rounded-2xl p-8 border border-neutral-200 border-l-2 border-l-neutral-300 transition-all duration-500 flex flex-col md:flex-row gap-6">
+                            <div className="cell bg-white rounded-2xl p-8 border border-neutral-200 border-l-2 border-l-neutral-300 transition-all duration-500 flex flex-col md:flex-row gap-6">
                                 <div className="shrink-0">
                                     <div className="w-12 h-12 bg-neutral-100 text-neutral-500 rounded-xl flex items-center justify-center">
                                         <IdentificationCard size={24} weight="fill" />
@@ -111,7 +112,7 @@ export default function DocumentsPage() {
                             </div>
 
                             {/* Doc 3: Non-Gage */}
-                            <div className="bg-white rounded-2xl p-8 border border-neutral-200 border-l-2 border-l-brand-gold transition-all duration-500 flex flex-col md:flex-row gap-6">
+                            <div className="cell bg-white rounded-2xl p-8 border border-neutral-200 border-l-2 border-l-brand-gold transition-all duration-500 flex flex-col md:flex-row gap-6">
                                 <div className="shrink-0">
                                     <div className="w-12 h-12 bg-brand-gold/10 text-brand-gold rounded-xl flex items-center justify-center">
                                         <FileText size={24} weight="fill" />
@@ -140,7 +141,7 @@ export default function DocumentsPage() {
                             </div>
 
                             {/* Doc 4: Certificat de Cession */}
-                            <div className="bg-white rounded-2xl p-8 border border-neutral-200 border-l-2 border-l-neutral-300 transition-all duration-500 flex flex-col md:flex-row gap-6">
+                            <div className="cell bg-white rounded-2xl p-8 border border-neutral-200 border-l-2 border-l-neutral-300 transition-all duration-500 flex flex-col md:flex-row gap-6">
                                 <div className="shrink-0">
                                     <div className="w-12 h-12 bg-neutral-100 text-neutral-500 rounded-xl flex items-center justify-center">
                                         <FileText size={24} weight="fill" />
@@ -151,7 +152,7 @@ export default function DocumentsPage() {
                                     <p className="text-neutral-600 mb-4 text-sm">
                                         Ce formulaire sera rempli et signé le jour de l&apos;enlèvement avec notre épaviste. Il officialise le transfert de propriété pour destruction.
                                     </p>
-                                    <div className="bg-brand-red/[0.04] p-4 rounded-lg border border-brand-red/10">
+                                    <div className="font-semibold">
                                         <p className="text-sm text-brand-navy font-semibold">
                                             Nous fournissons ce document le jour J. Vous n&apos;avez pas besoin de l&apos;imprimer.
                                         </p>
@@ -165,7 +166,7 @@ export default function DocumentsPage() {
 
                 {/* Special cases */}
                 <section className="py-16 md:py-20 border-t border-neutral-200">
-                    <div className="container mx-auto px-4">
+                    <div className="with-aside container mx-auto px-4">
                         <div className="max-w-4xl mx-auto">
                             <h2 className="text-2xl md:text-3xl font-bold text-brand-navy mb-6">
                                 Les cas particuliers
@@ -179,7 +180,7 @@ export default function DocumentsPage() {
                             </p>
 
                             <div className="space-y-6">
-                                <div className="bg-white rounded-2xl border border-neutral-200 p-6">
+                                <div className="cell bg-white rounded-2xl border border-neutral-200 p-6">
                                     <h3 className="font-bold text-brand-navy mb-2">Carte grise perdue ou volée</h3>
                                     <p className="text-neutral-600 leading-relaxed">
                                         Une déclaration de perte ou de vol (Cerfa 13753*04) remplace la carte grise,
@@ -190,7 +191,7 @@ export default function DocumentsPage() {
                                     </p>
                                 </div>
 
-                                <div className="bg-white rounded-2xl border border-neutral-200 p-6">
+                                <div className="cell bg-white rounded-2xl border border-neutral-200 p-6">
                                     <h3 className="font-bold text-brand-navy mb-2">Véhicule issu d&apos;une succession</h3>
                                     <p className="text-neutral-600 leading-relaxed">
                                         Il faut un acte de notoriété ou une attestation notariée désignant les
@@ -201,7 +202,7 @@ export default function DocumentsPage() {
                                     </p>
                                 </div>
 
-                                <div className="bg-white rounded-2xl border border-neutral-200 p-6">
+                                <div className="cell bg-white rounded-2xl border border-neutral-200 p-6">
                                     <h3 className="font-bold text-brand-navy mb-2">Vous n&apos;êtes pas le titulaire de la carte grise</h3>
                                     <p className="text-neutral-600 leading-relaxed">
                                         Une procuration écrite et signée par le titulaire, avec la copie de sa pièce
@@ -211,7 +212,7 @@ export default function DocumentsPage() {
                                     </p>
                                 </div>
 
-                                <div className="bg-white rounded-2xl border border-neutral-200 p-6">
+                                <div className="cell bg-white rounded-2xl border border-neutral-200 p-6">
                                     <h3 className="font-bold text-brand-navy mb-2">Véhicule gagé, saisi ou en opposition</h3>
                                     <p className="text-neutral-600 leading-relaxed">
                                         Le certificat de situation administrative fera apparaître le gage ou
@@ -222,7 +223,7 @@ export default function DocumentsPage() {
                                     </p>
                                 </div>
 
-                                <div className="bg-white rounded-2xl border border-neutral-200 p-6">
+                                <div className="cell bg-white rounded-2xl border border-neutral-200 p-6">
                                     <h3 className="font-bold text-brand-navy mb-2">Véhicule en fourrière</h3>
                                     <p className="text-neutral-600 leading-relaxed">
                                         Vous pouvez abandonner le véhicule au profit de la fourrière ou nous mandater
@@ -256,7 +257,8 @@ export default function DocumentsPage() {
                                 et notre <Link href="/faq" className="text-brand-red hover:underline">FAQ</Link>.
                             </p>
                         </div>
-                    </div>
+                    <AsidePhoto name="signature" />
+        </div>
                 </section>
             </main>
 

@@ -49,10 +49,10 @@ export default function RachatSansCTPage() {
         {/* Hero */}
         <section className="relative bg-white overflow-hidden pt-8 pb-16">
           <div className="container mx-auto px-4">
-            <div className="max-w-4xl mx-auto text-center">
-              <div className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-brand-navy/[0.05] border border-brand-navy/[0.08] mb-10">
-                <span className="w-2 h-2 rounded-full bg-brand-gold animate-pulse"></span>
-                <span className="text-sm font-medium text-brand-navy/70">Guide pratique</span>
+            <div className="max-w-5xl">
+              <div className="flex items-center gap-2.5 mb-4">
+                <span className="w-2 h-2 rounded-full bg-brand-red"></span>
+                <span className="font-semibold">Guide pratique</span>
               </div>
               <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold mb-6 leading-[1.05] tracking-tight text-brand-navy">
                 Rachat sans CT en France
@@ -75,12 +75,12 @@ export default function RachatSansCTPage() {
                 mais sous certaines conditions importantes :
               </p>
 
-              <div className="bg-green-50 border-l-4 border-green-500 p-6 my-6 not-prose">
+              <div className="cell">
                 <div className="flex gap-4">
                   <CheckCircle size={24} weight="bold" className="text-green-600 flex-shrink-0 mt-1" />
                   <div>
-                    <h3 className="font-bold text-green-900 mb-2">Vente légale sans CT si :</h3>
-                    <ul className="text-green-800 space-y-2">
+                    <h3 className="font-bold mb-2">Vente légale sans CT si :</h3>
+                    <ul className="space-y-2">
                       <li>✅ Vente à un professionnel de l&apos;automobile</li>
                       <li>✅ Vente pour destruction (épaviste agréé VHU)</li>
                       <li>✅ Vente pour pièces détachées</li>
@@ -90,12 +90,12 @@ export default function RachatSansCTPage() {
                 </div>
               </div>
 
-              <div className="bg-red-50 border-l-4 border-red-500 p-6 my-6 not-prose">
+              <div className="cell cell--red">
                 <div className="flex gap-4">
                   <Warning size={24} weight="bold" className="text-red-600 flex-shrink-0 mt-1" />
                   <div>
-                    <h3 className="font-bold text-red-900 mb-2">Vente INTERDITE sans CT si :</h3>
-                    <ul className="text-red-800 space-y-2">
+                    <h3 className="font-bold mb-2">Vente INTERDITE sans CT si :</h3>
+                    <ul className="space-y-2">
                       <li>❌ Vente à un particulier pour usage routier</li>
                       <li>❌ CT expiré depuis plus de 6 mois</li>
                       <li>❌ Contre-visite refusée non régularisée</li>
@@ -108,7 +108,7 @@ export default function RachatSansCTPage() {
               <p>Pour vendre légalement votre voiture sans contrôle technique à un professionnel :</p>
 
               <div className="grid md:grid-cols-2 gap-4 my-6 not-prose">
-                <div className="bg-white p-6 rounded-2xl border border-neutral-200">
+                <div className="cell bg-white p-6 rounded-2xl border border-neutral-200">
                   <FileText size={32} weight="fill" className="text-brand-red mb-3" />
                   <h3 className="font-bold text-brand-navy mb-2">Documents obligatoires</h3>
                   <ul className="text-neutral-700 space-y-2 text-sm">
@@ -119,7 +119,7 @@ export default function RachatSansCTPage() {
                   </ul>
                 </div>
 
-                <div className="bg-white p-6 rounded-2xl border border-neutral-200">
+                <div className="cell bg-white p-6 rounded-2xl border border-neutral-200">
                   <Warning size={32} weight="fill" className="text-brand-gold mb-3" />
                   <h3 className="font-bold text-brand-navy mb-2">Mentions obligatoires</h3>
                   <ul className="text-neutral-700 space-y-2 text-sm">
@@ -136,7 +136,7 @@ export default function RachatSansCTPage() {
                 Le prix de rachat d&apos;une voiture sans CT dépend de plusieurs facteurs :
               </p>
 
-              <div className="bg-brand-blue/5 p-6 rounded-xl my-6 not-prose">
+              <div className="cell">
                 <h3 className="font-bold text-brand-navy mb-4 flex items-center gap-2">
                   <CurrencyEur size={24} weight="bold" />
                   Facteurs influençant le prix
@@ -207,17 +207,17 @@ export default function RachatSansCTPage() {
               <h2>Pourquoi choisir Les Épavistes Pro ?</h2>
               
               <div className="grid md:grid-cols-3 gap-4 my-6 not-prose">
-                <div className="text-center p-6 bg-white rounded-2xl border border-neutral-200">
+                <div className="cell">
                   <CheckCircle size={48} weight="fill" className="text-green-600 mx-auto mb-3" />
                   <h3 className="font-bold text-brand-navy mb-2">100% Légal</h3>
                   <p className="text-sm text-neutral-600">Professionnel agréé, toutes démarches conformes</p>
                 </div>
-                <div className="text-center p-6 bg-white rounded-2xl border border-neutral-200">
+                <div className="cell">
                   <CurrencyEur size={48} weight="fill" className="text-brand-gold mx-auto mb-3" />
                   <h3 className="font-bold text-brand-navy mb-2">Meilleur Prix</h3>
                   <p className="text-sm text-neutral-600">Estimation juste et paiement immédiat</p>
                 </div>
-                <div className="text-center p-6 bg-white rounded-2xl border border-neutral-200">
+                <div className="cell">
                   <FileText size={48} weight="fill" className="text-brand-red mx-auto mb-3" />
                   <h3 className="font-bold text-brand-navy mb-2">Sans Tracas</h3>
                   <p className="text-sm text-neutral-600">On s&apos;occupe de tout, enlèvement gratuit</p>
@@ -227,7 +227,7 @@ export default function RachatSansCTPage() {
               <h2>Questions fréquentes</h2>
               
               <div className="space-y-4 my-6">
-                <details className="bg-brand-surface p-6 rounded-2xl">
+                <details className="ask">
                   <summary className="font-bold text-brand-navy cursor-pointer">
                     Puis-je vendre ma voiture avec un CT refusé ?
                   </summary>
@@ -237,7 +237,7 @@ export default function RachatSansCTPage() {
                   </p>
                 </details>
 
-                <details className="bg-brand-surface p-6 rounded-2xl">
+                <details className="ask">
                   <summary className="font-bold text-brand-navy cursor-pointer">
                     Quel est le délai pour vendre sans CT ?
                   </summary>
@@ -247,7 +247,7 @@ export default function RachatSansCTPage() {
                   </p>
                 </details>
 
-                <details className="bg-brand-surface p-6 rounded-2xl">
+                <details className="ask">
                   <summary className="font-bold text-brand-navy cursor-pointer">
                     Que devient ma voiture après la vente ?
                   </summary>

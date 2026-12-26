@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { fr } from '@/lib/typo';
 import { Photo, type PhotoName } from '../Photo';
 
 const STEP_PHOTOS: PhotoName[] = ['appel', 'pavillon', 'vhu', 'cles'];
@@ -63,7 +64,7 @@ export default function HomeProcess() {
             <li key={step.number} data-step={i} ref={(el) => { items.current[i] = el; }} className={i === active ? 'is-on' : ''}>
               <div className="hm-process__n">{step.number}</div>
               <h3>{step.title}</h3>
-              <p>{step.description}</p>
+              <p>{fr(step.description)}</p>
             </li>
           ))}
         </ol>

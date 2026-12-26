@@ -56,7 +56,7 @@ export default function IdfExtraContent({
 
             {/* Trust Features */}
             <div className="grid sm:grid-cols-2 gap-4 mt-10">
-              <div className="flex items-start gap-4 p-5 bg-white rounded-xl border border-neutral-200">
+              <div className="cell flex items-start gap-4 p-5 bg-white rounded-xl border border-neutral-200">
                 <div className={`w-10 h-10 rounded-lg ${cls.bg10} flex items-center justify-center shrink-0`}>
                   <Clock size={20} weight="fill" className={cls.text} />
                 </div>
@@ -65,7 +65,7 @@ export default function IdfExtraContent({
                   <p className="text-sm text-neutral-600">Sous 2h en petite couronne, sous 24h en grande couronne. 24h/24, 7j/7.</p>
                 </div>
               </div>
-              <div className="flex items-start gap-4 p-5 bg-white rounded-xl border border-neutral-200">
+              <div className="cell flex items-start gap-4 p-5 bg-white rounded-xl border border-neutral-200">
                 <div className={`w-10 h-10 rounded-lg ${cls.bg10} flex items-center justify-center shrink-0`}>
                   <Shield size={20} weight="fill" className={cls.text} />
                 </div>
@@ -74,7 +74,7 @@ export default function IdfExtraContent({
                   <p className="text-sm text-neutral-600">Partenaire agréé préfecture N° PR9500003D. Certificat de destruction immédiat.</p>
                 </div>
               </div>
-              <div className="flex items-start gap-4 p-5 bg-white rounded-xl border border-neutral-200">
+              <div className="cell flex items-start gap-4 p-5 bg-white rounded-xl border border-neutral-200">
                 <div className={`w-10 h-10 rounded-lg ${cls.bg10} flex items-center justify-center shrink-0`}>
                   <Leaf size={20} weight="fill" className={cls.text} />
                 </div>
@@ -83,7 +83,7 @@ export default function IdfExtraContent({
                   <p className="text-sm text-neutral-600">95% des matériaux recyclés. Dépollution conforme directive EU 2000/53/CE.</p>
                 </div>
               </div>
-              <div className="flex items-start gap-4 p-5 bg-white rounded-xl border border-neutral-200">
+              <div className="cell flex items-start gap-4 p-5 bg-white rounded-xl border border-neutral-200">
                 <div className={`w-10 h-10 rounded-lg ${cls.bg10} flex items-center justify-center shrink-0`}>
                   <CheckCircle size={20} weight="fill" className={cls.text} />
                 </div>
@@ -107,7 +107,7 @@ export default function IdfExtraContent({
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-brand-navy mb-6 leading-tight tracking-tight">
               Étude de cas : intervention en {displayName}
             </h2>
-            <div className="bg-brand-surface rounded-2xl p-6 sm:p-8 border border-neutral-200">
+            <div className="cell bg-brand-surface rounded-2xl p-6 sm:p-8 border border-neutral-200">
               <p className="text-neutral-600 text-base sm:text-lg leading-relaxed italic">
                 &ldquo;{deptContent.caseStudy}&rdquo;
               </p>
@@ -149,7 +149,7 @@ export default function IdfExtraContent({
               </div>
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
                 {testimonials.slice(0, 6).map((t, i) => (
-                  <div key={i} className="bg-brand-surface rounded-2xl p-5 sm:p-6 border border-neutral-200">
+                  <div key={i} className="cell bg-brand-surface rounded-2xl p-5 sm:p-6 border border-neutral-200">
                     <div className="flex items-center gap-1 mb-3">
                       {Array.from({ length: t.rating }).map((_, j) => (
                         <Star key={j} size={16} weight="fill" className={cls.text} />

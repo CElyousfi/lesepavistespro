@@ -20,7 +20,7 @@ export default function RelatedLinks({
 }: RelatedLinksProps) {
   if (variant === 'compact') {
     return (
-      <div className="bg-neutral-50 rounded-xl p-6 border border-neutral-200">
+      <div className="cell bg-neutral-50 rounded-xl p-6 border border-neutral-200">
         <h3 className="text-lg font-semibold text-neutral-900 mb-4">{title}</h3>
         <ul className="space-y-3">
           {links.map((link, index) => (
@@ -40,14 +40,14 @@ export default function RelatedLinks({
   }
 
   return (
-    <div className="bg-gradient-to-br from-neutral-50 to-white rounded-2xl p-8 border border-neutral-200">
+    <div className="cell bg-gradient-to-br from-neutral-50 to-white rounded-2xl p-8 border border-neutral-200">
       <h3 className="text-2xl font-bold text-neutral-900 mb-6">{title}</h3>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {links.map((link, index) => (
           <Link
             key={index}
             href={link.href}
-            className="group p-4 rounded-xl border border-neutral-200 hover:border-brand-blue hover:bg-brand-blue/5 transition-all"
+            className="cell group p-4 rounded-xl border border-neutral-200 hover:border-brand-blue hover:bg-brand-blue/5 transition-all"
           >
             <div className="flex items-start justify-between gap-3">
               <div className="flex-1">

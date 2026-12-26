@@ -1,4 +1,3 @@
-import { Phone, EnvelopeSimple, MapPin } from '@phosphor-icons/react/dist/ssr';
 import Link from 'next/link';
 import Image from 'next/image';
 import { getIdfDepartments, getTopIdfCities } from '@/lib/idf-cities';
@@ -29,142 +28,110 @@ const Footer = () => {
   const intents = getIdfIntents('epaviste').filter((i) => i.slug in FOOTER_INTENTS).slice(0, 6);
 
   return (
-    <footer data-nosnippet className="bg-brand-navy pt-20 pb-28 lg:pb-12">
-      <div className="container mx-auto px-4">
-        <div className="max-w-6xl mx-auto">
+    <footer data-nosnippet className="foot">
+      <Link href="/" className="foot__brand">
+        LesEpavistes<span>pro</span>
+      </Link>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-10 mb-12">
+      <div className="foot__cols">
+        <p className="foot__lead">
+          Épaviste agréé VHU en Île-de-France&nbsp;: enlèvement d&apos;épave gratuit et rachat de véhicules à Paris et dans
+          les 8 départements franciliens. Intervention aussi partout en France.
+        </p>
 
-            {/* Brand Column */}
-            <div className="col-span-2 md:col-span-1">
-              <Link href="/" className="inline-block mb-5">
-                <span className="font-bold text-xl text-white tracking-tight">
-                  LesEpavistes<span className="text-brand-gold">pro</span>
-                </span>
+        <div>
+          <h4>Services</h4>
+          <ul>
+            <li><Link href="/epaviste">Enlèvement d&apos;Épave</Link></li>
+            <li><Link href="/rachat-voiture">Rachat de Voiture</Link></li>
+            <li><Link href="/epaviste/ile-de-france">Épaviste Île-de-France</Link></li>
+            <li><Link href="/rachat-voiture/ile-de-france">Rachat voiture Île-de-France</Link></li>
+            <li><Link href="/zones">Toute la France</Link></li>
+            <li><Link href="/blog">Conseils &amp; Actus</Link></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Informations</h4>
+          <ul>
+            <li><Link href="/mentions-legales">Mentions Légales</Link></li>
+            <li><Link href="/politique-de-confidentialite">Confidentialité</Link></li>
+            <li><Link href="/cookies">Cookies</Link></li>
+            <li><Link href="/faq">FAQ</Link></li>
+            <li><Link href="/avis">Avis clients</Link></li>
+            <li><Link href="/documents">Documents</Link></li>
+            <li><Link href="/conformite-vhu">Conformité VHU</Link></li>
+            <li><Link href="/contact">Contact</Link></li>
+          </ul>
+        </div>
+
+        <div className="foot__contact">
+          <h4>Contact</h4>
+          <ul>
+            <li>
+              <a href={`tel:${NAP.phoneE164}`} className="big">{NAP.phone}</a>
+              <br /><span>7j/7, 24h/24</span>
+            </li>
+            {/* lib/nap.ts — the former contact@lesepavistes.pro had no MX record */}
+            <li><a href={`mailto:${NAP.email}`} className="break-all">{NAP.email}</a></li>
+            <li><span>{NAP.streetAddress ? `${NAP.streetAddress}, ${NAP.postalCode} ${NAP.addressLocality}` : NAP.serviceArea}</span></li>
+          </ul>
+        </div>
+      </div>
+
+      {/* Île-de-France: departments (both services) + top communes */}
+      <nav aria-label="Île-de-France" className="foot__idf">
+        <h4>Épaviste et rachat de voiture en Île-de-France</h4>
+        <ul className="foot__depts">
+          {departments.map((d) => (
+            <li key={d.slug}>
+              <Link href={`/epaviste/${d.slug}`}>
+                {d.name} ({d.code})
               </Link>
-              <p className="text-neutral-400 text-sm leading-relaxed">
-                Épaviste agréé VHU en Île-de-France&nbsp;: enlèvement d&apos;épave gratuit et rachat de véhicules à Paris et dans
-                les 8 départements franciliens. Intervention aussi partout en France.
-              </p>
-            </div>
+              <span> · </span>
+              <Link href={`/rachat-voiture/${d.slug}`}>
+                rachat
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <ul className="foot__run">
+          {intents.map((i) => (
+            <li key={i.slug}>
+              <Link href={`/epaviste/ile-de-france/${i.slug}`}>
+                {FOOTER_INTENTS[i.slug]}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <ul className="foot__run">
+          {topCities.map((c) => (
+            <li key={`${c.deptSlug}/${c.slug}`}>
+              <Link href={`/epaviste/${c.deptSlug}/${c.slug}`}>
+                Épaviste {c.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
-            {/* Services Column */}
-            <div>
-              <h4 className="font-semibold text-sm text-white mb-5">Services</h4>
-              <ul className="space-y-3">
-                <li><Link href="/epaviste" className="text-neutral-400 hover:text-white text-sm transition-colors">Enlèvement d&apos;Épave</Link></li>
-                <li><Link href="/rachat-voiture" className="text-neutral-400 hover:text-white text-sm transition-colors">Rachat de Voiture</Link></li>
-                <li><Link href="/epaviste/ile-de-france" className="text-neutral-400 hover:text-white text-sm transition-colors">Épaviste Île-de-France</Link></li>
-                <li><Link href="/rachat-voiture/ile-de-france" className="text-neutral-400 hover:text-white text-sm transition-colors">Rachat voiture Île-de-France</Link></li>
-                <li><Link href="/zones" className="text-neutral-400 hover:text-white text-sm transition-colors">Toute la France</Link></li>
-                <li><Link href="/blog" className="text-neutral-400 hover:text-white text-sm transition-colors">Conseils &amp; Actus</Link></li>
-              </ul>
-            </div>
+      <div className="foot__vhu">
+        <div>
+          <Image src="/images/centre-vhu-agree.webp" alt="Centre VHU Agréé" fill sizes="112px" className="object-contain" />
+        </div>
+        <p>
+          Partenaire centre VHU agréé · <span>N° PR9500003D</span>
+        </p>
+      </div>
 
-            {/* Legal Column */}
-            <div>
-              <h4 className="font-semibold text-sm text-white mb-5">Informations</h4>
-              <ul className="space-y-3">
-                <li><Link href="/mentions-legales" className="text-neutral-400 hover:text-white text-sm transition-colors">Mentions Légales</Link></li>
-                <li><Link href="/politique-de-confidentialite" className="text-neutral-400 hover:text-white text-sm transition-colors">Confidentialité</Link></li>
-                <li><Link href="/cookies" className="text-neutral-400 hover:text-white text-sm transition-colors">Cookies</Link></li>
-                <li><Link href="/faq" className="text-neutral-400 hover:text-white text-sm transition-colors">FAQ</Link></li>
-                <li><Link href="/avis" className="text-neutral-400 hover:text-white text-sm transition-colors">Avis clients</Link></li>
-                <li><Link href="/documents" className="text-neutral-400 hover:text-white text-sm transition-colors">Documents</Link></li>
-                <li><Link href="/conformite-vhu" className="text-neutral-400 hover:text-white text-sm transition-colors">Conformité VHU</Link></li>
-                <li><Link href="/contact" className="text-neutral-400 hover:text-white text-sm transition-colors">Contact</Link></li>
-              </ul>
-            </div>
-
-            {/* Contact Column */}
-            <div>
-              <h4 className="font-semibold text-sm text-white mb-5">Contact</h4>
-              <ul className="space-y-4">
-                <li className="flex items-start gap-3">
-                  <Phone size={16} className="text-brand-gold shrink-0 mt-0.5" />
-                  <span className="text-sm text-neutral-300">
-                    <a href={`tel:${NAP.phoneE164}`} className="hover:text-white">{NAP.phone}</a>
-                    <br /><span className="text-neutral-500">7j/7, 24h/24</span>
-                  </span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <EnvelopeSimple size={16} className="text-brand-gold shrink-0 mt-0.5" />
-                  {/* lib/nap.ts — the former contact@lesepavistes.pro had no MX record */}
-                  <a href={`mailto:${NAP.email}`} className="text-sm text-neutral-300 hover:text-white break-all">{NAP.email}</a>
-                </li>
-                <li className="flex items-start gap-3">
-                  <MapPin size={16} className="text-brand-gold shrink-0 mt-0.5" />
-                  <span className="text-sm text-neutral-300">{NAP.streetAddress ? `${NAP.streetAddress}, ${NAP.postalCode} ${NAP.addressLocality}` : NAP.serviceArea}</span>
-                </li>
-              </ul>
-            </div>
-
-          </div>
-
-          {/* Île-de-France: departments (both services) + top communes */}
-          <nav aria-label="Île-de-France" className="border-t border-white/10 pt-8 pb-6">
-            <h4 className="font-semibold text-sm text-white mb-4">Épaviste et rachat de voiture en Île-de-France</h4>
-            <ul className="grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-2 mb-6">
-              {departments.map((d) => (
-                <li key={d.slug} className="text-sm">
-                  <Link href={`/epaviste/${d.slug}`} className="text-neutral-300 hover:text-white">
-                    {d.name} ({d.code})
-                  </Link>
-                  <span className="text-neutral-600"> · </span>
-                  <Link href={`/rachat-voiture/${d.slug}`} className="text-neutral-500 hover:text-white">
-                    rachat
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <ul className="flex flex-wrap gap-x-4 gap-y-1 mb-4">
-              {intents.map((i) => (
-                <li key={i.slug}>
-                  <Link href={`/epaviste/ile-de-france/${i.slug}`} className="text-xs text-neutral-400 hover:text-neutral-200">
-                    {FOOTER_INTENTS[i.slug]}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <ul className="flex flex-wrap gap-x-4 gap-y-1">
-              {topCities.map((c) => (
-                <li key={`${c.deptSlug}/${c.slug}`}>
-                  <Link href={`/epaviste/${c.deptSlug}/${c.slug}`} className="text-xs text-neutral-500 hover:text-neutral-200">
-                    Épaviste {c.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          {/* VHU Agrément bar */}
-          <div className="pt-8 pb-6 border-t border-white/10 flex items-center justify-center gap-4">
-            <div className="relative w-14 h-8 shrink-0">
-              <Image
-                src="/images/centre-vhu-agree.webp"
-                alt="Centre VHU Agréé"
-                fill
-                sizes="56px"
-                className="rounded object-cover"
-              />
-            </div>
-            <p className="text-neutral-400 text-sm">
-              Partenaire centre VHU agréé · <span className="text-brand-gold font-semibold">N° PR9500003D</span>
-            </p>
-          </div>
-
-          {/* Bottom bar */}
-          <div className="pt-6 border-t border-white/10 flex flex-col items-center md:flex-row md:justify-between gap-4">
-            <p className="text-neutral-500 text-xs">
-              &copy; {currentYear} LesEpavistespro. Tous droits réservés.
-            </p>
-            <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
-              <Link href="/mentions-legales" className="text-neutral-500 hover:text-neutral-300 text-xs transition-colors">Mentions Légales</Link>
-              <Link href="/politique-de-confidentialite" className="text-neutral-500 hover:text-neutral-300 text-xs transition-colors">Confidentialité</Link>
-              <Link href="/cookies" className="text-neutral-500 hover:text-neutral-300 text-xs transition-colors">Cookies</Link>
-            </div>
-          </div>
-
+      <div className="foot__end">
+        <p>
+          &copy; {currentYear} LesEpavistespro. Tous droits réservés.
+        </p>
+        <div>
+          <Link href="/mentions-legales">Mentions Légales</Link>
+          <Link href="/politique-de-confidentialite">Confidentialité</Link>
+          <Link href="/cookies">Cookies</Link>
         </div>
       </div>
     </footer>

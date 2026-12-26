@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { List, X, Phone, WhatsappLogo, EnvelopeSimple, CaretDown } from '@phosphor-icons/react';
@@ -12,50 +12,58 @@ import { IDF_NAV_DEPARTMENTS } from './IdfNav';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [stuck, setStuck] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setStuck(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  // The page behind the open phone menu does not scroll.
+  useEffect(() => {
+    document.documentElement.style.overflow = isMenuOpen ? 'hidden' : '';
+    return () => { document.documentElement.style.overflow = ''; };
+  }, [isMenuOpen]);
 
   return (
     <>
-      <header data-nosnippet className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-neutral-200">
-        <div className="container mx-auto px-4">
-          <div className="relative mx-auto max-w-6xl h-16 lg:h-[4.5rem] flex items-center justify-between">
-            {/* Logo */}
-            <Link href="/" className="flex items-center gap-2 group">
-              <Image src="/logo.png" alt="Les Épavistes Pro" width={64} height={64} className="w-14 h-14 lg:w-16 lg:h-16 -ml-2.5 -mr-2" />
-              <span className="font-bold text-lg text-brand-navy [font-stretch:112%]">
+      <header data-nosnippet className={`site-header fixed top-0 left-0 right-0 z-50 ${stuck ? 'is-stuck' : ''}`}>
+        <div className="hm-wrap">
+          <div className="bar">
+            <Link href="/" className="brand">
+              <Image src="/logo.png" alt="Les Épavistes Pro" width={88} height={88} />
+              <span>
                 LesEpavistes<span className="text-brand-red">pro</span>
               </span>
             </Link>
 
-            {/* Desktop Navigation */}
-            <nav className="hidden lg:flex items-center gap-1">
-              <Link href="/epaviste" className="px-2 xl:px-3 py-2 whitespace-nowrap text-[0.9375rem] font-medium text-brand-navy hover:text-brand-red">
+            <nav className="site-nav">
+              <Link href="/epaviste" className="site-nav__link">
                 Enlèvement
               </Link>
-              <Link href="/rachat-voiture" className="px-2 xl:px-3 py-2 whitespace-nowrap text-[0.9375rem] font-medium text-brand-navy hover:text-brand-red">
+              <Link href="/rachat-voiture" className="site-nav__link">
                 Rachat
               </Link>
               {/* Île-de-France dropdown — CSS hover/focus, links are in the HTML */}
               <div className="relative group">
-                <Link
-                  href="/epaviste/ile-de-france"
-                  className="inline-flex items-center gap-1 px-2 xl:px-3 py-2 whitespace-nowrap text-[0.9375rem] font-medium text-brand-navy hover:text-brand-red"
-                  aria-haspopup="true"
-                >
-                  Île-de-France <CaretDown size={12} weight="bold" />
+                <Link href="/epaviste/ile-de-france" className="site-nav__link" aria-haspopup="true">
+                  Île-de-France <CaretDown size={13} weight="bold" />
                 </Link>
-                <div className="absolute left-1/2 -translate-x-1/2 top-full pt-3 hidden group-hover:block group-focus-within:block z-50">
-                  <div className="w-[36rem] bg-white rounded-2xl border border-neutral-200 shadow-xl p-5">
-                    <div className="flex items-center justify-between mb-3">
-                      <Link href="/epaviste/ile-de-france" className="text-sm font-semibold text-brand-red hover:underline">Épaviste Île-de-France</Link>
-                      <Link href="/rachat-voiture/ile-de-france" className="text-sm font-semibold text-brand-gold hover:underline">Rachat voiture Île-de-France</Link>
+                <div className="absolute left-1/2 -translate-x-1/2 top-full pt-2 hidden group-hover:block group-focus-within:block z-50">
+                  <div className="site-drop">
+                    <div className="site-drop__head">
+                      <Link href="/epaviste/ile-de-france">Épaviste Île-de-France</Link>
+                      <Link href="/rachat-voiture/ile-de-france">Rachat voiture Île-de-France</Link>
                     </div>
-                    <ul className="grid grid-cols-2 gap-x-6 gap-y-1.5">
+                    <ul>
                       {IDF_NAV_DEPARTMENTS.map((d) => (
-                        <li key={d.slug} className="flex items-center justify-between text-sm">
-                          <Link href={`/epaviste/${d.slug}`} className="text-brand-navy hover:text-brand-red font-medium">
+                        <li key={d.slug}>
+                          <Link href={`/epaviste/${d.slug}`}>
                             {d.name} ({d.code})
                           </Link>
-                          <Link href={`/rachat-voiture/${d.slug}`} className="text-xs text-neutral-500 hover:text-brand-gold">
+                          <Link href={`/rachat-voiture/${d.slug}`}>
                             rachat
                           </Link>
                         </li>
@@ -65,26 +73,24 @@ const Header = () => {
                 </div>
               </div>
               {/* S3.3: the Paris hub gets its own top-level entry on every page */}
-              <Link href="/epaviste/paris-75" title="Épaviste Paris" className="px-2 xl:px-3 py-2 whitespace-nowrap text-[0.9375rem] font-medium text-brand-navy hover:text-brand-red">
+              <Link href="/epaviste/paris-75" title="Épaviste Paris" className="site-nav__link">
                 Paris
               </Link>
-              <Link href="/blog" className="px-2 xl:px-3 py-2 whitespace-nowrap text-[0.9375rem] font-medium text-brand-navy hover:text-brand-red">
+              <Link href="/blog" className="site-nav__link">
                 Conseils
               </Link>
-              <Link href="/faq" className="px-2 xl:px-3 py-2 whitespace-nowrap text-[0.9375rem] font-medium text-brand-navy hover:text-brand-red">
+              <Link href="/faq" className="site-nav__link">
                 FAQ
               </Link>
             </nav>
 
-            {/* CTA Buttons */}
-            <div className="hidden lg:flex items-center gap-3">
-              <a href="tel:+33602427345" onClick={() => trackCallClick('header')} className="hidden xl:inline text-[0.9375rem] font-bold text-brand-navy hover:text-brand-red whitespace-nowrap">
+            <div className="site-header__cta">
+              <a href="tel:+33602427345" onClick={() => trackCallClick('header')} className="hidden xl:inline hover:text-brand-red">
                 06 02 42 73 45
               </a>
               <Button
                 variant="primary"
                 size="sm"
-                className="whitespace-nowrap"
                 onClick={() => {
                   const formSection = document.querySelector('section:has(form)');
                   if (formSection) {
@@ -98,14 +104,13 @@ const Header = () => {
               </Button>
             </div>
 
-            {/* Mobile Menu Button */}
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="lg:hidden w-11 h-11 -mr-2 inline-flex items-center justify-center text-brand-navy"
+              className="lg:hidden w-12 h-12 -mr-2 inline-flex items-center justify-center text-brand-navy"
               aria-expanded={isMenuOpen}
               aria-label={isMenuOpen ? "Fermer le menu" : "Ouvrir le menu"}
             >
-              {isMenuOpen ? <X size={24} /> : <List size={24} />}
+              {isMenuOpen ? <X size={28} /> : <List size={28} />}
             </button>
           </div>
         </div>
@@ -115,15 +120,15 @@ const Header = () => {
       <MobileServiceMenu isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)} />
 
       {/* Sticky Mobile CTAs */}
-      <div data-nosnippet className="lg:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-neutral-200 px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] z-50">
-        <div className="grid grid-cols-3 gap-2 max-w-lg mx-auto">
+      <div data-nosnippet className="call-bar lg:hidden fixed bottom-0 left-0 right-0 z-[70]">
+        <div>
           <a
             href="tel:+33602427345"
             onClick={() => trackCallClick('mobile_sticky')}
-            className="flex items-center justify-center gap-2 min-h-12 bg-brand-red text-white px-2 rounded-xl font-semibold hover:bg-brand-red/90 transition-colors"
+            className="bg-brand-red text-white"
           >
             <Phone size={20} weight="bold" />
-            <span className="text-sm">Appeler</span>
+            <span>Appeler</span>
           </a>
 
           <a
@@ -131,24 +136,25 @@ const Header = () => {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackWhatsAppClick('mobile_sticky')}
-            className="flex items-center justify-center gap-2 min-h-12 bg-whatsapp text-brand-navy px-2 rounded-xl font-semibold hover:bg-whatsapp-hover transition-colors"
+            className="bg-whatsapp text-brand-navy"
           >
             <WhatsappLogo size={20} weight="fill" />
-            <span className="text-sm">WhatsApp</span>
+            <span>WhatsApp</span>
           </a>
 
           <button
             onClick={() => {
+              setIsMenuOpen(false);
               trackStickyDevisClick();
               const formSection = document.querySelector('section:has(form)');
               if (formSection) {
                 formSection.scrollIntoView({ behavior: 'smooth' });
               }
             }}
-            className="flex items-center justify-center gap-2 min-h-12 bg-brand-navy/5 text-brand-navy px-2 rounded-xl font-semibold hover:bg-brand-navy/10 transition-colors border border-neutral-200"
+            className="border-2 border-brand-navy text-brand-navy"
           >
             <EnvelopeSimple size={20} weight="bold" />
-            <span className="text-sm">Devis</span>
+            <span>Devis</span>
           </button>
         </div>
       </div>

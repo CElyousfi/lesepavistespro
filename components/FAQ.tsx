@@ -1,10 +1,5 @@
-'use client';
-
-import { useState } from 'react';
-import { CaretDown, Phone, WhatsappLogo } from '@phosphor-icons/react';
-import ScrollAnimation from './ScrollAnimation';
+import FaqSection from './FaqSection';
 import { genericFaqItems, type FaqItem } from '@/lib/faq';
-import { whatsappUrl } from '@/lib/whatsapp';
 
 interface FAQProps {
   /**
@@ -16,101 +11,12 @@ interface FAQProps {
   items?: FaqItem[];
 }
 
-const FAQ = ({ items }: FAQProps) => {
-  const faqs = items && items.length > 0 ? items : genericFaqItems;
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
-
-  const toggleFAQ = (index: number) => {
-    setOpenIndex(openIndex === index ? null : index);
-  };
-
-  return (
-    <>
-      <section className="py-20 md:py-28 bg-white">
-        <div className="container mx-auto px-4">
-          <div className="max-w-6xl mx-auto">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-              {/* Left Column - Title & CTA */}
-              <div className="lg:col-span-5 lg:sticky lg:top-24">
-                <ScrollAnimation>
-                  <span className="inline-block text-brand-red text-sm font-semibold mb-4">Support</span>
-                  <h2 className="text-3xl md:text-5xl font-bold text-brand-navy mb-6 leading-tight tracking-tight">
-                    Questions fréquentes
-                  </h2>
-                  <p className="text-neutral-600 leading-relaxed mb-10">
-                    Tout ce que vous devez savoir sur l&apos;enlèvement d&apos;épave gratuit. Une question spécifique ? Nos experts sont là pour vous répondre.
-                  </p>
-
-                  {/* CTA Buttons */}
-                  <div className="space-y-3">
-                    <a
-                      href="tel:+33602427345"
-                      className="flex items-center gap-4 px-6 py-4 bg-white hover:bg-neutral-50 border border-neutral-200 hover:border-neutral-300 text-brand-navy rounded-2xl font-medium transition-all group shadow-sm"
-                    >
-                      <div className="w-10 h-10 bg-brand-red/10 rounded-xl flex items-center justify-center transition-colors">
-                        <Phone size={20} weight="bold" className="text-brand-red" />
-                      </div>
-                      <div>
-                        <span className="block text-xs text-neutral-500">Une question ?</span>
-                        <span className="font-bold text-brand-navy">06 02 42 73 45</span>
-                      </div>
-                    </a>
-
-                    <a
-                      href={whatsappUrl('Bonjour, je souhaite un devis')}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-4 px-6 py-4 bg-whatsapp/5 hover:bg-whatsapp/10 border border-whatsapp/20 hover:border-whatsapp/30 text-brand-navy rounded-2xl font-medium transition-all group"
-                    >
-                      <div className="w-10 h-10 bg-whatsapp/10 rounded-xl flex items-center justify-center group-hover:bg-whatsapp/20 transition-colors">
-                        <WhatsappLogo size={20} weight="fill" className="text-whatsapp" />
-                      </div>
-                      <span className="font-bold text-brand-navy">WhatsApp</span>
-                    </a>
-                  </div>
-                </ScrollAnimation>
-              </div>
-
-              {/* Right Column - Accordion */}
-              <div className="lg:col-span-7 border-t border-neutral-200">
-                {faqs.map((faq, index) => (
-                  <ScrollAnimation key={index} delay={index * 0.05}>
-                    <div
-                      className="group border-b border-neutral-200"
-                    >
-                      <button
-                        onClick={() => toggleFAQ(index)}
-                        className="w-full text-left py-5 flex items-center justify-between gap-6" aria-expanded={openIndex === index}
-                      >
-                        <h3 className={`font-semibold text-lg transition-colors ${openIndex === index ? 'text-brand-navy' : 'text-brand-navy group-hover:text-brand-red'
-                          }`}>
-                          {faq.question}
-                        </h3>
-                        <div className={`flex-shrink-0 transition-transform duration-200 text-brand-red ${openIndex === index ? 'rotate-180' : ''}`}>
-                          <CaretDown size={18} weight="bold" />
-                        </div>
-                      </button>
-
-                      <div
-                        className={`grid transition-[grid-template-rows] duration-300 ease-out ${openIndex === index ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
-                          }`}
-                      >
-                        <div className="overflow-hidden">
-                          <div className="pb-6 pr-10 text-neutral-600 leading-relaxed">
-                            {faq.answer}
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </ScrollAnimation>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </>
-  );
-};
+const FAQ = ({ items }: FAQProps) => (
+  <FaqSection
+    kicker="Support"
+    intro="Tout ce que vous devez savoir sur l'enlèvement d'épave gratuit. Une question spécifique ? Nos experts sont là pour vous répondre."
+    items={items && items.length > 0 ? items : genericFaqItems}
+  />
+);
 
 export default FAQ;

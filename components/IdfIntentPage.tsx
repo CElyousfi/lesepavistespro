@@ -1,5 +1,7 @@
+import { fr } from '@/lib/typo';
 import Link from 'next/link';
 import { CaretRight, CheckCircle, Clock, Shield, MapPin, Phone } from '@phosphor-icons/react/dist/ssr';
+import { AsidePhoto } from '@/components/Photo';
 import Header from '@/components/Header';
 import LocationHero from '@/components/LocationHero';
 import Breadcrumb from '@/components/Breadcrumb';
@@ -58,11 +60,11 @@ export default function IdfIntentPage({ intent, siblings }: IdfIntentPageProps) 
         </div>
 
         <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-6 leading-[1.08] tracking-tight text-brand-navy">
-          {intent.title}
+          {fr(intent.title)}
         </h1>
 
         <p className="text-base sm:text-lg md:text-xl text-neutral-600 mb-8 leading-relaxed max-w-2xl mx-auto">
-          {intent.description} ☎ 06 02 42 73 45.
+          {fr(intent.description)} ☎&nbsp;06&nbsp;02&nbsp;42&nbsp;73&nbsp;45.
         </p>
 
         <QuickContact service={isRachat ? 'rachat' : 'epaviste'} location="Île-de-France" departmentName="Île-de-France" className="justify-center mb-10" />
@@ -85,7 +87,7 @@ export default function IdfIntentPage({ intent, siblings }: IdfIntentPageProps) 
 
       {/* Hand-written content */}
       <article className="py-16 sm:py-24 bg-white" data-idf-intent="unique">
-        <div className="container mx-auto px-4">
+        <div className="with-aside container mx-auto px-4">
           <div className="max-w-3xl mx-auto">
             {intent.intro.map((p, i) => (
               <p key={i} className="text-lg text-neutral-700 leading-relaxed mb-6">{p}</p>
@@ -93,7 +95,7 @@ export default function IdfIntentPage({ intent, siblings }: IdfIntentPageProps) 
 
             {intent.sections.map((section) => (
               <section key={section.title} className="mt-12">
-                <h2 className="text-2xl sm:text-3xl font-bold text-brand-navy tracking-tight mb-5">{section.title}</h2>
+                <h2 className="text-2xl sm:text-3xl font-bold text-brand-navy tracking-tight mb-5">{fr(section.title)}</h2>
                 {section.paragraphs.map((p, i) => (
                   <p key={i} className="text-neutral-700 leading-relaxed mb-5">{p}</p>
                 ))}
@@ -114,6 +116,7 @@ export default function IdfIntentPage({ intent, siblings }: IdfIntentPageProps) 
               Sources&nbsp;: {sources.join(' · ')}. Mis à jour le {new Date(intent.updatedAt).toLocaleDateString('fr-FR')}.
             </p>
           </div>
+        <AsidePhoto name={service === 'rachat-voiture' ? 'signature' : 'parking'} />
         </div>
       </article>
 
@@ -148,7 +151,7 @@ export default function IdfIntentPage({ intent, siblings }: IdfIntentPageProps) 
       <section className="py-16 sm:py-20 bg-white">
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto grid md:grid-cols-3 gap-6">
-            <div className="p-6 bg-brand-surface rounded-2xl border border-neutral-200">
+            <div className="cell p-6 bg-brand-surface rounded-2xl border border-neutral-200">
               <h2 className="text-lg font-bold text-brand-navy mb-4">{serviceLabel} en Île-de-France</h2>
               <ul className="space-y-2 text-sm">
                 <li>
@@ -166,7 +169,7 @@ export default function IdfIntentPage({ intent, siblings }: IdfIntentPageProps) 
               </ul>
             </div>
 
-            <div className="p-6 bg-brand-surface rounded-2xl border border-neutral-200">
+            <div className="cell p-6 bg-brand-surface rounded-2xl border border-neutral-200">
               <h2 className="text-lg font-bold text-brand-navy mb-4">Communes où ce cas est fréquent</h2>
               <ul className="space-y-3 text-sm">
                 {towns.map((t) => (
@@ -183,7 +186,7 @@ export default function IdfIntentPage({ intent, siblings }: IdfIntentPageProps) 
               </Link>
             </div>
 
-            <div className="p-6 bg-brand-surface rounded-2xl border border-neutral-200">
+            <div className="cell p-6 bg-brand-surface rounded-2xl border border-neutral-200">
               <h2 className="text-lg font-bold text-brand-navy mb-4">
                 {intent.kind === 'marque' ? 'Autres marques' : intent.kind === 'pro' ? 'Autres professionnels' : 'Autres situations'}
               </h2>

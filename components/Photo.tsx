@@ -20,15 +20,17 @@ export type PhotoName = keyof typeof PHOTOS;
 export function Photo({ name, sizes, priority = false, className = '' }: { name: PhotoName; sizes: string; priority?: boolean; className?: string }) {
   const p = PHOTOS[name];
   return (
-    <Image src={p.src} alt="" fill sizes={sizes} priority={priority} className={`object-cover ${className}`} style={{ objectPosition: p.focus }} />
+    <Image src={p.src} alt="" fill sizes={sizes} priority={priority} fetchPriority={priority ? 'high' : undefined} className={`object-cover ${className}`} style={{ objectPosition: p.focus }} />
   );
 }
 
-/** Background of a `.hero-photo` section. */
+/** The photograph of a `.hero-photo` section, framed by the red sun. */
 export function HeroMedia({ name }: { name: PhotoName }) {
   return (
     <div className="hero-photo__media" aria-hidden="true">
-      <Photo name={name} sizes="(max-width: 1023px) 110vw, 100vw" priority />
+      <div className="hero-photo__lens">
+        <Photo name={name} sizes="(max-width: 1023px) 150vw, 84vw" priority />
+      </div>
     </div>
   );
 }
@@ -37,7 +39,7 @@ export function HeroMedia({ name }: { name: PhotoName }) {
 export function AsidePhoto({ name }: { name: PhotoName }) {
   return (
     <div className="aside-photo" aria-hidden="true">
-      <Photo name={name} sizes="(max-width: 1023px) 100vw, 800px" />
+      <Photo name={name} sizes="(max-width: 1023px) 120vw, 80vw" />
     </div>
   );
 }

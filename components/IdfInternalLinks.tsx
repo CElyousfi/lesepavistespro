@@ -106,7 +106,7 @@ export default function IdfInternalLinks({ service, currentDeptSlug, currentCity
             </h2>
             <p className="text-neutral-600 mt-4 max-w-2xl mx-auto">
               Nous intervenons dans les 8 départements d&apos;Île-de-France, soit 1 286 communes couvertes.
-              Intervention rapide 24h/24. 06 02 42 73 45.
+              Intervention rapide 24h/24. 06&nbsp;02&nbsp;42&nbsp;73&nbsp;45.
             </p>
           </div>
 
@@ -118,7 +118,7 @@ export default function IdfInternalLinks({ service, currentDeptSlug, currentCity
                 <Link
                   key={dept.slug}
                   href={`/${service}/${dept.slug}`}
-                  className={`flex items-center gap-2 p-3 sm:p-4 rounded-xl border transition-all text-sm sm:text-base font-medium ${
+                  className={`row-link flex items-center gap-2 p-3 sm:p-4 rounded-xl border transition-all text-sm sm:text-base font-medium ${
                     isCurrent
                       ? `${isGold ? 'border-brand-gold bg-brand-gold/5 text-brand-gold' : 'border-brand-red bg-brand-red/5 text-brand-red'}`
                       : 'border-neutral-200 hover:border-brand-navy/20 hover:bg-brand-navy/[0.02] text-brand-navy'
@@ -142,7 +142,7 @@ export default function IdfInternalLinks({ service, currentDeptSlug, currentCity
                     <Link
                       key={city.slug}
                       href={`/${service}/${city.deptSlug}/${city.slug}`}
-                      className={`px-3 py-1.5 rounded-full text-sm border transition-all ${
+                      className={`chip px-3 py-1.5 rounded-full text-sm border transition-all ${
                         isGold
                           ? 'border-brand-gold/20 hover:bg-brand-gold/5 text-brand-navy hover:border-brand-gold/40'
                           : 'border-brand-red/20 hover:bg-brand-red/5 text-brand-navy hover:border-brand-red/40'
@@ -156,7 +156,7 @@ export default function IdfInternalLinks({ service, currentDeptSlug, currentCity
           )}
 
           {/* Cross-Service Link */}
-          <div className="text-center pt-6 border-t border-neutral-100">
+          <div className="pt-2">
             <p className="text-neutral-500 text-sm mb-3">Vous cherchez un autre service en Île-de-France ?</p>
             <Link
               href={`/${otherService}/ile-de-france`}

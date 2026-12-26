@@ -64,7 +64,7 @@ export default function FAQPage() {
                         <div className="max-w-4xl mx-auto">
                             <FAQ items={genericFaqItems} />
 
-                            <div className="mt-16 bg-brand-surface rounded-2xl p-8 md:p-12 text-center border border-neutral-200">
+                            <div className="cell mt-16 bg-brand-surface rounded-2xl p-8 md:p-12 text-center border border-neutral-200">
                                 <div className="w-14 h-14 bg-brand-red/10 rounded-xl flex items-center justify-center mx-auto mb-6">
                                     <Question size={28} weight="fill" className="text-brand-red" />
                                 </div>

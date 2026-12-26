@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { Phone, CheckCircle, X, ArrowRight, ArrowLeft, Car, Motorcycle } from '@phosphor-icons/react';
+import { Phone, CheckCircle, X, ArrowRight, ArrowLeft, Car, CurrencyEur, Motorcycle, Truck } from '@phosphor-icons/react';
 import { trackFormStart, trackFormSubmit } from '@/lib/analytics';
 import { getLeadAttribution, type LeadAttribution } from '@/lib/lead-attribution';
 import { getMarqueNames, getModelsForMarque } from '@/lib/vehicle-data';
@@ -368,40 +368,39 @@ export default function ConversionFormNew({
   }
 
   const formContent = (
-    <div className={`${trigger === 'inline' ? 'relative' : 'fixed inset-0 z-[100] flex items-end sm:items-center justify-center sm:p-4 bg-black/85 backdrop-blur-md'}`}>
-      <div className={`bg-white shadow-sm w-full border border-neutral-200 ${trigger === 'inline' ? 'max-w-2xl mx-auto rounded-2xl' : 'max-w-2xl max-h-[95vh] sm:max-h-[90vh] overflow-y-auto rounded-t-2xl sm:rounded-2xl'}`}>
+    <div className={`${trigger === 'inline' ? 'relative' : 'fixed inset-0 z-[100] flex items-end sm:items-center justify-center sm:p-4 bg-brand-navy/90'}`}>
+      <div className={`lead ${trigger === 'inline' ? '' : 'max-h-[95dvh] overflow-y-auto max-sm:!rounded-b-none'}`}>
         {/* Header */}
-        <div className="bg-brand-surface p-5 sm:p-6 md:p-8 rounded-t-2xl relative border-b border-neutral-200">
+        <div className="lead__head">
           {trigger === 'button' && (
             <button
               onClick={() => setIsOpen(false)}
-              className="absolute top-6 right-6 p-2 text-neutral-400 hover:text-brand-navy hover:bg-neutral-100 rounded-full transition-colors"
+              className="absolute top-4 right-4 z-10 p-3 grid place-items-center text-brand-navy hover:text-brand-red"
               aria-label="Fermer"
             >
               <X size={24} weight="bold" />
             </button>
           )}
 
-          <div className="mb-6">
-            <div className="text-xs font-bold text-brand-red  mb-2">
+          <div>
+            <div className="lead__step">
               Étape {step} sur 4
             </div>
-            <h2 className="text-2xl md:text-3xl font-bold text-brand-navy">
+            <h2>
               {getStepTitle()}
             </h2>
           </div>
 
           {/* Progress bar */}
-          <div className="h-1 w-full bg-neutral-200 rounded-full overflow-hidden">
+          <div className="lead__bar">
             <div
-              className="h-full bg-brand-red transition-all duration-500 ease-out"
               style={{ width: `${(step / totalSteps) * 100}%` }}
             />
           </div>
         </div>
 
         {/* Form */}
-        <form onSubmit={handleSubmit} className="p-5 sm:p-6 md:p-8">
+        <form onSubmit={handleSubmit}>
           {/* Honeypot anti-bot field — hidden from real users */}
           <div className="absolute -left-[9999px] opacity-0 h-0 w-0 overflow-hidden" aria-hidden="true">
             <label htmlFor="website">Website</label>
@@ -419,7 +418,7 @@ export default function ConversionFormNew({
           <input type="hidden" name="pagePath" value={formData.pagePath || ''} readOnly />
           <input type="hidden" name="landingPath" value={formData.landingPath || ''} readOnly />
           <input type="hidden" name="intent" value={formData.intent || ''} readOnly />
-          <div className="min-h-[260px] sm:min-h-[300px]">
+          <div className={step === 1 ? '' : 'sm:min-h-[16rem]'}>
             {/* Step 1: Service Selection */}
             {step === 1 && (
               <div className="space-y-4 animate-fadeIn">
@@ -430,22 +429,17 @@ export default function ConversionFormNew({
                       updateField('service', 'epaviste');
                       setStep(2);
                     }}
-                    className={`p-5 rounded-xl border transition-all text-left group ${formData.service === 'epaviste'
-                      ? 'border-brand-red/30 bg-brand-red/5'
-                      : 'border-neutral-200 bg-white hover:border-brand-red/20 hover:bg-neutral-50'
-                      }`}
+                    className={`lead__choice ${formData.service === 'epaviste' ? 'is-on' : ''}`}
                   >
-                    <div className="flex items-center gap-4">
-                      <div className={`w-11 h-11 rounded-xl flex items-center justify-center transition-colors ${formData.service === 'epaviste' ? 'bg-brand-red text-white' : 'bg-brand-surface text-brand-navy'
-                        }`}>
-                        <span className="font-bold text-lg">1</span>
-                      </div>
-                      <div className="flex-1">
-                        <h3 className="font-bold text-brand-navy mb-0.5">Enlèvement d&apos;Épave</h3>
-                        <p className="text-sm text-neutral-500">Service 100% gratuit &bull; Certificat VHU</p>
-                      </div>
-                      <ArrowRight size={20} className="text-neutral-400 group-hover:text-brand-red transition-colors" />
+                    <span className="ico">
+                      <Truck size={26} weight="fill" />
+                      <span className="sr-only">1</span>
+                    </span>
+                    <div>
+                      <h3>Enlèvement d&apos;Épave</h3>
+                      <p>Service 100% gratuit &bull; Certificat VHU</p>
                     </div>
+                    <ArrowRight size={22} weight="bold" />
                   </button>
 
                   <button
@@ -454,22 +448,17 @@ export default function ConversionFormNew({
                       updateField('service', 'rachat');
                       setStep(2);
                     }}
-                    className={`p-5 rounded-xl border transition-all text-left group ${formData.service === 'rachat'
-                      ? 'border-brand-gold/30 bg-brand-gold/5'
-                      : 'border-neutral-200 bg-white hover:border-brand-gold/20 hover:bg-neutral-50'
-                      }`}
+                    className={`lead__choice is-gold ${formData.service === 'rachat' ? 'is-on' : ''}`}
                   >
-                    <div className="flex items-center gap-4">
-                      <div className={`w-11 h-11 rounded-xl flex items-center justify-center transition-colors ${formData.service === 'rachat' ? 'bg-brand-gold text-brand-navy' : 'bg-brand-surface text-brand-navy'
-                        }`}>
-                        <span className="font-bold text-lg">&euro;</span>
-                      </div>
-                      <div className="flex-1">
-                        <h3 className="font-bold text-brand-navy mb-0.5">Rachat de Voiture</h3>
-                        <p className="text-sm text-neutral-500">Paiement cash immédiat &bull; Meilleur prix</p>
-                      </div>
-                      <ArrowRight size={20} className="text-neutral-400 group-hover:text-brand-gold transition-colors" />
+                    <span className="ico">
+                      <CurrencyEur size={26} weight="fill" />
+                      <span className="sr-only">&euro;</span>
+                    </span>
+                    <div>
+                      <h3>Rachat de Voiture</h3>
+                      <p>Paiement cash immédiat &bull; Meilleur prix</p>
                     </div>
+                    <ArrowRight size={22} weight="bold" />
                   </button>
                 </div>
               </div>
@@ -638,7 +627,7 @@ export default function ConversionFormNew({
                   {errors.phone && <p className="text-xs text-brand-red font-semibold">{errors.phone}</p>}
                 </div>
 
-                <div className="p-4 bg-brand-red/[0.04] rounded-xl border border-brand-red/10 flex items-start gap-3">
+                <div className="pt-1 flex items-start gap-3">
                   <CheckCircle size={20} weight="fill" className="text-brand-red mt-0.5" />
                   <p className="text-sm text-neutral-600">
                     <strong className="text-brand-navy">Réponse immédiate garantie.</strong> Vos données restent confidentielles et ne sont jamais revendues.
@@ -659,15 +648,15 @@ export default function ConversionFormNew({
             </div>
           )}
 
-          <div className="flex gap-3 mt-6 sm:mt-8 pt-5 sm:pt-6 border-t border-neutral-200 pb-[env(safe-area-inset-bottom)]">
+          <div className="lead__nav">
             {step > 1 && (
               <button
                 type="button"
                 onClick={handleBack}
-                className="px-5 py-3.5 rounded-xl border border-neutral-300 text-brand-navy font-semibold hover:bg-neutral-50 transition-colors"
+                className="text-brand-navy"
                 aria-label="Retour"
               >
-                <ArrowLeft size={18} weight="bold" />
+                <ArrowLeft size={22} weight="bold" />
               </button>
             )}
 
@@ -676,13 +665,13 @@ export default function ConversionFormNew({
               onClick={step === totalSteps ? undefined : handleNext}
               disabled={isSubmitting}
               aria-busy={isSubmitting}
-              className={`flex-1 px-6 py-3.5 rounded-xl font-semibold transition-all active:scale-95 flex items-center justify-center gap-3 ${isSubmitting ? 'bg-neutral-200 text-neutral-400 cursor-not-allowed pointer-events-none' : 'bg-brand-red text-white hover:bg-brand-red/90'
+              className={`flex-1 ${isSubmitting ? 'bg-neutral-200 text-neutral-400 cursor-not-allowed pointer-events-none' : 'bg-brand-red text-white hover:bg-brand-red/90'
                 }`}
             >
               {isSubmitting ? (
                 <><span className="animate-spin inline-block w-4 h-4 border-2 border-neutral-400 border-t-transparent rounded-full" />{'Envoi en cours…'}</>
               ) : step === totalSteps ? 'Valider ma demande' : 'Continuer'}
-              {!isSubmitting && <ArrowRight size={18} weight="bold" />}
+              {!isSubmitting && <ArrowRight size={20} weight="bold" />}
             </button>
           </div>
         </form>

@@ -35,7 +35,7 @@ export default function ParisHubExtras({ service }: { service: 'epaviste' | 'rac
                 <li key={a.slug}>
                   <Link
                     href={`/${service}/paris-75/${a.slug}`}
-                    className="flex flex-col h-full p-5 bg-brand-surface rounded-2xl border border-neutral-200 hover:border-brand-red/30 transition-all group"
+                    className="cell flex flex-col h-full p-5 bg-brand-surface rounded-2xl border border-neutral-200 hover:border-brand-red/30 transition-all group"
                   >
                     <span className="flex items-center gap-2 font-bold text-brand-navy group-hover:text-brand-red">
                       <MapPin size={16} weight="bold" className={accent} />

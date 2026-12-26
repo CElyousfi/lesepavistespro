@@ -88,29 +88,29 @@ export default function ZonesPage() {
           <div className="max-w-7xl mx-auto">
             
             {/* Stats */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16">
-              <div className="text-center p-6 bg-white rounded-2xl border border-neutral-200">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-20">
+              <div className="stat-cell text-center p-6 bg-white rounded-2xl border border-neutral-200">
                 <div className="text-4xl font-bold mb-1 text-brand-navy">{totalRegions}</div>
                 <div className="text-sm text-neutral-500">Régions</div>
               </div>
-              <div className="text-center p-6 bg-white rounded-2xl border border-neutral-200">
+              <div className="stat-cell text-center p-6 bg-white rounded-2xl border border-neutral-200">
                 <div className="text-4xl font-bold mb-1 text-brand-red">{totalCities}</div>
                 <div className="text-sm text-neutral-500">Villes</div>
               </div>
-              <div className="text-center p-6 bg-white rounded-2xl border border-neutral-200">
+              <div className="stat-cell text-center p-6 bg-white rounded-2xl border border-neutral-200">
                 <div className="text-4xl font-bold mb-1 text-brand-navy">24/7</div>
                 <div className="text-sm text-neutral-500">Disponibilité</div>
               </div>
-              <div className="text-center p-6 bg-white rounded-2xl border border-neutral-200">
+              <div className="stat-cell text-center p-6 bg-white rounded-2xl border border-neutral-200">
                 <div className="text-4xl font-bold mb-1 text-brand-gold">100%</div>
                 <div className="text-sm text-neutral-500">Gratuit</div>
               </div>
             </div>
 
             {/* Regions & Departments List */}
-            <div className="space-y-8">
+            <div className="zones">
               {zonesRegions.map((region) => (
-                <div key={region.slug} className="bg-white rounded-2xl p-8 border border-neutral-200">
+                <div key={region.slug} className="cell zone">
                   {/* Region Header */}
                   <div className="mb-6">
                     <div className="flex items-center gap-3 mb-2">
@@ -130,7 +130,7 @@ export default function ZonesPage() {
                         <Link
                           key={dept.slug}
                           href={`/epaviste/${dept.slug}`}
-                          className="group p-3 bg-brand-surface hover:bg-neutral-100 border border-neutral-200 hover:border-brand-red/20 rounded-xl transition-all duration-300"
+                          className="row-link group p-3 bg-brand-surface hover:bg-neutral-100 border border-neutral-200 hover:border-brand-red/20 rounded-xl transition-all duration-300"
                         >
                           <div className="flex items-center justify-between">
                             <div>
@@ -153,7 +153,7 @@ export default function ZonesPage() {
                   <div className="mt-6 pt-6 border-t border-neutral-200 flex flex-wrap gap-3">
                     <Link
                       href={`/epaviste/${region.slug}`}
-                      className="inline-flex items-center gap-2 px-4 py-2 bg-brand-red/10 hover:bg-brand-red/20 text-brand-red rounded-full font-semibold transition-all text-sm"
+                      className="chip inline-flex items-center gap-2 px-4 py-2 bg-brand-red/10 hover:bg-brand-red/20 text-brand-red rounded-full font-semibold transition-all text-sm"
                     >
                       Épaviste {region.name}
                     </Link>
@@ -163,7 +163,7 @@ export default function ZonesPage() {
             </div>
 
             {/* Bottom CTA */}
-            <div className="mt-16 text-center bg-brand-navy text-white rounded-2xl p-12">
+            <div className="zone-call">
               <h2 className="text-3xl md:text-4xl font-bold mb-4 tracking-tight">
                 Votre ville n&apos;est pas listée ?
               </h2>

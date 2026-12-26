@@ -64,7 +64,7 @@ export default function IdfRegionPage({ service, faqItems, guides }: IdfRegionPa
         </div>
 
         <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-[1.05] tracking-tight text-brand-navy">
-          {isRachat ? 'Rachat de voiture en Île-de-France' : 'Épaviste en Île-de-France'}&nbsp;:{' '}
+          {isRachat ? 'Rachat de voiture en ' : 'Épaviste en '}<span className="whitespace-nowrap">Île-de-France&nbsp;:</span>{' '}
           <br />
           <span className={accent}>{isRachat ? 'paiement cash, enlèvement inclus' : "enlèvement d'épave gratuit"}</span>
         </h1>
@@ -73,7 +73,7 @@ export default function IdfRegionPage({ service, faqItems, guides }: IdfRegionPa
           {isRachat
             ? "Nous rachetons votre voiture dans les 8 départements d'Île-de-France, avec ou sans contrôle technique, en panne ou accidentée : estimation gratuite, paiement le jour de l'enlèvement, déclaration de cession faite pour vous."
             : "Épaviste agréé VHU à Paris et dans les 8 départements d'Île-de-France : enlèvement d'épave 100 % gratuit, intervention sous 2 h en petite couronne, certificat de destruction remis sur place, sous-sol et fourrière compris."}{' '}
-          ☎ 06 02 42 73 45.
+          ☎&nbsp;06&nbsp;02&nbsp;42&nbsp;73&nbsp;45.
         </p>
 
         <QuickContact service={isRachat ? 'rachat' : 'epaviste'} location="Île-de-France" className="justify-center mb-4" />
@@ -106,7 +106,7 @@ export default function IdfRegionPage({ service, faqItems, guides }: IdfRegionPa
               {departments.map((dept) => {
                 const hub = idfDeptHubs.find((h) => h.deptCode === dept.code);
                 return (
-                  <li key={dept.slug} className="bg-white rounded-2xl border border-neutral-200 p-6 transition-all">
+                  <li key={dept.slug} className="cell bg-white rounded-2xl border border-neutral-200 p-6 transition-all">
                     <div className="flex items-center gap-3 mb-3">
                       <div className="icon-bare flex flex-shrink-0">
                         <span className="text-brand-red font-bold text-sm">{dept.code}</span>
@@ -154,7 +154,7 @@ export default function IdfRegionPage({ service, faqItems, guides }: IdfRegionPa
                 <li key={`${city.deptSlug}/${city.slug}`}>
                   <Link
                     href={`/${service}/${city.deptSlug}/${city.slug}`}
-                    className="flex items-center gap-2 py-2.5 px-3 bg-brand-surface rounded-lg text-sm font-medium text-neutral-700 hover:bg-brand-red/5 hover:text-brand-red border border-neutral-100 hover:border-brand-red/20 transition-all"
+                    className="row-link flex items-center gap-2 py-2.5 px-3 bg-brand-surface rounded-lg text-sm font-medium text-neutral-700 hover:bg-brand-red/5 hover:text-brand-red border border-neutral-100 hover:border-brand-red/20 transition-all"
                   >
                     <MapPin size={14} weight="bold" className={`flex-shrink-0 ${accent} opacity-60`} />
                     <span className="truncate">{city.name}</span>
@@ -194,7 +194,7 @@ export default function IdfRegionPage({ service, faqItems, guides }: IdfRegionPa
       {/* Cross-links */}
       <section className="py-12 bg-brand-surface border-t border-neutral-200">
         <div className="container mx-auto px-4">
-          <div className="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+          <div className="max-w-6xl mx-auto cross">
             <div className="flex items-center gap-4">
               <Link
                 href={`/${otherService}/ile-de-france`}

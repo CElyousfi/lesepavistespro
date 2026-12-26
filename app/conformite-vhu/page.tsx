@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { HeroMedia } from '@/components/Photo';
+import { AsidePhoto } from '@/components/Photo';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import FloatingWhatsApp from '@/components/FloatingWhatsApp';
@@ -51,9 +52,9 @@ export default function ConformiteVHUPage() {
                 {/* Content Section */}
                 <section className="py-16">
                     <div className="container mx-auto px-4">
-                        <div className="max-w-4xl mx-auto space-y-4">
+                        <div className="docs-grid">
 
-                            <div className="bg-white rounded-2xl p-8 md:p-10 border border-neutral-200 hover:border-brand-red/20 transition-all duration-500 flex flex-col md:flex-row gap-6 items-start">
+                            <div className="cell bg-white rounded-2xl p-8 md:p-10 border border-neutral-200 hover:border-brand-red/20 transition-all duration-500 flex flex-col md:flex-row gap-6 items-start">
                                 <div className="w-12 h-12 bg-brand-red/10 rounded-xl flex items-center justify-center shrink-0">
                                     <ShieldCheck size={24} weight="fill" className="text-brand-red" />
                                 </div>
@@ -68,7 +69,7 @@ export default function ConformiteVHUPage() {
                                 </div>
                             </div>
 
-                            <div className="bg-white rounded-2xl p-8 md:p-10 border border-neutral-200 hover:border-brand-red/20 transition-all duration-500 flex flex-col md:flex-row gap-6 items-start">
+                            <div className="cell bg-white rounded-2xl p-8 md:p-10 border border-neutral-200 hover:border-brand-red/20 transition-all duration-500 flex flex-col md:flex-row gap-6 items-start">
                                 <div className="w-12 h-12 bg-brand-red/10 rounded-xl flex items-center justify-center shrink-0">
                                     <FileText size={24} weight="fill" className="text-brand-red" />
                                 </div>
@@ -83,7 +84,7 @@ export default function ConformiteVHUPage() {
                                 </div>
                             </div>
 
-                            <div className="bg-white rounded-2xl p-8 md:p-10 border border-neutral-200 hover:border-brand-gold/20 transition-all duration-500 flex flex-col md:flex-row gap-6 items-start">
+                            <div className="cell bg-white rounded-2xl p-8 md:p-10 border border-neutral-200 hover:border-brand-gold/20 transition-all duration-500 flex flex-col md:flex-row gap-6 items-start">
                                 <div className="w-12 h-12 bg-brand-gold/10 rounded-xl flex items-center justify-center shrink-0">
                                     <Recycle size={24} weight="fill" className="text-brand-gold" />
                                 </div>
@@ -98,7 +99,7 @@ export default function ConformiteVHUPage() {
                                 </div>
                             </div>
 
-                            <div className="bg-gradient-to-br from-brand-navy to-brand-navy/95 rounded-2xl p-8 md:p-10 border border-brand-navy/20 shadow-lg">
+                            <div className="agree-block bg-brand-navy text-white">
                                 <div className="flex flex-col md:flex-row gap-8 items-center">
                                     <div className="shrink-0">
                                         <div className="relative w-[200px] h-[110px]">
@@ -113,15 +114,15 @@ export default function ConformiteVHUPage() {
                                     </div>
                                     <div>
                                         <div className="flex items-center gap-3 mb-3">
-                                            <div className="w-10 h-10 bg-brand-gold/20 rounded-lg flex items-center justify-center">
+                                            <div className="hidden">
                                                 <Certificate size={22} weight="fill" className="text-brand-gold" />
                                             </div>
                                             <h2 className="text-xl font-bold text-white">Notre Agrément VHU Officiel</h2>
                                         </div>
-                                        <p className="text-neutral-300 leading-relaxed text-sm mb-4">
+                                        <p className="text-white leading-relaxed mb-4 max-w-2xl">
                                             <strong className="text-white">Les Épavistes Pro</strong> est partenaire avec un centre VHU agréé par la préfecture. Chaque véhicule pris en charge est traité dans le strict respect de la réglementation environnementale.
                                         </p>
-                                        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-brand-gold/10 border border-brand-gold/20">
+                                        <div className="">
                                             <span className="text-brand-gold font-bold text-lg">N° d&apos;agrément : PR9500003D</span>
                                         </div>
                                     </div>
@@ -134,7 +135,7 @@ export default function ConformiteVHUPage() {
 
                 {/* Regulatory detail */}
                 <section className="py-16 md:py-20 border-t border-neutral-200">
-                    <div className="container mx-auto px-4">
+                    <div className="with-aside container mx-auto px-4">
                         <div className="max-w-4xl mx-auto">
                             <h2 className="text-2xl md:text-3xl font-bold text-brand-navy mb-6">
                                 Ce que la réglementation impose
@@ -205,7 +206,8 @@ export default function ConformiteVHUPage() {
                                 <Link href="/guides/rachat-sans-ct" className="text-brand-red hover:underline">sans contrôle technique</Link>.
                             </p>
                         </div>
-                    </div>
+                    <AsidePhoto name="vhu" />
+        </div>
                 </section>
             </main>
 

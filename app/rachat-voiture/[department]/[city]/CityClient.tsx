@@ -189,7 +189,7 @@ export default function CityRachatClient({
                   <Link
                     key={nearbyCity.slug}
                     href={`/rachat-voiture/${nearbyCity.deptSlug ?? department.slug}/${nearbyCity.slug}`}
-                    className="flex items-center gap-3 p-4 bg-white rounded-xl border border-neutral-200 hover:border-brand-gold/30 transition-all duration-300 group"
+                    className="row-link flex items-center gap-3 p-4 bg-white rounded-xl border border-neutral-200 hover:border-brand-gold/30 transition-all duration-300 group"
                   >
                     <MapPin size={18} weight="bold" className="text-brand-gold flex-shrink-0" />
                     <div className="min-w-0">
@@ -242,7 +242,7 @@ export default function CityRachatClient({
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
             {/* Cross-link to Épaviste */}
-            <div className="mb-8 sm:mb-12 p-5 sm:p-8 bg-white rounded-2xl border border-neutral-200 transition-all duration-500">
+            <div className="cell mb-8 sm:mb-12 p-5 sm:p-8 bg-white rounded-2xl border border-neutral-200 transition-all duration-500">
               <h3 className="text-lg font-bold text-brand-navy mb-3 flex items-center gap-2">
                 <Car size={24} weight="fill" className="text-brand-red" />
                 Votre voiture est une épave ?
@@ -262,7 +262,7 @@ export default function CityRachatClient({
             {/* IDF: department, region and two guides (P2.3) */}
             {isIdf && (
               <div className="mb-8 sm:mb-12 grid sm:grid-cols-2 gap-4">
-                <div className="p-5 bg-white rounded-2xl border border-neutral-200">
+                <div className="cell p-5 bg-white rounded-2xl border border-neutral-200">
                   <h3 className="text-sm font-bold text-brand-navy mb-3">Autour de {city.name}</h3>
                   <ul className="space-y-2 text-sm">
                     <li>
@@ -278,7 +278,7 @@ export default function CityRachatClient({
                   </ul>
                 </div>
                 {guides.length > 0 && (
-                  <div className="p-5 bg-white rounded-2xl border border-neutral-200">
+                  <div className="cell p-5 bg-white rounded-2xl border border-neutral-200">
                     <h3 className="text-sm font-bold text-brand-navy mb-3">Guides utiles</h3>
                     <ul className="space-y-2 text-sm">
                       {guides.map((g) => (
@@ -305,7 +305,7 @@ export default function CityRachatClient({
                       <Link
                         key={neighborCity.slug}
                         href={`/rachat-voiture/${neighborCity.deptSlug ?? department.slug}/${neighborCity.slug}`}
-                        className="flex items-center gap-3 p-4 bg-white rounded-xl border border-neutral-200 hover:border-brand-gold/30 transition-all duration-300 group"
+                        className="row-link flex items-center gap-3 p-4 bg-white rounded-xl border border-neutral-200 hover:border-brand-gold/30 transition-all duration-300 group"
                       >
                         <MapPin size={18} weight="bold" className="text-brand-gold flex-shrink-0" />
                         <div className="min-w-0">

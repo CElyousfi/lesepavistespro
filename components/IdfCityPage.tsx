@@ -1,3 +1,4 @@
+import { fr } from '@/lib/typo';
 import Link from 'next/link';
 import { photoForDepartment, AsidePhoto } from '@/components/Photo';
 import { MapPin, CaretRight, CheckCircle, Clock, Shield, CurrencyEur, Truck, FileText, Phone } from '@phosphor-icons/react/dist/ssr';
@@ -102,7 +103,7 @@ export default function IdfCityPage({ service, city, deptContent, regionFaq, gui
           <Link href={`/${service}/${ref.deptSlug}`} className={`font-semibold ${accent} hover:underline underline-offset-4`}>
             {serviceLabel.toLowerCase()} {locative} ({ref.deptCode})
           </Link>
-          . ☎ 06 02 42 73 45.
+          . ☎&nbsp;06&nbsp;02&nbsp;42&nbsp;73&nbsp;45.
         </p>
 
         <QuickContact
@@ -175,8 +176,8 @@ export default function IdfCityPage({ service, city, deptContent, regionFaq, gui
             </h2>
             <ul className="grid sm:grid-cols-2 gap-4">
               {(isRachat ? city.rachatSituations : city.situations).map((s) => (
-                <li key={s.title} className="p-5 bg-brand-surface rounded-2xl border border-neutral-200">
-                  <h3 className="font-bold text-brand-navy mb-2">{s.title}</h3>
+                <li key={s.title} className="cell p-5 bg-brand-surface rounded-2xl border border-neutral-200">
+                  <h3 className="font-bold text-brand-navy mb-2">{fr(s.title)}</h3>
                   <p className="text-sm text-neutral-700 leading-relaxed">{s.text}</p>
                 </li>
               ))}
@@ -184,7 +185,7 @@ export default function IdfCityPage({ service, city, deptContent, regionFaq, gui
 
             {/* S3.4: two-wheelers (310 impressions at position 19.6) — Paris and the Tier A of 92/93/94 */}
             {(ref.deptCode === '75' || (city.tier === 'A' && ['92', '93', '94'].includes(ref.deptCode))) && (
-              <p className="mt-8 p-5 bg-brand-surface rounded-2xl border border-neutral-200 text-neutral-700">
+              <p className="cell mt-8 p-5 bg-brand-surface rounded-2xl border border-neutral-200 text-neutral-700">
                 <strong className="text-brand-navy">Scooter ou moto à enlever ?</strong> Deux-roues en panne dans une cour, scooter
                 volé retrouvé ou moto immobilisée en parking à {name}&nbsp;: nous les enlevons aussi, avec la même cession.{' '}
                 <Link href="/epaviste/ile-de-france/moto-scooter" className={`font-semibold ${accent} hover:underline underline-offset-4`}>
@@ -198,7 +199,7 @@ export default function IdfCityPage({ service, city, deptContent, regionFaq, gui
               Fourrière à {name}&nbsp;: où est mon véhicule&nbsp;?
             </h2>
             {city.fourriere ? (
-              <div className="p-5 sm:p-6 bg-white rounded-2xl border border-neutral-200">
+              <div className="cell p-5 sm:p-6 bg-white rounded-2xl border border-neutral-200">
                 <p className="font-bold text-brand-navy flex items-center gap-2">
                   <MapPin size={20} weight="bold" className={accent} /> {city.fourriere.name}
                 </p>
@@ -230,7 +231,7 @@ export default function IdfCityPage({ service, city, deptContent, regionFaq, gui
               {townFaq.map((f) => (
                 <details key={f.question} className="group py-4">
                   <summary className="cursor-pointer list-none flex items-start justify-between gap-4 font-semibold text-brand-navy">
-                    <span>{f.question}</span>
+                    <span>{fr(f.question)}</span>
                     <span className="text-neutral-400 group-open:rotate-180 transition-transform">▾</span>
                   </summary>
                   <p className="mt-3 text-neutral-700 leading-relaxed">{f.answer}</p>
@@ -251,10 +252,11 @@ export default function IdfCityPage({ service, city, deptContent, regionFaq, gui
       {isRachat && (
         <section className="py-16 sm:py-24 bg-brand-surface border-t border-neutral-200">
           <div className="container mx-auto px-4">
-            <div className="max-w-4xl mx-auto space-y-10">
+            <div className="two-col two-col--cases">
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-brand-navy tracking-tight">
                 Nous rachetons votre voiture à {name} dans tous les cas
               </h2>
+              <div className="space-y-10">
               <div>
                 <h3 className="text-xl font-bold text-brand-navy mb-2">Rachat de voiture sans contrôle technique à {name}</h3>
                 <p className="text-neutral-700 leading-relaxed">
@@ -301,13 +303,14 @@ export default function IdfCityPage({ service, city, deptContent, regionFaq, gui
                 </p>
               </div>
 
+              </div>
               {/* Rachat vs enlèvement gratuit */}
               <div className="pt-6 border-t border-neutral-200">
                 <h2 className="text-2xl sm:text-3xl font-bold text-brand-navy tracking-tight mb-6">
                   Rachat ou enlèvement gratuit à {name}&nbsp;: lequel choisir&nbsp;?
                 </h2>
                 <div className="grid md:grid-cols-2 gap-4">
-                  <div className="p-5 bg-white rounded-2xl border border-brand-gold/30">
+                  <div className="cell p-5 bg-white rounded-2xl border border-brand-gold/30">
                     <h3 className="font-bold text-brand-navy mb-3 flex items-center gap-2"><CurrencyEur size={20} weight="fill" className="text-brand-gold" /> Rachat</h3>
                     <ul className="space-y-2 text-sm text-neutral-700">
                       <li>• Le véhicule est complet et a encore de la valeur (roulant, récent, pièces recherchées).</li>
@@ -315,7 +318,7 @@ export default function IdfCityPage({ service, city, deptContent, regionFaq, gui
                       <li>• La cession est déclarée par nos soins&nbsp;: plus d&apos;assurance ni de carte grise à votre nom.</li>
                     </ul>
                   </div>
-                  <div className="p-5 bg-white rounded-2xl border border-brand-red/30">
+                  <div className="cell p-5 bg-white rounded-2xl border border-brand-red/30">
                     <h3 className="font-bold text-brand-navy mb-3 flex items-center gap-2"><Truck size={20} weight="fill" className="text-brand-red" /> Enlèvement gratuit</h3>
                     <ul className="space-y-2 text-sm text-neutral-700">
                       <li>• Le véhicule est hors d&apos;usage, incomplet, brûlé ou trop ancien pour être revendu.</li>
@@ -337,11 +340,11 @@ export default function IdfCityPage({ service, city, deptContent, regionFaq, gui
       {!isRachat && (
         <section className="py-16 sm:py-24 bg-brand-surface border-t border-neutral-200">
           <div className="container mx-auto px-4">
-            <div className="max-w-4xl mx-auto">
+            <div className="max-w-6xl mx-auto">
               <h2 className="text-2xl sm:text-3xl font-bold text-brand-navy tracking-tight mb-6">Documents à préparer</h2>
-              <ul className="grid sm:grid-cols-2 gap-4 mb-14">
+              <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-20">
                 {DOCUMENTS.map((d) => (
-                  <li key={d.title} className="flex gap-3 p-4 bg-white rounded-xl border border-neutral-200">
+                  <li key={d.title} className="cell flex gap-3 p-4 bg-white rounded-xl border border-neutral-200">
                     <FileText size={22} weight="fill" className="text-brand-red flex-shrink-0 mt-0.5" />
                     <div>
                       <h3 className="font-semibold text-brand-navy text-sm mb-1">{d.title}</h3>
@@ -359,7 +362,7 @@ export default function IdfCityPage({ service, city, deptContent, regionFaq, gui
                   { n: '3', t: 'Enlèvement sur place', d: `Vérification des documents, signature de la cession, chargement. Comptez 30 à 45 minutes, sous-sol compris.` },
                   { n: '4', t: 'Certificat de destruction', d: `Remis sur place ou envoyé sous quelques jours ; vous pouvez résilier l'assurance et vous êtes dégagé de toute responsabilité.` },
                 ].map((s) => (
-                  <li key={s.n} className="p-5 bg-white rounded-2xl border border-neutral-200">
+                  <li key={s.n} className="cell p-5 bg-white rounded-2xl border border-neutral-200">
                     <span className="inline-flex w-8 h-8 rounded-full bg-brand-red text-white items-center justify-center font-bold text-sm mb-3">{s.n}</span>
                     <h3 className="font-bold text-brand-navy mb-2 text-sm">{s.t}</h3>
                     <p className="text-sm text-neutral-600 leading-relaxed">{s.d}</p>
@@ -384,7 +387,7 @@ export default function IdfCityPage({ service, city, deptContent, regionFaq, gui
                 <li key={`${n.deptSlug}/${n.slug}`}>
                   <Link
                     href={`/${service}/${n.deptSlug}/${n.slug}`}
-                    className="flex items-center gap-3 p-4 bg-white rounded-xl border border-neutral-200 hover:border-brand-red/30 transition-all duration-300 group"
+                    className="row-link flex items-center gap-3 p-4 bg-white rounded-xl border border-neutral-200 hover:border-brand-red/30 transition-all duration-300 group"
                   >
                     <MapPin size={18} weight="bold" className={`${accent} flex-shrink-0`} />
                     <div className="min-w-0">
@@ -398,14 +401,14 @@ export default function IdfCityPage({ service, city, deptContent, regionFaq, gui
 
             <div className="grid md:grid-cols-3 gap-4">
               <GscBoostLinks fromPath={path} title={`Recherché près de ${name}`} />
-              <div className="p-5 bg-brand-surface rounded-2xl border border-neutral-200">
+              <div className="cell p-5 bg-brand-surface rounded-2xl border border-neutral-200">
                 <h3 className="text-sm font-bold text-brand-navy mb-3">Autour de {name}</h3>
                 <ul className="space-y-2 text-sm">
                   <li><Link href={`/${service}/${ref.deptSlug}`} className="text-neutral-700 hover:text-brand-red font-medium">{serviceLabel} {ref.deptName} ({ref.deptCode})</Link></li>
                   <li><Link href={`/${service}/ile-de-france`} className="text-neutral-700 hover:text-brand-red font-medium">{serviceLabel} Île-de-France</Link></li>
                 </ul>
               </div>
-              <div className="p-5 bg-brand-surface rounded-2xl border border-neutral-200">
+              <div className="cell p-5 bg-brand-surface rounded-2xl border border-neutral-200">
                 <h3 className="text-sm font-bold text-brand-navy mb-3">Guides utiles</h3>
                 <ul className="space-y-2 text-sm">
                   {guides.map((g) => (
@@ -413,7 +416,7 @@ export default function IdfCityPage({ service, city, deptContent, regionFaq, gui
                   ))}
                 </ul>
               </div>
-              <div className={`p-5 rounded-2xl border ${isRachat ? 'bg-brand-red/5 border-brand-red/20' : 'bg-brand-gold/5 border-brand-gold/20'}`}>
+              <div className={`cell p-5 rounded-2xl border ${isRachat ? 'bg-brand-red/5 border-brand-red/20' : 'bg-brand-gold/5 border-brand-gold/20'}`}>
                 <h3 className="text-sm font-bold text-brand-navy mb-2 flex items-center gap-2">
                   {isRachat ? <Truck size={18} weight="fill" className="text-brand-red" /> : <CurrencyEur size={18} weight="fill" className="text-brand-gold" />}
                   {isRachat ? 'Véhicule sans valeur ?' : 'Votre voiture a encore de la valeur ?'}

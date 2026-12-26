@@ -47,7 +47,7 @@ export default function IdfIntentLinks({ service, variant = 'cards', kind = 'sit
       <ul className="flex flex-wrap gap-2">
         {intents.map((i) => (
           <li key={i.slug}>
-            <Link href={`/${service}/ile-de-france/${i.slug}`} className={`px-3 py-1.5 rounded-full text-sm border border-neutral-200 text-brand-navy ${hover}`}>
+            <Link href={`/${service}/ile-de-france/${i.slug}`} className={`chip px-3 py-1.5 rounded-full text-sm border border-neutral-200 text-brand-navy ${hover}`}>
               {i.label}
             </Link>
           </li>
@@ -70,7 +70,7 @@ export default function IdfIntentLinks({ service, variant = 'cards', kind = 'sit
           <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {intents.map((i) => (
               <li key={i.slug}>
-                <Link href={`/${service}/ile-de-france/${i.slug}`} className={`flex items-center justify-between gap-3 p-4 bg-white rounded-xl border border-neutral-200 text-brand-navy font-medium text-sm transition-colors ${hover}`}>
+                <Link href={`/${service}/ile-de-france/${i.slug}`} className={`row-link flex items-center justify-between gap-3 p-4 bg-white rounded-xl border border-neutral-200 text-brand-navy font-medium text-sm transition-colors ${hover}`}>
                   <span>{i.label}</span>
                   <CaretRight size={16} weight="bold" className="flex-shrink-0 text-neutral-400" />
                 </Link>

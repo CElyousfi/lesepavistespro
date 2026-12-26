@@ -16,34 +16,27 @@ import NearMeButton from '@/components/NearMeButton';
 export default function NearMe({ service = 'epaviste', showDepartments = true }: { service?: 'epaviste' | 'rachat-voiture'; showDepartments?: boolean }) {
   const label = service === 'rachat-voiture' ? 'Rachat voiture' : 'Épaviste';
   return (
-    <section className="py-14 sm:py-16 bg-white border-t border-neutral-200" id="pres-de-chez-vous">
-      <div className="container mx-auto px-4">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-2xl sm:text-3xl font-bold text-brand-navy tracking-tight mb-3">
-            {label} près de chez vous
-          </h2>
-          <p className="text-neutral-600 mb-8">
-            {showDepartments
-              ? 'Choisissez votre département, ou laissez-nous trouver les communes les plus proches de vous.'
-              : 'Laissez-nous trouver les communes les plus proches de vous, ou choisissez votre département ci-dessous.'}
-          </p>
-          {showDepartments && (
-          <ul className="grid grid-cols-2 md:grid-cols-4 gap-2">
+    <section className={`hm-near ${showDepartments ? '' : 'hm-near--short'}`} id="pres-de-chez-vous">
+      <div className="hm-wrap">
+        <h2 className="hm-h2">{label} près de chez vous</h2>
+        <p className="hm-lead">
+          {showDepartments
+            ? 'Choisissez votre département, ou laissez-nous trouver les communes les plus proches de vous.'
+            : 'Laissez-nous trouver les communes les plus proches de vous, ou choisissez votre département ci-dessous.'}
+        </p>
+        {showDepartments && (
+          <ul>
             {getIdfDepartments().map((d) => (
               <li key={d.slug}>
-                <Link
-                  href={`/${service}/${d.slug}`}
-                  className="block p-4 bg-white rounded-xl border border-neutral-200 hover:border-brand-navy text-sm h-full"
-                >
-                  <span className="block font-bold text-brand-navy">{d.name} ({d.code})</span>
-                  <span className="block text-xs text-neutral-500 mt-1">{label} {idfLocative(d.code, d.name)}</span>
+                <Link href={`/${service}/${d.slug}`}>
+                  <span className="block font-bold">{d.name} ({d.code})</span>
+                  <span className="block">{label} {idfLocative(d.code, d.name)}</span>
                 </Link>
               </li>
             ))}
           </ul>
-          )}
-          <NearMeButton service={service} />
-        </div>
+        )}
+        <NearMeButton service={service} />
       </div>
     </section>
   );

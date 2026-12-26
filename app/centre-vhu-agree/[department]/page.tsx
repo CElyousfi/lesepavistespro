@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { CheckCircle, FileText, Truck, Phone } from '@phosphor-icons/react/dist/ssr';
+import { AsidePhoto } from '@/components/Photo';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import FloatingWhatsApp from '@/components/FloatingWhatsApp';
@@ -119,7 +120,7 @@ export default async function CentreVhuPage({ params }: { params: Promise<{ depa
           </div>
         </section>
 
-        <div className="container mx-auto px-4 pb-16">
+        <div className="with-aside container mx-auto px-4 pb-16">
           <div className="max-w-4xl mx-auto space-y-14 text-neutral-700 leading-relaxed">
             <section>
               <h2 className="text-2xl sm:text-3xl font-bold text-brand-navy tracking-tight mb-4">Qu&apos;est-ce qu&apos;un centre VHU agréé ?</h2>
@@ -153,7 +154,7 @@ export default async function CentreVhuPage({ params }: { params: Promise<{ depa
                   { icon: Truck, t: 'Enlèvement gratuit', x: 'Plateau avec treuil, rue, cour, sous-sol ; signature de la cession pour destruction sur place.' },
                   { icon: FileText, t: 'Certificat de destruction', x: 'Le centre VHU agréé partenaire prend en charge le véhicule et établit le certificat.' },
                 ].map((s) => (
-                  <li key={s.t} className="p-5 bg-brand-surface rounded-2xl border border-neutral-200">
+                  <li key={s.t} className="cell p-5 bg-brand-surface rounded-2xl border border-neutral-200">
                     <s.icon size={24} weight="bold" className="text-brand-red mb-3" />
                     <h3 className="font-bold text-brand-navy mb-1">{s.t}</h3>
                     <p className="text-sm">{s.x}</p>
@@ -195,7 +196,7 @@ export default async function CentreVhuPage({ params }: { params: Promise<{ depa
               </div>
             </section>
 
-            <section className="p-6 bg-brand-surface rounded-2xl border border-neutral-200">
+            <section className="cell p-6 bg-brand-surface rounded-2xl border border-neutral-200">
               <h2 className="text-lg font-bold text-brand-navy mb-3">Pages utiles {d.locative}</h2>
               <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
                 <li><Link href={`/epaviste/${d.slug}`} className="text-brand-red hover:underline underline-offset-4">Épaviste {d.name} ({d.code})</Link></li>
@@ -226,6 +227,7 @@ export default async function CentreVhuPage({ params }: { params: Promise<{ depa
               <ConversionForm trigger="inline" defaultService="epaviste" pageType="department" departmentName={d.name} />
             </section>
           </div>
+          <AsidePhoto name="vhu" />
         </div>
       </main>
       <Footer />

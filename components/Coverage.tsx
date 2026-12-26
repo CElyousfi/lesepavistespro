@@ -65,7 +65,7 @@ const Coverage = ({ regions, topCities }: CoverageProps) => {
               <ScrollAnimation key={region.slug} delay={index * 0.03}>
                 <Link
                   href={`/epaviste/${region.slug}`}
-                  className="block bg-white rounded-xl p-5 border border-neutral-200 hover:border-brand-navy transition-all duration-300 group"
+                  className="cell block bg-white rounded-xl p-5 border border-neutral-200 hover:border-brand-navy transition-all duration-300 group"
                 >
                   <div className="flex items-center gap-3">
                     <div className="icon-bare flex flex-shrink-0 transition-colors">
@@ -96,7 +96,7 @@ const Coverage = ({ regions, topCities }: CoverageProps) => {
                   <Link
                     key={index}
                     href={`/epaviste/${city.deptSlug}/${city.slug}`}
-                    className="flex items-center gap-2 py-2.5 px-3 bg-white rounded-lg text-sm font-medium text-neutral-600 hover:bg-brand-red/5 hover:text-brand-red border border-neutral-100 hover:border-brand-red/20 transition-all"
+                    className="row-link flex items-center gap-2 py-2.5 px-3 bg-white rounded-lg text-sm font-medium text-neutral-600 hover:bg-brand-red/5 hover:text-brand-red border border-neutral-100 hover:border-brand-red/20 transition-all"
                   >
                     <MapPin size={14} weight="bold" className="flex-shrink-0 text-brand-red/50" />
                     <span className="truncate">{city.name}</span>

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import './site.css';
 import "../styles/icon-animations.css";
 import Script from "next/script";
 import { getLocalBusinessSchema, getOrganizationSchema, getWebSiteSchema } from "@/lib/schema";
@@ -140,7 +141,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${archivo.variable} font-sans pb-20 lg:pb-0 bg-white text-brand-navy`}>
+      <body className={`${archivo.variable} font-sans bg-white text-brand-navy`}>
         {/*
           JSON-LD schemas — must live in <body>. Next.js App Router strips
           arbitrary <script> tags placed in <head> and streams them via React,

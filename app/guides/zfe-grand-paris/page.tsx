@@ -69,7 +69,7 @@ export default function ZfeGrandParisGuide() {
           <p className="text-neutral-700 leading-relaxed mb-6">{ZFE_FACTS.perimeter}</p>
           <div className="grid sm:grid-cols-2 gap-6">
             {byDept.map((d) => (
-              <div key={d.code} className="p-5 bg-brand-surface rounded-2xl border border-neutral-200">
+              <div key={d.code} className="cell p-5 bg-brand-surface rounded-2xl border border-neutral-200">
                 <h3 className="font-bold text-brand-navy mb-3">
                   {DEPT_LABELS[d.code]} — {d.code === '75' ? '20 arrondissements' : `${d.cities.length} communes`}
                 </h3>

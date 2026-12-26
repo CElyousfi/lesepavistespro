@@ -38,7 +38,7 @@ export default function CookiesPage() {
                 {/* Content Section */}
                 <section className="py-12">
                     <div className="container mx-auto px-4 md:px-6 max-w-4xl">
-                        <div className="bg-brand-surface rounded-2xl border border-neutral-200 p-8 md:p-12 max-w-none text-neutral-600">
+                        <div className="cell bg-brand-surface rounded-2xl border border-neutral-200 p-8 md:p-12 max-w-none text-neutral-600">
 
                             <h2 className="text-2xl font-bold text-brand-navy mb-4">1. Qu&apos;est-ce qu&apos;un cookie ?</h2>
                             <p>

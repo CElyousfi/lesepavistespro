@@ -1,5 +1,6 @@
 'use client';
 
+import { fr } from '@/lib/typo';
 import { getAeoBlocks, type AeoBlock } from '@/data/idf-aeo-content';
 
 interface IdfAeoSectionProps {
@@ -52,7 +53,8 @@ export default function IdfAeoSection({
   return (
     <section className={`py-16 sm:py-24 bg-white border-y border-neutral-200 ${className}`}>
       <div className="container mx-auto px-4">
-        <div className="max-w-4xl mx-auto">
+        <div className="aeo">
+          <div className="aeo__head">
           <span className={`${accentCls} font-semibold text-sm mb-4 block`}>
             Questions fréquentes — cas particuliers
           </span>
@@ -63,21 +65,23 @@ export default function IdfAeoSection({
             Des situations complexes aux cas courants — nos réponses directes pour chaque contexte.
           </p>
 
+          </div>
+          <div>
           <div className="space-y-14">
             {(Object.entries(grouped) as [AeoBlock['cluster'], AeoBlock[]][]).map(([cluster, items]) => (
               <div key={cluster}>
-                <div className={`inline-block px-3 py-1 rounded-full text-xs font-bold mb-6 ${bgCls} ${accentCls} border ${borderCls}`}>
+                <div className={`aeo__label ${bgCls} ${accentCls} border ${borderCls}`}>
                   {clusterLabels[cluster]}
                 </div>
-                <div className="space-y-8">
+                <div className="">
                   {items.map((block, i) => (
                     <article
                       key={i}
-                      className="border-l-2 border-neutral-200 pl-6 hover:border-brand-red/40 transition-colors"
+                      className="aeo__item"
                     >
                       {/* h3 extractible par les moteurs IA */}
                       <h3 className="text-lg font-bold text-brand-navy mb-3 leading-snug">
-                        {block.question}
+                        {fr(block.question)}
                       </h3>
                       {/* 1ère phrase = réponse directe extractible */}
                       <p className="text-neutral-600 text-base leading-relaxed">
@@ -91,7 +95,7 @@ export default function IdfAeoSection({
           </div>
 
           {/* CTA contextuel */}
-          <div className="mt-12 p-6 bg-brand-surface rounded-2xl border border-neutral-200 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+          <div className="cell mt-12 p-6 bg-brand-surface rounded-2xl border border-neutral-200 flex flex-col sm:flex-row items-start sm:items-center gap-4">
             <div className="flex-1">
               <p className="font-bold text-brand-navy mb-1">Votre situation n&apos;est pas listée ci-dessus ?</p>
               <p className="text-sm text-neutral-600">Appelez-nous — nous traitons tous les cas, même les plus complexes.</p>
@@ -102,6 +106,7 @@ export default function IdfAeoSection({
             >
               06 02 42 73 45
             </a>
+          </div>
           </div>
         </div>
       </div>

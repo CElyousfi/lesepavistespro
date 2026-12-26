@@ -148,7 +148,7 @@ export default function FourrieresIdfGuide() {
           </p>
           <div className="space-y-6">
             {DEPT_FOURRIERES.map((d) => (
-              <article key={d.code} className="p-6 bg-brand-surface rounded-2xl border border-neutral-200">
+              <article key={d.code} className="cell p-6 bg-brand-surface rounded-2xl border border-neutral-200">
                 <h3 className="text-xl font-bold text-brand-navy mb-2">
                   {d.name} ({d.code})
                 </h3>

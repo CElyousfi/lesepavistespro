@@ -93,7 +93,7 @@ export default function IdfDepartmentPage({ service, dept, hub, faqItems, guides
           {isRachat
             ? `Nous rachetons votre voiture ${locative}, avec ou sans contrôle technique, en panne ou accidentée : estimation gratuite, paiement le jour de l'enlèvement, cession déclarée pour vous.`
             : `Épaviste agréé VHU ${locative} : enlèvement d'épave 100 % gratuit dans les ${dept.cities.length} ${dept.code === '75' ? 'arrondissements' : 'communes'}, intervention sous 2 h en zone dense, certificat de destruction remis sur place.`}{' '}
-          ☎ 06 02 42 73 45.
+          ☎&nbsp;06&nbsp;02&nbsp;42&nbsp;73&nbsp;45.
         </p>
 
         <QuickContact
@@ -202,7 +202,7 @@ export default function IdfDepartmentPage({ service, dept, hub, faqItems, guides
                 <li key={city.slug}>
                   <Link
                     href={`/${service}/${dept.slug}/${city.slug}`}
-                    className="flex items-center gap-3 p-4 bg-white rounded-xl border border-neutral-200 hover:border-brand-red/30 transition-all duration-300 group"
+                    className="row-link flex items-center gap-3 p-4 bg-white rounded-xl border border-neutral-200 hover:border-brand-red/30 transition-all duration-300 group"
                   >
                     <MapPin size={18} weight="bold" className={`${accent} flex-shrink-0`} />
                     <div className="min-w-0">
@@ -277,12 +277,12 @@ export default function IdfDepartmentPage({ service, dept, hub, faqItems, guides
               <h2 className="text-lg font-bold text-brand-navy mb-4">Île-de-France</h2>
               <ul className="flex flex-wrap gap-2 mb-4">
                 <li>
-                  <Link href={`/${service}/ile-de-france`} className="px-3 py-1.5 rounded-full text-sm border border-neutral-200 hover:border-brand-red/40 hover:bg-brand-red/5 text-brand-navy font-semibold">
+                  <Link href={`/${service}/ile-de-france`} className="chip px-3 py-1.5 rounded-full text-sm border border-neutral-200 hover:border-brand-red/40 hover:bg-brand-red/5 text-brand-navy font-semibold">
                     {serviceLabel} Île-de-France
                   </Link>
                 </li>
                 <li>
-                  <Link href={`/${otherService}/ile-de-france`} className="px-3 py-1.5 rounded-full text-sm border border-neutral-200 hover:border-brand-red/40 hover:bg-brand-red/5 text-brand-navy font-semibold">
+                  <Link href={`/${otherService}/ile-de-france`} className="chip px-3 py-1.5 rounded-full text-sm border border-neutral-200 hover:border-brand-red/40 hover:bg-brand-red/5 text-brand-navy font-semibold">
                     {otherLabel} Île-de-France
                   </Link>
                 </li>

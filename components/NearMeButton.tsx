@@ -63,7 +63,7 @@ export default function NearMeButton({ service }: { service: 'epaviste' | 'racha
             <li key={`${c.deptSlug}/${c.slug}`}>
               <Link
                 href={`/${service}/${c.deptSlug}/${c.slug}`}
-                className="flex items-center gap-2 p-3 bg-white rounded-xl border border-neutral-200 hover:border-brand-red/30 text-sm"
+                className="row-link flex items-center gap-2 p-3 bg-white rounded-xl border border-neutral-200 hover:border-brand-red/30 text-sm"
               >
                 <MapPin size={16} weight="bold" className="text-brand-red flex-shrink-0" />
                 <span className="font-semibold text-brand-navy">{label} {c.name}</span>

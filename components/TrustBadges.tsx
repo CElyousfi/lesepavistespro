@@ -31,7 +31,7 @@ export default function TrustBadges({ variant = 'horizontal', service = 'epavist
         {badges.map((badge, index) => (
           <div
             key={index}
-            className="flex flex-col items-center gap-2 p-3 sm:p-4 bg-white rounded-xl border border-neutral-200 hover:border-neutral-300 transition-all"
+            className="cell flex flex-col items-center gap-2 p-3 sm:p-4 bg-white rounded-xl border border-neutral-200 hover:border-neutral-300 transition-all"
           >
             <badge.icon size={28} className={`${badge.colorClass} sm:w-8 sm:h-8`} weight="fill" />
             <span className="text-sm font-semibold text-brand-navy text-center">{badge.text}</span>

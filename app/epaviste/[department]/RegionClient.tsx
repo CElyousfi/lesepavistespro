@@ -76,7 +76,7 @@ export default function RegionClientPage({ region, isIdf, idfRegionContent, idfT
           Épaviste agréé VHU en {region.name}.
           Enlèvement d&apos;épave 100% GRATUIT 24h/24, certificat de destruction fourni.
           Intervention rapide dans tous les départements de la région.
-          06 02 42 73 45.
+          <span className="whitespace-nowrap">06 02 42 73 45.</span>
         </p>
 
         {/* CTA Buttons */}
@@ -169,7 +169,7 @@ export default function RegionClientPage({ region, isIdf, idfRegionContent, idfT
                 <Link
                   key={dept.slug}
                   href={`/epaviste/${dept.slug}`}
-                  className="flex items-center gap-3 p-4 bg-white rounded-xl border border-neutral-200 hover:border-brand-red/30 transition-all duration-300 group"
+                  className="row-link flex items-center gap-3 p-4 bg-white rounded-xl border border-neutral-200 hover:border-brand-red/30 transition-all duration-300 group"
                 >
                   <div className="icon-bare flex flex-shrink-0 transition-colors">
                     <MapPin size={18} weight="bold" className="text-brand-red" />
@@ -200,7 +200,7 @@ export default function RegionClientPage({ region, isIdf, idfRegionContent, idfT
             </div>
 
             <div className="grid md:grid-cols-2 gap-4">
-              <div className="bg-white p-5 sm:p-8 rounded-2xl border border-neutral-200 hover:border-brand-red/20 transition-all duration-500 group">
+              <div className="cell bg-white p-5 sm:p-8 rounded-2xl border border-neutral-200 hover:border-brand-red/20 transition-all duration-500 group">
                 <div className="flex gap-5">
                   <div className="icon-bare flex flex-shrink-0 transition-colors text-brand-red">
                     <CheckCircle size={24} weight="fill" />
@@ -214,7 +214,7 @@ export default function RegionClientPage({ region, isIdf, idfRegionContent, idfT
                 </div>
               </div>
 
-              <div className="bg-white p-5 sm:p-8 rounded-2xl border border-neutral-200 hover:border-brand-red/20 transition-all duration-500 group">
+              <div className="cell bg-white p-5 sm:p-8 rounded-2xl border border-neutral-200 hover:border-brand-red/20 transition-all duration-500 group">
                 <div className="flex gap-5">
                   <div className="icon-bare flex flex-shrink-0 transition-colors text-brand-red">
                     <Clock size={24} weight="fill" />
@@ -228,7 +228,7 @@ export default function RegionClientPage({ region, isIdf, idfRegionContent, idfT
                 </div>
               </div>
 
-              <div className="bg-white p-5 sm:p-8 rounded-2xl border border-neutral-200 hover:border-brand-red/20 transition-all duration-500 group">
+              <div className="cell bg-white p-5 sm:p-8 rounded-2xl border border-neutral-200 hover:border-brand-red/20 transition-all duration-500 group">
                 <div className="flex gap-5">
                   <div className="icon-bare flex flex-shrink-0 transition-colors text-brand-red">
                     <Shield size={24} weight="fill" />
@@ -242,7 +242,7 @@ export default function RegionClientPage({ region, isIdf, idfRegionContent, idfT
                 </div>
               </div>
 
-              <div className="bg-white p-5 sm:p-8 rounded-2xl border border-neutral-200 hover:border-brand-red/20 transition-all duration-500 group">
+              <div className="cell bg-white p-5 sm:p-8 rounded-2xl border border-neutral-200 hover:border-brand-red/20 transition-all duration-500 group">
                 <div className="flex gap-5">
                   <div className="icon-bare flex flex-shrink-0 transition-colors text-brand-red">
                     <MapPin size={24} weight="fill" />
@@ -274,7 +274,7 @@ export default function RegionClientPage({ region, isIdf, idfRegionContent, idfT
             <div className="grid md:grid-cols-2 gap-4">
               <Link
                 href={`/rachat-voiture/${region.slug}`}
-                className="group p-5 sm:p-8 bg-white rounded-2xl border border-neutral-200 hover:border-brand-gold/30 transition-all duration-500"
+                className="cell group p-5 sm:p-8 bg-white rounded-2xl border border-neutral-200 hover:border-brand-gold/30 transition-all duration-500"
               >
                 <h3 className="text-lg font-bold text-brand-navy mb-2 group-hover:text-brand-gold transition-colors">
                   Rachat voiture en {region.name}
@@ -288,7 +288,7 @@ export default function RegionClientPage({ region, isIdf, idfRegionContent, idfT
               </Link>
               <Link
                 href="/epaviste"
-                className="group p-5 sm:p-8 bg-white rounded-2xl border border-neutral-200 hover:border-brand-red/20 transition-all duration-500"
+                className="cell group p-5 sm:p-8 bg-white rounded-2xl border border-neutral-200 hover:border-brand-red/20 transition-all duration-500"
               >
                 <h3 className="text-lg font-bold text-brand-navy mb-2 group-hover:text-brand-red transition-colors">
                   Épaviste partout en France

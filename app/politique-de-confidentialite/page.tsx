@@ -39,7 +39,7 @@ export default function PolitiqueConfidentialitePage() {
         {/* Content Section */}
         <section className="py-12">
           <div className="container mx-auto px-4 md:px-6 max-w-4xl">
-            <div className="bg-brand-surface rounded-2xl border border-neutral-200 p-8 md:p-12">
+            <div className="cell bg-brand-surface rounded-2xl border border-neutral-200 p-8 md:p-12">
               
               {/* Introduction */}
               <div className="mb-10">
@@ -176,7 +176,7 @@ export default function PolitiqueConfidentialitePage() {
                     Conformément au RGPD, vous disposez des droits suivants :
                   </p>
                   
-                  <div className="bg-white border border-neutral-200 rounded-xl p-6 space-y-4">
+                  <div className="cell bg-white border border-neutral-200 rounded-xl p-6 space-y-4">
                     <div>
                       <h4 className="font-semibold text-brand-navy mb-2">✓ Droit d&apos;accès</h4>
                       <p className="text-sm">Obtenir une copie de vos données personnelles</p>

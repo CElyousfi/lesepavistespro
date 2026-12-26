@@ -140,7 +140,7 @@ export default function RachatVoiturePage() {
                 de voitures : véhicules d&apos;occasion, voitures accidentées, véhicules en panne, épaves,
                 voitures sans contrôle technique.
               </p>
-              <div className="bg-white p-6 rounded-2xl border-l-2 border-brand-gold shadow-sm">
+              <div className="cell bg-white p-6 rounded-2xl border-l-2 border-brand-gold shadow-sm">
                 <p className="font-medium text-neutral-700 m-0">
                   Nous intervenons dans les 18 régions de France, 101 départements et plus de 35 000 communes
                   pour racheter votre véhicule au meilleur prix. Le paiement s&apos;effectue immédiatement en
@@ -165,7 +165,7 @@ export default function RachatVoiturePage() {
             </div>
 
             <div className="grid md:grid-cols-2 gap-4">
-              <div className="bg-white p-8 rounded-2xl border border-neutral-200 hover:border-brand-gold/30 transition-all duration-500 group">
+              <div className="cell bg-white p-8 rounded-2xl border border-neutral-200 hover:border-brand-gold/30 transition-all duration-500 group">
                 <div className="flex gap-5">
                   <div className="icon-bare flex flex-shrink-0 transition-colors text-brand-gold">
                     <CheckCircle size={24} weight="fill" />
@@ -179,7 +179,7 @@ export default function RachatVoiturePage() {
                 </div>
               </div>
 
-              <div className="bg-white p-8 rounded-2xl border border-neutral-200 hover:border-brand-gold/30 transition-all duration-500 group">
+              <div className="cell bg-white p-8 rounded-2xl border border-neutral-200 hover:border-brand-gold/30 transition-all duration-500 group">
                 <div className="flex gap-5">
                   <div className="icon-bare flex flex-shrink-0 transition-colors text-brand-gold">
                     <CheckCircle size={24} weight="fill" />
@@ -193,7 +193,7 @@ export default function RachatVoiturePage() {
                 </div>
               </div>
 
-              <div className="bg-white p-8 rounded-2xl border border-neutral-200 hover:border-brand-gold/30 transition-all duration-500 group">
+              <div className="cell bg-white p-8 rounded-2xl border border-neutral-200 hover:border-brand-gold/30 transition-all duration-500 group">
                 <div className="flex gap-5">
                   <div className="icon-bare flex flex-shrink-0 transition-colors text-brand-gold">
                     <CheckCircle size={24} weight="fill" />
@@ -207,7 +207,7 @@ export default function RachatVoiturePage() {
                 </div>
               </div>
 
-              <div className="bg-white p-8 rounded-2xl border border-neutral-200 hover:border-brand-gold/30 transition-all duration-500 group">
+              <div className="cell bg-white p-8 rounded-2xl border border-neutral-200 hover:border-brand-gold/30 transition-all duration-500 group">
                 <div className="flex gap-5">
                   <div className="icon-bare flex flex-shrink-0 transition-colors text-brand-gold">
                     <CheckCircle size={24} weight="fill" />
@@ -246,7 +246,7 @@ export default function RachatVoiturePage() {
                   <Link
                     key={region.slug}
                     href={`/rachat-voiture/${region.slug}`}
-                    className="flex items-center gap-3 p-4 bg-white rounded-xl border border-neutral-200 hover:border-brand-gold/30 transition-all duration-300 group"
+                    className="row-link flex items-center gap-3 p-4 bg-white rounded-xl border border-neutral-200 hover:border-brand-gold/30 transition-all duration-300 group"
                   >
                     <div className="icon-bare flex flex-shrink-0 transition-colors">
                       <MapPin size={18} weight="bold" className="text-brand-gold" />
@@ -269,7 +269,7 @@ export default function RachatVoiturePage() {
                   <Link
                     key={region.slug}
                     href={`/rachat-voiture/${region.slug}`}
-                    className="flex items-center gap-3 p-4 bg-white rounded-xl border border-neutral-200 hover:border-brand-gold/30 transition-all duration-300 group"
+                    className="row-link flex items-center gap-3 p-4 bg-white rounded-xl border border-neutral-200 hover:border-brand-gold/30 transition-all duration-300 group"
                   >
                     <div className="icon-bare flex flex-shrink-0 transition-colors">
                       <MapPin size={18} weight="bold" className="text-brand-gold" />

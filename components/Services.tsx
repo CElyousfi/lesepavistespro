@@ -54,7 +54,7 @@ const Services = () => {
             return (
               <div
                 key={index}
-                className="bg-white rounded-2xl p-8 shadow-sm transition-all duration-300 border border-gray-100 group"
+                className="cell bg-white rounded-2xl p-8 shadow-sm transition-all duration-300 border border-gray-100 group"
               >
                 {/* Icon - Minimal circle */}
                 <div className="w-14 h-14 rounded-full bg-accent-purple/10 flex items-center justify-center mb-6 group-hover:bg-accent-purple transition-all duration-300">

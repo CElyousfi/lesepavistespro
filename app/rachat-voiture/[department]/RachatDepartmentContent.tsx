@@ -161,7 +161,7 @@ export default function RachatDepartmentContent({ dept, parentRegion, isIdf, idf
             </div>
             
             <div className="grid md:grid-cols-2 gap-4">
-              <div className="bg-white p-5 sm:p-8 rounded-2xl border border-neutral-200 hover:border-brand-gold/30 transition-all duration-500 group">
+              <div className="cell bg-white p-5 sm:p-8 rounded-2xl border border-neutral-200 hover:border-brand-gold/30 transition-all duration-500 group">
                 <div className="flex gap-5">
                   <div className="icon-bare flex flex-shrink-0 transition-colors text-brand-gold">
                     <CheckCircle size={24} weight="fill" />
@@ -175,7 +175,7 @@ export default function RachatDepartmentContent({ dept, parentRegion, isIdf, idf
                 </div>
               </div>
 
-              <div className="bg-white p-5 sm:p-8 rounded-2xl border border-neutral-200 hover:border-brand-gold/30 transition-all duration-500 group">
+              <div className="cell bg-white p-5 sm:p-8 rounded-2xl border border-neutral-200 hover:border-brand-gold/30 transition-all duration-500 group">
                 <div className="flex gap-5">
                   <div className="icon-bare flex flex-shrink-0 transition-colors text-brand-gold">
                     <CheckCircle size={24} weight="fill" />
@@ -189,7 +189,7 @@ export default function RachatDepartmentContent({ dept, parentRegion, isIdf, idf
                 </div>
               </div>
 
-              <div className="bg-white p-5 sm:p-8 rounded-2xl border border-neutral-200 hover:border-brand-gold/30 transition-all duration-500 group">
+              <div className="cell bg-white p-5 sm:p-8 rounded-2xl border border-neutral-200 hover:border-brand-gold/30 transition-all duration-500 group">
                 <div className="flex gap-5">
                   <div className="icon-bare flex flex-shrink-0 transition-colors text-brand-gold">
                     <CheckCircle size={24} weight="fill" />
@@ -203,7 +203,7 @@ export default function RachatDepartmentContent({ dept, parentRegion, isIdf, idf
                 </div>
               </div>
 
-              <div className="bg-white p-5 sm:p-8 rounded-2xl border border-neutral-200 hover:border-brand-gold/30 transition-all duration-500 group">
+              <div className="cell bg-white p-5 sm:p-8 rounded-2xl border border-neutral-200 hover:border-brand-gold/30 transition-all duration-500 group">
                 <div className="flex gap-5">
                   <div className="icon-bare flex flex-shrink-0 transition-colors text-brand-gold">
                     <CheckCircle size={24} weight="fill" />
@@ -240,7 +240,7 @@ export default function RachatDepartmentContent({ dept, parentRegion, isIdf, idf
                 <Link
                   key={city.slug}
                   href={`/rachat-voiture/${dept.slug}/${city.slug}`}
-                  className="flex items-center gap-3 p-4 bg-white rounded-xl border border-neutral-200 hover:border-brand-gold/30 transition-all duration-300 group"
+                  className="row-link flex items-center gap-3 p-4 bg-white rounded-xl border border-neutral-200 hover:border-brand-gold/30 transition-all duration-300 group"
                 >
                   <MapPin size={18} weight="bold" className="text-brand-gold flex-shrink-0" />
                   <div className="min-w-0">
@@ -314,7 +314,7 @@ export default function RachatDepartmentContent({ dept, parentRegion, isIdf, idf
             </div>
             
             <div className="space-y-6">
-              <div className="bg-white p-5 sm:p-8 rounded-2xl border border-neutral-200 transition-all duration-500">
+              <div className="cell bg-white p-5 sm:p-8 rounded-2xl border border-neutral-200 transition-all duration-500">
                 <div className="flex gap-5">
                   <div className="flex-shrink-0">
                     <div className="w-12 h-12 rounded-xl bg-brand-gold text-brand-navy flex items-center justify-center font-bold text-lg">
@@ -330,7 +330,7 @@ export default function RachatDepartmentContent({ dept, parentRegion, isIdf, idf
                 </div>
               </div>
 
-              <div className="bg-white p-5 sm:p-8 rounded-2xl border border-neutral-200 transition-all duration-500">
+              <div className="cell bg-white p-5 sm:p-8 rounded-2xl border border-neutral-200 transition-all duration-500">
                 <div className="flex gap-5">
                   <div className="flex-shrink-0">
                     <div className="w-12 h-12 rounded-xl bg-brand-gold text-brand-navy flex items-center justify-center font-bold text-lg">
@@ -346,7 +346,7 @@ export default function RachatDepartmentContent({ dept, parentRegion, isIdf, idf
                 </div>
               </div>
 
-              <div className="bg-white p-5 sm:p-8 rounded-2xl border border-neutral-200 transition-all duration-500">
+              <div className="cell bg-white p-5 sm:p-8 rounded-2xl border border-neutral-200 transition-all duration-500">
                 <div className="flex gap-5">
                   <div className="flex-shrink-0">
                     <div className="w-12 h-12 rounded-xl bg-brand-gold text-brand-navy flex items-center justify-center font-bold text-lg">
@@ -379,7 +379,7 @@ export default function RachatDepartmentContent({ dept, parentRegion, isIdf, idf
             <div className="grid md:grid-cols-2 gap-4">
               <Link
                 href={`/epaviste/${dept.slug}`}
-                className="group p-5 sm:p-8 bg-white rounded-2xl border border-neutral-200 hover:border-brand-red/20 transition-all duration-500"
+                className="cell group p-5 sm:p-8 bg-white rounded-2xl border border-neutral-200 hover:border-brand-red/20 transition-all duration-500"
               >
                 <h3 className="text-lg font-bold text-brand-navy mb-2 group-hover:text-brand-red transition-colors">
                   Épaviste {dept.name} ({dept.code})
@@ -393,7 +393,7 @@ export default function RachatDepartmentContent({ dept, parentRegion, isIdf, idf
               </Link>
               <Link
                 href={parentRegion ? `/rachat-voiture/${parentRegion.slug}` : '/rachat-voiture'}
-                className="group p-5 sm:p-8 bg-white rounded-2xl border border-neutral-200 hover:border-brand-gold/30 transition-all duration-500"
+                className="cell group p-5 sm:p-8 bg-white rounded-2xl border border-neutral-200 hover:border-brand-gold/30 transition-all duration-500"
               >
                 <h3 className="text-lg font-bold text-brand-navy mb-2 group-hover:text-brand-gold transition-colors">
                   Rachat voiture {parentRegion ? parentRegion.name : 'France'}

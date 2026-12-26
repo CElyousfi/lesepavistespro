@@ -1,3 +1,4 @@
+import { fr } from '@/lib/typo';
 import type { Metadata } from 'next';
 import { HeroMedia } from '@/components/Photo';
 import Link from 'next/link';
@@ -5,7 +6,7 @@ import Image from 'next/image';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import FloatingWhatsApp from '@/components/FloatingWhatsApp';
-import { Clock, User, ArrowRight } from '@phosphor-icons/react/dist/ssr';
+import { ArrowRight } from '@phosphor-icons/react/dist/ssr';
 import { blogPosts } from '@/lib/blog-data';
 import BlogAnimations from './BlogAnimations';
 import { getBreadcrumbSchema } from '@/lib/schema';
@@ -71,53 +72,29 @@ export default function BlogPage() {
         <section className="py-16 md:py-20">
           <div className="container mx-auto px-4">
             <div className="max-w-7xl mx-auto">
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="posts">
                 {blogPosts.map((post) => (
-                  <Link
-                    key={post.slug}
-                    href={`/blog/${post.slug}`}
-                    className="group bg-white rounded-2xl overflow-hidden border border-neutral-200 hover:border-brand-red/20 transition-all duration-500 block"
-                  >
-                    {/* Blog Image */}
-                    <div className="relative h-56 overflow-hidden">
+                  <Link key={post.slug} href={`/blog/${post.slug}`} className="post">
+                    <div className="post__img">
                       <Image
                         src={post.image}
                         alt={post.title}
-                        fill
-                        sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
-                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                        width={640}
+                        height={640}
+                        sizes="(max-width: 1023px) 100vw, 34vw"
                       />
-                      <div className="absolute top-4 left-4 z-10">
-                        <span className="bg-brand-red text-white px-3 py-1 rounded-full text-xs font-semibold">
-                          {post.category}
-                        </span>
-                      </div>
                     </div>
-
-                    {/* Content */}
-                    <div className="p-6">
-                      <div className="flex items-center gap-4 text-xs font-medium text-neutral-500 mb-4">
-                        <div className="flex items-center gap-1.5">
-                          <Clock size={14} weight="fill" />
-                          <span>{post.readTime}</span>
-                        </div>
-                        <div className="flex items-center gap-1.5">
-                          <User size={14} weight="fill" />
-                          <span>{new Date(post.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
-                        </div>
-                      </div>
-
-                      <h2 className="text-lg font-bold text-brand-navy mb-3 group-hover:text-brand-red transition-colors line-clamp-2">
-                        {post.title}
-                      </h2>
-
-                      <p className="text-neutral-600 mb-5 line-clamp-3 leading-relaxed text-sm">
-                        {post.excerpt}
-                      </p>
-
-                      <div className="flex items-center gap-2 text-brand-red font-semibold group-hover:gap-3 transition-all text-sm">
+                    <div className="post__meta">
+                      <strong>{post.category}</strong>
+                      <span>{post.readTime}</span>
+                      <span>{new Date(post.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
+                    </div>
+                    <div className="post__text">
+                      <h2>{fr(post.title)}</h2>
+                      <p>{fr(post.excerpt)}</p>
+                      <div className="post__more">
                         <span>Lire l&apos;article</span>
-                        <ArrowRight size={16} weight="bold" className="group-hover:translate-x-1 transition-transform" />
+                        <ArrowRight size={18} weight="bold" />
                       </div>
                     </div>
                   </Link>
@@ -130,14 +107,14 @@ export default function BlogPage() {
         {/* CTA Section */}
         <section className="py-24 bg-brand-surface border-t border-neutral-200">
           <div className="container mx-auto px-4">
-            <div className="max-w-4xl mx-auto text-center">
+            <div className="max-w-6xl mx-auto">
               <h2 className="text-3xl md:text-5xl font-bold text-brand-navy mb-6 tracking-tight">
                 Besoin d&apos;un enlèvement d&apos;épave ?
               </h2>
-              <p className="text-lg text-neutral-600 mb-10 max-w-2xl mx-auto">
+              <p className="text-lg text-neutral-600 mb-10 max-w-2xl">
                 Service gratuit, rapide et professionnel partout en France. Obtenez votre certificat de destruction immédiatement.
               </p>
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <div className="flex flex-col sm:flex-row items-center gap-3">
                 <a
                   href="tel:+33602427345"
                   className="inline-flex items-center justify-center gap-3 bg-brand-red text-white px-8 py-4 rounded-xl font-semibold text-base hover:bg-brand-red/90 transition-all w-full sm:w-auto"

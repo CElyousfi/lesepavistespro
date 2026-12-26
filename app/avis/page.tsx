@@ -52,7 +52,7 @@ export default function AvisPage() {
       <main className="pt-28 sm:pt-32">
         <section className="py-12 sm:py-16">
           <div className="container mx-auto px-4">
-            <div className="max-w-3xl mx-auto text-center">
+            <div className="max-w-5xl">
               <span className="inline-block text-brand-red text-sm font-semibold mb-4">Avis clients</span>
               <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-brand-navy tracking-tight mb-6">
                 Ce que nos clients peuvent attendre de nous
@@ -70,7 +70,7 @@ export default function AvisPage() {
           <div className="container mx-auto px-4">
             <div className="max-w-5xl mx-auto grid sm:grid-cols-2 gap-6">
               {EXPECTATIONS.map((e) => (
-                <div key={e.title} className="p-6 bg-white rounded-2xl border border-neutral-200">
+                <div key={e.title} className="cell p-6 bg-white rounded-2xl border border-neutral-200">
                   <e.icon size={28} weight="fill" className="text-brand-red mb-4" />
                   <h2 className="text-lg font-bold text-brand-navy mb-2">{e.title}</h2>
                   <p className="text-neutral-600 leading-relaxed text-sm">{e.text}</p>
@@ -82,15 +82,15 @@ export default function AvisPage() {
 
         <section className="py-16">
           <div className="container mx-auto px-4">
-            <div className="max-w-3xl mx-auto">
+            <div className="two-col">
               <h2 className="text-2xl sm:text-3xl font-bold text-brand-navy tracking-tight mb-8">Comment se déroule le service</h2>
               <ol className="space-y-6">
                 {STEPS.map((s, i) => (
                   <li key={s.title} className="flex gap-5">
-                    <span className="flex-shrink-0 w-10 h-10 rounded-full bg-brand-navy text-white font-bold flex items-center justify-center">{i + 1}</span>
+                    <span className="flex-shrink-0 w-10 h-10 rounded-full bg-brand-red text-white font-bold flex items-center justify-center">{i + 1}</span>
                     <div>
                       <h3 className="font-bold text-brand-navy mb-1">{s.title}</h3>
-                      <p className="text-neutral-600 leading-relaxed text-sm">{s.text}</p>
+                      <p className="text-neutral-600 leading-relaxed">{s.text}</p>
                     </div>
                   </li>
                 ))}
@@ -101,9 +101,9 @@ export default function AvisPage() {
 
         <section id="laisser-un-avis" className="py-16 bg-brand-surface border-y border-neutral-200">
           <div className="container mx-auto px-4">
-            <div className="max-w-2xl mx-auto">
+            <div className="two-col">
               <div className="section-head mb-8">
-                <Star size={32} weight="fill" className="text-brand-gold mx-auto mb-4" />
+                <Star size={32} weight="fill" className="text-brand-gold mb-4" />
                 <h2 className="text-2xl sm:text-3xl font-bold text-brand-navy tracking-tight mb-3">Laisser un avis</h2>
                 <p className="text-neutral-600 leading-relaxed">
                   Votre avis aide les habitants d&apos;Île-de-France qui cherchent un épaviste ou un rachat sérieux. Deux minutes
@@ -117,17 +117,17 @@ export default function AvisPage() {
 
         <section className="py-16">
           <div className="container mx-auto px-4">
-            <div className="max-w-4xl mx-auto">
+            <div className="two-col">
               <h2 className="text-2xl sm:text-3xl font-bold text-brand-navy tracking-tight mb-6">Avis vérifiés</h2>
               {testimonials.length === 0 ? (
-                <p className="text-center text-neutral-600 leading-relaxed max-w-2xl mx-auto">
+                <p className="text-lg text-neutral-600 leading-relaxed max-w-2xl">
                   Nous n&apos;affichons ici que des avis vérifiés, importés de notre fiche Google. Il n&apos;y en a pas encore de
                   publié sur cette page&nbsp;: aucun avis, aucune note et aucun nombre d&apos;avis ne sont inventés.
                 </p>
               ) : (
                 <ul className="grid sm:grid-cols-2 gap-6">
                   {testimonials.map((t) => (
-                    <li key={`${t.name}-${t.date}`} className="p-6 bg-white rounded-2xl border border-neutral-200">
+                    <li key={`${t.name}-${t.date}`} className="cell p-6 bg-white rounded-2xl border border-neutral-200">
                       <p className="text-neutral-700 leading-relaxed mb-4">« {t.text} »</p>
                       <p className="text-sm font-semibold text-brand-navy">{t.name} — {t.location}</p>
                       <p className="text-xs text-neutral-500">{t.source ?? 'Google'} · {new Date(t.date).toLocaleDateString('fr-FR')}</p>
@@ -140,12 +140,12 @@ export default function AvisPage() {
         </section>
 
         <section className="py-12 bg-brand-navy text-white">
-          <div className="container mx-auto px-4 text-center">
-            <p className="text-lg mb-4">Une épave à enlever ou une voiture à vendre en Île-de-France&nbsp;?</p>
+          <div className="container mx-auto px-4">
+            <p className="avis-call">Une épave à enlever ou une voiture à vendre en Île-de-France&nbsp;?</p>
             <a href="tel:+33602427345" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-red font-semibold hover:bg-brand-red/90">
               <Phone size={18} weight="bold" /> 06 02 42 73 45
             </a>
-            <p className="mt-4 text-sm text-neutral-300">
+            <p className="mt-6 text-white">
               <Link href="/epaviste/ile-de-france" className="underline underline-offset-4">Épaviste Île-de-France</Link> ·{' '}
               <Link href="/rachat-voiture/ile-de-france" className="underline underline-offset-4">Rachat voiture Île-de-France</Link> ·{' '}
               <Link href="/contact" className="underline underline-offset-4">Contact</Link>

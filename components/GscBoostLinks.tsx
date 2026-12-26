@@ -10,7 +10,7 @@ export default function GscBoostLinks({ fromPath, title }: { fromPath: string; t
   const links = getGscBoostLinksFrom(fromPath);
   if (!links.length) return null;
   return (
-    <div className="p-5 bg-brand-surface rounded-2xl border border-neutral-200" data-gsc-links>
+    <div className="cell p-5 bg-brand-surface rounded-2xl border border-neutral-200" data-gsc-links>
       <h3 className="text-sm font-bold text-brand-navy mb-3">{title}</h3>
       <ul className="space-y-2 text-sm">
         {links.map((l) => (

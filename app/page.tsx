@@ -1,7 +1,6 @@
-import './home.css';
 import IdfHero from '@/components/home/HomeHero';
 import IdfCoverage from '@/components/home/HomeDepartments';
-import HomeNearMe from '@/components/home/HomeNearMe';
+import NearMe from '@/components/NearMe';
 import HomeServices from '@/components/home/HomeServices';
 import HomeProcess from '@/components/home/HomeProcess';
 import HomeVhu from '@/components/home/HomeVhu';
@@ -82,7 +81,7 @@ export default function Home() {
         <main>
           <IdfHero departments={idfDepartments} />
           <IdfCoverage departments={idfDepartments} topCities={topIdfCities} />
-          <HomeNearMe />
+          <NearMe service="epaviste" />
           <HomeServices />
           <HomeProcess />
 

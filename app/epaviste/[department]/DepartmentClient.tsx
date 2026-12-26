@@ -78,7 +78,7 @@ export default function DepartmentClientPage({ dept, parentRegion, isIdf, idfCon
           Épaviste agréé VHU dans tout le département {dept.name} ({dept.code}). 
           Enlèvement d&apos;épave 100% GRATUIT 24h/24, certificat de destruction fourni.
           Intervention rapide sous {isIdf ? '2h' : '24-48h'}.
-          06 02 42 73 45.
+          <span className="whitespace-nowrap">06 02 42 73 45.</span>
         </p>
 
         {/* CTA Buttons */}
@@ -170,7 +170,7 @@ export default function DepartmentClientPage({ dept, parentRegion, isIdf, idfCon
                 <Link
                   key={city.slug}
                   href={`/epaviste/${dept.slug}/${city.slug}`}
-                  className="flex items-center gap-3 p-4 bg-white rounded-xl border border-neutral-200 hover:border-brand-red/30 transition-all duration-300 group"
+                  className="row-link flex items-center gap-3 p-4 bg-white rounded-xl border border-neutral-200 hover:border-brand-red/30 transition-all duration-300 group"
                 >
                   <MapPin size={18} weight="bold" className="text-brand-red flex-shrink-0" />
                   <div className="min-w-0">
@@ -184,10 +184,10 @@ export default function DepartmentClientPage({ dept, parentRegion, isIdf, idfCon
             </div>
 
             {hasMoreCities && (
-              <div className="text-center mt-8">
+              <div className="mt-8">
                 <button
                   onClick={() => setVisibleCities(prev => prev + CITIES_PER_PAGE)}
-                  className="inline-flex items-center gap-2 px-8 py-3 bg-white border border-neutral-200 hover:border-brand-red/30 text-brand-navy hover:text-brand-red rounded-xl font-semibold transition-all"
+                  className="inline-flex items-center gap-2 px-8 py-3 border-2 border-brand-navy text-brand-navy hover:bg-brand-navy hover:text-white rounded-xl font-semibold transition-all"
                 >
                   <CaretDown size={20} weight="bold" />
                   Voir plus de communes ({dept.cities.length - visibleCities} restantes)
@@ -196,7 +196,7 @@ export default function DepartmentClientPage({ dept, parentRegion, isIdf, idfCon
             )}
 
             {!hasMoreCities && dept.cities.length > CITIES_PER_PAGE && (
-              <div className="text-center mt-6">
+              <div className="mt-6">
                 <p className="text-sm text-neutral-500">
                   {dept.cities.length} communes affichées
                 </p>
@@ -245,7 +245,7 @@ export default function DepartmentClientPage({ dept, parentRegion, isIdf, idfCon
             </div>
             
             <div className="grid md:grid-cols-2 gap-4">
-              <div className="bg-white p-5 sm:p-8 rounded-2xl border border-neutral-200 hover:border-brand-red/20 transition-all duration-500 group">
+              <div className="cell bg-white p-5 sm:p-8 rounded-2xl border border-neutral-200 hover:border-brand-red/20 transition-all duration-500 group">
                 <div className="flex gap-5">
                   <div className="icon-bare flex flex-shrink-0 transition-colors text-brand-red">
                     <CheckCircle size={24} weight="fill" />
@@ -259,7 +259,7 @@ export default function DepartmentClientPage({ dept, parentRegion, isIdf, idfCon
                 </div>
               </div>
 
-              <div className="bg-white p-5 sm:p-8 rounded-2xl border border-neutral-200 hover:border-brand-red/20 transition-all duration-500 group">
+              <div className="cell bg-white p-5 sm:p-8 rounded-2xl border border-neutral-200 hover:border-brand-red/20 transition-all duration-500 group">
                 <div className="flex gap-5">
                   <div className="icon-bare flex flex-shrink-0 transition-colors text-brand-red">
                     <Clock size={24} weight="fill" />
@@ -273,7 +273,7 @@ export default function DepartmentClientPage({ dept, parentRegion, isIdf, idfCon
                 </div>
               </div>
 
-              <div className="bg-white p-5 sm:p-8 rounded-2xl border border-neutral-200 hover:border-brand-red/20 transition-all duration-500 group">
+              <div className="cell bg-white p-5 sm:p-8 rounded-2xl border border-neutral-200 hover:border-brand-red/20 transition-all duration-500 group">
                 <div className="flex gap-5">
                   <div className="icon-bare flex flex-shrink-0 transition-colors text-brand-red">
                     <Shield size={24} weight="fill" />
@@ -287,7 +287,7 @@ export default function DepartmentClientPage({ dept, parentRegion, isIdf, idfCon
                 </div>
               </div>
 
-              <div className="bg-white p-5 sm:p-8 rounded-2xl border border-neutral-200 hover:border-brand-red/20 transition-all duration-500 group">
+              <div className="cell bg-white p-5 sm:p-8 rounded-2xl border border-neutral-200 hover:border-brand-red/20 transition-all duration-500 group">
                 <div className="flex gap-5">
                   <div className="icon-bare flex flex-shrink-0 transition-colors text-brand-red">
                     <MapPin size={24} weight="fill" />
@@ -319,7 +319,7 @@ export default function DepartmentClientPage({ dept, parentRegion, isIdf, idfCon
             <div className="grid md:grid-cols-2 gap-4">
               <Link
                 href={`/rachat-voiture/${dept.slug}`}
-                className="group p-5 sm:p-8 bg-white rounded-2xl border border-neutral-200 hover:border-brand-gold/30 transition-all duration-500"
+                className="cell group p-5 sm:p-8 bg-white rounded-2xl border border-neutral-200 hover:border-brand-gold/30 transition-all duration-500"
               >
                 <h3 className="text-lg font-bold text-brand-navy mb-2 group-hover:text-brand-gold transition-colors">
                   Rachat voiture {dept.name} ({dept.code})
@@ -333,7 +333,7 @@ export default function DepartmentClientPage({ dept, parentRegion, isIdf, idfCon
               </Link>
               <Link
                 href={parentRegion ? `/epaviste/${parentRegion.slug}` : '/epaviste'}
-                className="group p-5 sm:p-8 bg-white rounded-2xl border border-neutral-200 hover:border-brand-red/20 transition-all duration-500"
+                className="cell group p-5 sm:p-8 bg-white rounded-2xl border border-neutral-200 hover:border-brand-red/20 transition-all duration-500"
               >
                 <h3 className="text-lg font-bold text-brand-navy mb-2 group-hover:text-brand-red transition-colors">
                   Épaviste {parentRegion ? parentRegion.name : 'France'}

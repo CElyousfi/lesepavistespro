@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { HeroMedia } from '@/components/Photo';
+import { AsidePhoto } from '@/components/Photo';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import FloatingWhatsApp from '@/components/FloatingWhatsApp';
@@ -92,7 +93,7 @@ export default function ContactPage() {
                         <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-navy/[0.05] border border-brand-navy/[0.08] text-sm font-medium text-brand-navy/70 mb-8">
                             Service Client 7j/7
                         </span>
-                        <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold mb-6 tracking-tight text-brand-navy">
+                        <h1 className="whitespace-nowrap text-4xl md:text-5xl lg:text-7xl font-bold mb-6 tracking-tight text-brand-navy">
                             Contactez-nous
                         </h1>
                         <p className="text-lg text-neutral-600 max-w-2xl mx-auto leading-relaxed">
@@ -104,7 +105,7 @@ export default function ContactPage() {
 
                 <section className="py-16 md:py-24">
                     <div className="container mx-auto px-4">
-                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 max-w-6xl mx-auto">
+                        <div className="contact-grid">
 
                             {/* Left Column: Contact Info */}
                             <div>
@@ -113,7 +114,7 @@ export default function ContactPage() {
                                 </h2>
 
                                 <div className="space-y-4">
-                                    <div className="flex items-start gap-5 p-6 bg-white rounded-2xl border border-neutral-200 hover:border-brand-red/20 transition-all">
+                                    <div className="cell flex items-start gap-5 p-6 bg-white rounded-2xl border border-neutral-200 hover:border-brand-red/20 transition-all">
                                         <div className="icon-bare flex shrink-0">
                                             <Phone size={20} weight="bold" className="text-brand-red" />
                                         </div>
@@ -126,7 +127,7 @@ export default function ContactPage() {
                                         </div>
                                     </div>
 
-                                    <div className="flex items-start gap-5 p-6 bg-white rounded-2xl border border-neutral-200 hover:border-whatsapp/20 transition-all">
+                                    <div className="cell flex items-start gap-5 p-6 bg-white rounded-2xl border border-neutral-200 hover:border-whatsapp/20 transition-all">
                                         <div className="w-11 h-11 rounded-xl bg-whatsapp/10 flex items-center justify-center shrink-0">
                                             <WhatsappLogo size={20} weight="fill" className="text-whatsapp" />
                                         </div>
@@ -144,7 +145,7 @@ export default function ContactPage() {
                                         </div>
                                     </div>
 
-                                    <div className="flex items-start gap-5 p-6 bg-white rounded-2xl border border-neutral-200 hover:border-brand-red/20 transition-all">
+                                    <div className="cell flex items-start gap-5 p-6 bg-white rounded-2xl border border-neutral-200 hover:border-brand-red/20 transition-all">
                                         <div className="w-11 h-11 rounded-xl bg-neutral-100 flex items-center justify-center shrink-0">
                                             <EnvelopeSimple size={20} weight="bold" className="text-neutral-500" />
                                         </div>
@@ -157,7 +158,7 @@ export default function ContactPage() {
                                         </div>
                                     </div>
 
-                                    <div className="flex items-start gap-5 p-6 bg-white rounded-2xl border border-neutral-200 hover:border-brand-gold/20 transition-all">
+                                    <div className="cell flex items-start gap-5 p-6 bg-white rounded-2xl border border-neutral-200 hover:border-brand-gold/20 transition-all">
                                         <div className="icon-bare flex shrink-0">
                                             <Clock size={20} weight="bold" className="text-brand-gold" />
                                         </div>
@@ -182,7 +183,7 @@ export default function ContactPage() {
                             </div>
 
                             {/* Right Column: Form */}
-                            <div>
+                            <div className="contact-quote">
                                 <h2 className="text-2xl font-bold text-brand-navy mb-2">
                                     Demande de Devis Gratuit
                                 </h2>
@@ -199,7 +200,7 @@ export default function ContactPage() {
 
                 {/* How it works after contacting us */}
                 <section className="py-16 md:py-24 border-t border-neutral-200">
-                    <div className="container mx-auto px-4">
+                    <div className="with-aside container mx-auto px-4">
                         <div className="max-w-4xl mx-auto">
                             <h2 className="text-2xl md:text-3xl font-bold text-brand-navy mb-6">
                                 Ce qui se passe après votre appel
@@ -327,21 +328,22 @@ export default function ContactPage() {
                             </h2>
                             <div className="space-y-5">
                                 {contactFaq.map((item) => (
-                                    <div key={item.question} className="bg-white rounded-2xl border border-neutral-200 p-6">
+                                    <div key={item.question} className="cell bg-white rounded-2xl border border-neutral-200 p-6">
                                         <h3 className="font-bold text-brand-navy mb-2">{item.question}</h3>
                                         <p className="text-neutral-600 leading-relaxed">{item.answer}</p>
                                     </div>
                                 ))}
                             </div>
                         </div>
-                    </div>
+                    <AsidePhoto name="appel" />
+        </div>
                 </section>
 
                 {/* Map Section */}
                 <section className="bg-brand-surface py-16 border-t border-neutral-200">
                     <div className="container mx-auto px-4 text-center">
                         <h2 className="text-2xl font-bold text-brand-navy mb-4">
-                            Zone d&apos;intervention : Paris et l&apos;Île-de-France
+                            Zone d&apos;intervention&nbsp;: Paris et l&apos;Île-de-France
                         </h2>
                         <p className="text-neutral-600 max-w-2xl mx-auto mb-12">
                             Paris et les 8 départements d&apos;Île-de-France sont notre zone principale d&apos;intervention

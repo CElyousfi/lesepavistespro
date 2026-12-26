@@ -1,3 +1,4 @@
+import { fr } from '@/lib/typo';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
@@ -134,7 +135,7 @@ export default async function BlogPost({ params }: Props) {
         </div>
 
         <article className="container mx-auto px-4 py-12 md:py-16">
-          <div className="max-w-4xl mx-auto">
+          <div className="article">
             {/* Article Header */}
             <header className="mb-8">
               <div className="flex flex-wrap items-center gap-3 mb-6">
@@ -154,7 +155,7 @@ export default async function BlogPost({ params }: Props) {
               </div>
 
               <h1 className="text-3xl md:text-5xl font-bold text-brand-navy mb-8 leading-tight tracking-tight">
-                {post.title}
+                {fr(post.title)}
               </h1>
 
               <p className="text-lg text-neutral-600 leading-relaxed border-l-2 border-brand-red pl-6">
@@ -163,19 +164,19 @@ export default async function BlogPost({ params }: Props) {
             </header>
 
             {/* Featured Image */}
-            <div className="relative w-full h-64 md:h-[500px] rounded-2xl overflow-hidden mb-10">
+            <div className="post-cover">
               <Image
                 src={post.image}
                 alt={post.title}
-                fill
+                width={1200}
+                height={1200}
                 sizes="(max-width: 1024px) 100vw, 900px"
-                className="object-cover"
                 priority
               />
             </div>
 
             {/* Article Content */}
-            <div className="bg-brand-surface rounded-2xl p-8 md:p-16 border border-neutral-200 mb-10">
+            <div className="mb-10">
               <div
                 className="prose prose-lg max-w-none 
                   prose-headings:font-bold prose-headings:text-brand-navy prose-headings:mb-6 prose-headings:mt-10
@@ -210,7 +211,7 @@ export default async function BlogPost({ params }: Props) {
               but this block guarantees a consistent set of internal links from
               each post to the pages that convert.
             */}
-            <nav aria-label="Nos services" className="mb-10 bg-white rounded-2xl border border-neutral-200 p-8">
+            <nav aria-label="Nos services" className="cell mb-10 bg-white rounded-2xl border border-neutral-200 p-8">
               <h2 className="text-xl font-bold text-brand-navy mb-4">Pour aller plus loin</h2>
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3">
                 {[
@@ -234,9 +235,9 @@ export default async function BlogPost({ params }: Props) {
             </nav>
 
             {/* CTA Section */}
-            <div className="bg-brand-navy text-white rounded-2xl p-8 md:p-12 text-center relative overflow-hidden">
+            <div className="zone-call">
 
-              <div className="relative z-10 max-w-2xl mx-auto">
+              <div className="">
                 <h3 className="text-2xl md:text-4xl font-bold mb-6 tracking-tight">
                   Besoin d&apos;aide pour votre véhicule ?
                 </h3>
@@ -275,13 +276,13 @@ export default async function BlogPost({ params }: Props) {
                     <Link
                       key={relatedPost.slug}
                       href={`/blog/${relatedPost.slug}`}
-                      className="bg-white rounded-2xl p-6 border border-neutral-200 hover:border-brand-red/20 transition-all duration-500 group block"
+                      className="cell bg-white rounded-2xl p-6 border border-neutral-200 hover:border-brand-red/20 transition-all duration-500 group block"
                     >
                       <span className="text-xs font-semibold text-brand-red mb-3 block">
                         {relatedPost.category}
                       </span>
                       <h4 className="text-lg font-bold text-brand-navy mb-3 group-hover:text-brand-red transition-colors line-clamp-2">
-                        {relatedPost.title}
+                        {fr(relatedPost.title)}
                       </h4>
                       <p className="text-neutral-600 line-clamp-2 mb-4 leading-relaxed text-sm">
                         {relatedPost.excerpt}

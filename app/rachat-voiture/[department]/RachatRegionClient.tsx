@@ -165,7 +165,7 @@ export default function RachatRegionClientPage({ region, isIdf, idfRegionContent
                 <Link
                   key={dept.slug}
                   href={`/rachat-voiture/${dept.slug}`}
-                  className="flex items-center gap-3 p-4 bg-white rounded-xl border border-neutral-200 hover:border-brand-gold/30 transition-all duration-300 group"
+                  className="row-link flex items-center gap-3 p-4 bg-white rounded-xl border border-neutral-200 hover:border-brand-gold/30 transition-all duration-300 group"
                 >
                   <div className="icon-bare flex flex-shrink-0 transition-colors">
                     <MapPin size={18} weight="bold" className="text-brand-gold" />
@@ -195,7 +195,7 @@ export default function RachatRegionClientPage({ region, isIdf, idfRegionContent
             </div>
 
             <div className="grid md:grid-cols-2 gap-4">
-              <div className="bg-white p-5 sm:p-8 rounded-2xl border border-neutral-200 hover:border-brand-gold/30 transition-all duration-500 group">
+              <div className="cell bg-white p-5 sm:p-8 rounded-2xl border border-neutral-200 hover:border-brand-gold/30 transition-all duration-500 group">
                 <div className="flex gap-5">
                   <div className="icon-bare flex flex-shrink-0 transition-colors text-brand-gold">
                     <CheckCircle size={24} weight="fill" />
@@ -209,7 +209,7 @@ export default function RachatRegionClientPage({ region, isIdf, idfRegionContent
                 </div>
               </div>
 
-              <div className="bg-white p-5 sm:p-8 rounded-2xl border border-neutral-200 hover:border-brand-gold/30 transition-all duration-500 group">
+              <div className="cell bg-white p-5 sm:p-8 rounded-2xl border border-neutral-200 hover:border-brand-gold/30 transition-all duration-500 group">
                 <div className="flex gap-5">
                   <div className="icon-bare flex flex-shrink-0 transition-colors text-brand-gold">
                     <CheckCircle size={24} weight="fill" />
@@ -223,7 +223,7 @@ export default function RachatRegionClientPage({ region, isIdf, idfRegionContent
                 </div>
               </div>
 
-              <div className="bg-white p-5 sm:p-8 rounded-2xl border border-neutral-200 hover:border-brand-gold/30 transition-all duration-500 group">
+              <div className="cell bg-white p-5 sm:p-8 rounded-2xl border border-neutral-200 hover:border-brand-gold/30 transition-all duration-500 group">
                 <div className="flex gap-5">
                   <div className="icon-bare flex flex-shrink-0 transition-colors text-brand-gold">
                     <CheckCircle size={24} weight="fill" />
@@ -237,7 +237,7 @@ export default function RachatRegionClientPage({ region, isIdf, idfRegionContent
                 </div>
               </div>
 
-              <div className="bg-white p-5 sm:p-8 rounded-2xl border border-neutral-200 hover:border-brand-gold/30 transition-all duration-500 group">
+              <div className="cell bg-white p-5 sm:p-8 rounded-2xl border border-neutral-200 hover:border-brand-gold/30 transition-all duration-500 group">
                 <div className="flex gap-5">
                   <div className="icon-bare flex flex-shrink-0 transition-colors text-brand-gold">
                     <CheckCircle size={24} weight="fill" />
@@ -268,7 +268,7 @@ export default function RachatRegionClientPage({ region, isIdf, idfRegionContent
             <div className="grid md:grid-cols-2 gap-4">
               <Link
                 href={`/epaviste/${region.slug}`}
-                className="group p-5 sm:p-8 bg-white rounded-2xl border border-neutral-200 hover:border-brand-red/20 transition-all duration-500"
+                className="cell group p-5 sm:p-8 bg-white rounded-2xl border border-neutral-200 hover:border-brand-red/20 transition-all duration-500"
               >
                 <h3 className="text-lg font-bold text-brand-navy mb-2 group-hover:text-brand-red transition-colors">
                   Épaviste en {region.name}
@@ -282,7 +282,7 @@ export default function RachatRegionClientPage({ region, isIdf, idfRegionContent
               </Link>
               <Link
                 href="/rachat-voiture"
-                className="group p-5 sm:p-8 bg-white rounded-2xl border border-neutral-200 hover:border-brand-gold/30 transition-all duration-500"
+                className="cell group p-5 sm:p-8 bg-white rounded-2xl border border-neutral-200 hover:border-brand-gold/30 transition-all duration-500"
               >
                 <h3 className="text-lg font-bold text-brand-navy mb-2 group-hover:text-brand-gold transition-colors">
                   Rachat voiture partout en France

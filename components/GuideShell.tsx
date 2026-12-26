@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { AsidePhoto } from '@/components/Photo';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import FloatingWhatsApp from '@/components/FloatingWhatsApp';
@@ -41,8 +42,9 @@ export default function GuideShell({
             </div>
           </div>
         </section>
-        <div className="container mx-auto px-4 pb-16">
+        <div className="with-aside container mx-auto px-4 pb-24">
           <div className="max-w-4xl mx-auto space-y-14">{children}</div>
+          <AsidePhoto name="paris" />
         </div>
         <section className="py-12 bg-brand-surface border-t border-neutral-200">
           <div className="container mx-auto px-4">
@@ -57,7 +59,7 @@ export default function GuideShell({
                   { href: '/epaviste/ile-de-france/zfe-vieux-vehicule', label: 'Vieux véhicule et ZFE' },
                 ].map((l) => (
                   <li key={l.href}>
-                    <Link href={l.href} className="inline-block px-3 py-1.5 rounded-full text-sm border border-neutral-200 bg-white hover:border-brand-red/40 text-brand-navy font-medium">
+                    <Link href={l.href} className="chip inline-block px-3 py-1.5 rounded-full text-sm border border-neutral-200 bg-white hover:border-brand-red/40 text-brand-navy font-medium">
                       {l.label}
                     </Link>
                   </li>

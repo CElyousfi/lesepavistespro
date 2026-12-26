@@ -92,7 +92,7 @@ export default function CityEpavisteClient({
         <p className="text-base sm:text-lg md:text-xl text-neutral-600 mb-8 sm:mb-12 leading-relaxed max-w-2xl mx-auto">
           Épaviste agréé VHU à {city.name}. Enlèvement d&apos;épave 100% GRATUIT 24h/24,
           certificat de destruction fourni. Intervention rapide sous {isIdf ? '2h' : '24-48h'}.
-          06 02 42 73 45.
+          <span className="whitespace-nowrap">06 02 42 73 45.</span>
         </p>
 
         {/* CTA Buttons */}
@@ -138,7 +138,7 @@ export default function CityEpavisteClient({
               {localData && (
                 <>
                   {localData.acces && (
-                    <div className="bg-white p-4 sm:p-6 rounded-2xl border-l-2 border-brand-red shadow-sm my-6">
+                    <div className="cell bg-white p-4 sm:p-6 rounded-2xl border-l-2 border-brand-red shadow-sm my-6">
                       <h3 className="font-bold text-brand-navy mb-2">Accès et intervention à {city.name}</h3>
                       <p className="text-sm text-neutral-600">{localData.acces}</p>
                     </div>
@@ -180,7 +180,7 @@ export default function CityEpavisteClient({
               <div className="grid md:grid-cols-2 gap-4">
                 {/* Fourrière Info */}
                 {localData.fourriere && (
-                  <div className="bg-white p-5 sm:p-8 rounded-2xl border border-neutral-200 transition-all duration-500">
+                  <div className="cell bg-white p-5 sm:p-8 rounded-2xl border border-neutral-200 transition-all duration-500">
                     <h3 className="font-bold text-brand-navy mb-4 flex items-center gap-2">
                       <MapPin size={24} weight="bold" className="text-brand-red flex-shrink-0" />
                       Fourrière locale
@@ -204,7 +204,7 @@ export default function CityEpavisteClient({
                 
                 {/* Parking Info */}
                 {localData.parkings.length > 0 && (
-                  <div className="bg-white p-5 sm:p-8 rounded-2xl border border-neutral-200 transition-all duration-500">
+                  <div className="cell bg-white p-5 sm:p-8 rounded-2xl border border-neutral-200 transition-all duration-500">
                     <h3 className="font-bold text-brand-navy mb-4 flex items-center gap-2">
                       <Car size={24} weight="fill" className="text-brand-red flex-shrink-0" />
                       Parkings principaux
@@ -291,7 +291,7 @@ export default function CityEpavisteClient({
                   <Link
                     key={nearbyCity.slug}
                     href={`/epaviste/${nearbyCity.deptSlug ?? department.slug}/${nearbyCity.slug}`}
-                    className="flex items-center gap-3 p-4 bg-white rounded-xl border border-neutral-200 hover:border-brand-red/30 transition-all duration-300 group"
+                    className="row-link flex items-center gap-3 p-4 bg-white rounded-xl border border-neutral-200 hover:border-brand-red/30 transition-all duration-300 group"
                   >
                     <MapPin size={18} weight="bold" className="text-brand-red flex-shrink-0" />
                     <div className="min-w-0">
@@ -304,7 +304,7 @@ export default function CityEpavisteClient({
                 ))}
               </div>
 
-              <div className="text-center mt-8">
+              <div className="mt-8">
                 <Link
                   href={`/epaviste/${department.slug}`}
                   className="inline-flex items-center gap-2 text-brand-red hover:text-brand-red/80 font-semibold transition-colors"
@@ -344,7 +344,7 @@ export default function CityEpavisteClient({
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
             {/* Cross-link to Rachat */}
-            <div className="mb-8 sm:mb-12 p-5 sm:p-8 bg-white rounded-2xl border border-neutral-200 transition-all duration-500">
+            <div className="cell mb-8 sm:mb-12 p-5 sm:p-8 bg-white rounded-2xl border border-neutral-200 transition-all duration-500">
               <h3 className="text-lg font-bold text-brand-navy mb-3 flex items-center gap-2">
                 <CurrencyEur size={24} weight="fill" className="text-brand-gold" />
                 Vous souhaitez plutôt vendre votre voiture ?
@@ -364,7 +364,7 @@ export default function CityEpavisteClient({
             {/* IDF: department, region and two guides (P2.3) */}
             {isIdf && (
               <div className="mb-8 sm:mb-12 grid sm:grid-cols-2 gap-4">
-                <div className="p-5 bg-white rounded-2xl border border-neutral-200">
+                <div className="cell p-5 bg-white rounded-2xl border border-neutral-200">
                   <h3 className="text-sm font-bold text-brand-navy mb-3">Autour de {city.name}</h3>
                   <ul className="space-y-2 text-sm">
                     <li>
@@ -380,7 +380,7 @@ export default function CityEpavisteClient({
                   </ul>
                 </div>
                 {guides.length > 0 && (
-                  <div className="p-5 bg-white rounded-2xl border border-neutral-200">
+                  <div className="cell p-5 bg-white rounded-2xl border border-neutral-200">
                     <h3 className="text-sm font-bold text-brand-navy mb-3">Guides utiles</h3>
                     <ul className="space-y-2 text-sm">
                       {guides.map((g) => (
@@ -407,7 +407,7 @@ export default function CityEpavisteClient({
                       <Link
                         key={neighborCity.slug}
                         href={`/epaviste/${neighborCity.deptSlug ?? department.slug}/${neighborCity.slug}`}
-                        className="flex items-center gap-3 p-4 bg-white rounded-xl border border-neutral-200 hover:border-brand-red/30 transition-all duration-300 group"
+                        className="row-link flex items-center gap-3 p-4 bg-white rounded-xl border border-neutral-200 hover:border-brand-red/30 transition-all duration-300 group"
                       >
                         <MapPin size={18} weight="bold" className="text-brand-red flex-shrink-0" />
                         <div className="min-w-0">

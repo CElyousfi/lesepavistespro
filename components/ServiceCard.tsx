@@ -26,7 +26,7 @@ export default function ServiceCard({
     <motion.div
       whileHover={{ y: -8, boxShadow: '0 20px 40px -15px rgba(0, 0, 0, 0.1)' }}
       transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-      className={`bg-white p-8 rounded-2xl border border-neutral-100 hover:border-brand-red/20 transition-colors group ${className}`}
+      className={`cell bg-white p-8 rounded-2xl border border-neutral-100 hover:border-brand-red/20 transition-colors group ${className}`}
     >
       <div className={`w-14 h-14 rounded-2xl ${colorClasses[color]} flex items-center justify-center mb-6 transition-colors duration-300`}>
         <IconComponent size={28} weight="fill" />

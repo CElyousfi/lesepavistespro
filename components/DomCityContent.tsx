@@ -35,7 +35,7 @@ export default function DomCityContent({
           <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-brand-navy mt-12 mb-6 tracking-tight">Situations fréquentes à {cityName}</h2>
           <ul className="grid sm:grid-cols-2 gap-4">
             {block.situations.map((s) => (
-              <li key={s.title} className="p-5 bg-brand-surface rounded-2xl border border-neutral-200">
+              <li key={s.title} className="cell p-5 bg-brand-surface rounded-2xl border border-neutral-200">
                 <h3 className="font-bold text-brand-navy mb-2">{s.title}</h3>
                 <p className="text-sm text-neutral-700 leading-relaxed">{s.text}</p>
               </li>

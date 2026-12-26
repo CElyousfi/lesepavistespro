@@ -18,7 +18,7 @@ function ReviewCtaInner() {
   const fromMessage = src === 'sms' || src === 'whatsapp';
 
   return (
-    <div className="rounded-2xl border border-neutral-200 bg-white p-6 sm:p-8 text-center">
+    <div className="cell rounded-2xl border border-neutral-200 bg-white p-6 sm:p-8">
       {fromMessage && (
         <p className="inline-flex items-center gap-2 text-sm font-medium text-brand-navy bg-brand-surface rounded-full px-4 py-2 mb-5">
           <ChatCircleDots size={18} weight="fill" className="text-brand-red" />
@@ -48,7 +48,7 @@ function ReviewCtaInner() {
 
 export default function ReviewCta() {
   return (
-    <Suspense fallback={<div className="rounded-2xl border border-neutral-200 bg-white p-8 min-h-[120px]" />}>
+    <Suspense fallback={<div className="cell rounded-2xl border border-neutral-200 bg-white p-8 min-h-[120px]" />}>
       <ReviewCtaInner />
     </Suspense>
   );
