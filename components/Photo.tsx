@@ -5,16 +5,16 @@ import Image from 'next/image';
  * unchanged and the pictures illustrate it, they do not document real jobs.
  */
 export const PHOTOS = {
-  paris: { src: '/photos/paris-depanneuse.webp', focus: '72% 60%' },
-  pavillon: { src: '/photos/banlieue-depanneuse.webp', focus: '72% 60%' },
-  parking: { src: '/photos/sous-sol.webp', focus: '97% 60%' },
-  route: { src: '/photos/route-depart.webp', focus: '74% 60%' },
-  cles: { src: '/photos/remise-cle.webp', focus: '50% 40%' },
-  signature: { src: '/photos/signature-dossier.webp', focus: '78% 60%' },
-  vhu: { src: '/photos/parc-vhu.webp', focus: '62% 45%' },
-  enlevement: { src: '/photos/service-enlevement.webp', focus: '50% 60%' },
-  rachat: { src: '/photos/service-rachat.webp', focus: '50% 60%' },
-  appel: { src: '/photos/panne-appel.webp', focus: '55% 45%' },
+  paris: { src: '/photos/paris-depanneuse.avif', focus: '72% 60%' },
+  pavillon: { src: '/photos/banlieue-depanneuse.avif', focus: '72% 60%' },
+  parking: { src: '/photos/sous-sol.avif', focus: '97% 60%' },
+  route: { src: '/photos/route-depart.avif', focus: '74% 60%' },
+  cles: { src: '/photos/remise-cle.avif', focus: '50% 40%' },
+  signature: { src: '/photos/signature-dossier.avif', focus: '78% 60%' },
+  vhu: { src: '/photos/parc-vhu.avif', focus: '62% 45%' },
+  enlevement: { src: '/photos/service-enlevement.avif', focus: '50% 60%' },
+  rachat: { src: '/photos/service-rachat.avif', focus: '50% 60%' },
+  appel: { src: '/photos/panne-appel.avif', focus: '55% 45%' },
 } as const;
 
 export type PhotoName = keyof typeof PHOTOS;
