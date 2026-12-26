@@ -1,12 +1,12 @@
 'use client';
 
-import { useState, useEffect, useMemo, useRef } from 'react';
+import { useState, useEffect, useId, useMemo, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { Phone, CheckCircle, X, ArrowRight, ArrowLeft, Car, Motorcycle } from '@phosphor-icons/react';
 import { trackFormStart, trackFormSubmit } from '@/lib/analytics';
 import { getLeadAttribution, type LeadAttribution } from '@/lib/lead-attribution';
 import { getMarqueNames, getModelsForMarque } from '@/lib/vehicle-data';
-import SearchableSelect from '@/components/SearchableSelect';
+import SearchableSelect, { type SelectHandle } from '@/components/SearchableSelect';
 import { Photo } from '@/components/Photo';
 import PostalCodeSelect from '@/components/PostalCodeSelect';
 import { BUSINESS_CLAIMS } from '@/lib/business-claims';
@@ -54,6 +54,24 @@ interface ConversionFormProps {
   vehicleType?: 'auto' | 'moto';
 }
 
+/** « ab123cd » → « AB-123-CD ». Older plates (1234 AB 75) are left as typed. */
+function formatPlate(raw: string): string {
+  const up = raw.toUpperCase();
+  const c = up.replace(/[^A-Z0-9]/g, '');
+  if (!/^[A-Z]{2}\d/.test(c)) return up;
+  return [c.slice(0, 2), c.slice(2, 5), c.slice(5, 7)].filter(Boolean).join('-');
+}
+
+/** Digits only, « +33 6… » → « 06… » (what phones autofill). */
+const phoneDigits = (raw: string) => {
+  const c = raw.replace(/[^\d+]/g, '').replace(/(?!^)\+/g, '').replace(/^(?:\+33|0033)0?([1-9])/, '0$1');
+  return c.slice(0, /^0[1-9]/.test(c) ? 10 : 15);
+};
+const inPairs = (n: string) => (/^0[1-9]/.test(n) ? n.replace(/(\d{2})(?=\d)/g, '$1 ') : n);
+
+/** A real keyboard: on touch screens we never force the on-screen one up. */
+const hasKeyboard = () => typeof window !== 'undefined' && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
 export default function ConversionFormNew({
   defaultService,
   trigger = 'button',
@@ -66,6 +84,7 @@ export default function ConversionFormNew({
   marque: defaultMarque,
   vehicleType: defaultVehicleType,
 }: ConversionFormProps) {
+  const uid = useId();
   const [isOpen, setIsOpen] = useState(trigger === 'inline');
   const [step, setStep] = useState(defaultService ? 2 : 1);
   const [showSuccess, setShowSuccess] = useState(false);
@@ -156,6 +175,24 @@ export default function ConversionFormNew({
 
   const totalSteps = 4;
 
+  const cardRef = useRef<HTMLDivElement>(null);
+  const modelRef = useRef<SelectHandle>(null);
+  const plateRef = useRef<HTMLInputElement>(null);
+  const shownStep = useRef(step);
+
+  // New step: keep the top of the card in view and, with a real keyboard, put
+  // the cursor in the first field.
+  useEffect(() => {
+    if (shownStep.current === step) return;
+    const forward = step > shownStep.current;
+    shownStep.current = step;
+    const card = cardRef.current;
+    if (!card) return;
+    if (card.scrollTop) card.scrollTop = 0;
+    if (card.getBoundingClientRect().top < 72) card.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    if (forward && step > 2 && hasKeyboard()) card.querySelector<HTMLInputElement>('.lead__body input')?.focus({ preventScroll: true });
+  }, [step]);
+
   const updateField = (field: keyof FormData, value: string | boolean) => {
     setFormData(prev => ({ ...prev, [field]: value }));
 
@@ -229,7 +266,8 @@ export default function ConversionFormNew({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!validateStep(4)) return;
+    if (step !== totalSteps) return;
+    if (!validateStep(4)) return showFirstError();
 
     setIsSubmitting(true);
     setSubmitError(null);
@@ -303,7 +341,18 @@ export default function ConversionFormNew({
     if (isSubmitting) return; // Guard anti-double-clic
     if (validateStep(step)) {
       setStep(prev => Math.min(prev + 1, totalSteps));
+    } else {
+      showFirstError();
     }
+  };
+
+  /** Bring the first field to correct into view. */
+  const showFirstError = () => {
+    requestAnimationFrame(() => {
+      const el = cardRef.current?.querySelector<HTMLElement>('.lead__body [aria-invalid="true"]');
+      el?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      if (el instanceof HTMLInputElement && hasKeyboard() && el.getAttribute('role') !== 'combobox') el.focus({ preventScroll: true });
+    });
   };
 
   const handleBack = () => {
@@ -322,7 +371,7 @@ export default function ConversionFormNew({
   // Success Modal
   if (showSuccess) {
     return createPortal(
-      <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/70 backdrop-blur-md animate-fadeIn">
+      <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/70 backdrop-blur-md lead__in">
         <div className="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden animate-scaleIn border border-neutral-200">
           <div className="p-12 text-center">
             <div className="w-20 h-20 bg-brand-red rounded-full flex items-center justify-center mx-auto mb-6">
@@ -370,7 +419,7 @@ export default function ConversionFormNew({
 
   const formContent = (
     <div className={`${trigger === 'inline' ? 'relative' : 'fixed inset-0 z-[100] flex items-end sm:items-center justify-center sm:p-4 bg-brand-navy/90'}`}>
-      <div className={`lead ${trigger === 'inline' ? '' : 'max-h-[95dvh] overflow-y-auto max-sm:!rounded-b-none'}`}>
+      <div ref={cardRef} className={`lead ${trigger === 'inline' ? '' : 'lead--modal max-h-[95dvh] overflow-y-auto max-sm:!rounded-b-none'}`}>
         {/* Header */}
         <div className="lead__head">
           {trigger === 'button' && (
@@ -401,7 +450,16 @@ export default function ConversionFormNew({
         </div>
 
         {/* Form */}
-        <form onSubmit={handleSubmit}>
+        <form
+          noValidate
+          onSubmit={handleSubmit}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' && step < totalSteps && e.target instanceof HTMLInputElement) {
+              e.preventDefault();
+              handleNext();
+            }
+          }}
+        >
           {/* Honeypot anti-bot field — hidden from real users */}
           <div className="absolute -left-[9999px] opacity-0 h-0 w-0 overflow-hidden" aria-hidden="true">
             <label htmlFor="website">Website</label>
@@ -419,10 +477,10 @@ export default function ConversionFormNew({
           <input type="hidden" name="pagePath" value={formData.pagePath || ''} readOnly />
           <input type="hidden" name="landingPath" value={formData.landingPath || ''} readOnly />
           <input type="hidden" name="intent" value={formData.intent || ''} readOnly />
-          <div className={step === 1 ? '' : 'sm:min-h-[16rem]'}>
+          <div className="lead__body">
             {/* Step 1: Service Selection */}
             {step === 1 && (
-              <div className="space-y-4 animate-fadeIn">
+              <div className="space-y-4 lead__in">
                 <div className="lead__choices">
                   <button
                     type="button"
@@ -467,32 +525,16 @@ export default function ConversionFormNew({
 
             {/* Step 2: Vehicle */}
             {step === 2 && (
-              <div className="space-y-4 animate-fadeIn">
+              <div className="space-y-4 lead__in">
                 {/* Auto / Moto toggle */}
                 <div className="space-y-2">
-                  <label className="text-sm font-semibold text-brand-navy ">Type de véhicule</label>
-                  <div className="flex gap-2">
-                    <button
-                      type="button"
-                      onClick={() => updateField('vehicleType', 'auto')}
-                      className={`flex-1 h-11 rounded-xl font-semibold text-sm transition-all border flex items-center justify-center gap-2 ${
-                        formData.vehicleType === 'auto'
-                          ? 'bg-brand-red/5 border-brand-red/30 text-brand-red'
-                          : 'bg-white border-neutral-200 text-neutral-500 hover:border-neutral-300'
-                      }`}
-                    >
-                      <Car size={18} weight="bold" /> Auto
+                  <span className="lead__label">Type de véhicule</span>
+                  <div className="lead__opts lead__opts--2">
+                    <button type="button" aria-pressed={formData.vehicleType === 'auto'} onClick={() => updateField('vehicleType', 'auto')}>
+                      <Car size={20} weight="bold" /> Auto
                     </button>
-                    <button
-                      type="button"
-                      onClick={() => updateField('vehicleType', 'moto')}
-                      className={`flex-1 h-11 rounded-xl font-semibold text-sm transition-all border flex items-center justify-center gap-2 ${
-                        formData.vehicleType === 'moto'
-                          ? 'bg-brand-red/5 border-brand-red/30 text-brand-red'
-                          : 'bg-white border-neutral-200 text-neutral-500 hover:border-neutral-300'
-                      }`}
-                    >
-                      <Motorcycle size={18} weight="bold" /> Moto
+                    <button type="button" aria-pressed={formData.vehicleType === 'moto'} onClick={() => updateField('vehicleType', 'moto')}>
+                      <Motorcycle size={20} weight="bold" /> Moto
                     </button>
                   </div>
                 </div>
@@ -501,52 +543,64 @@ export default function ConversionFormNew({
                   <SearchableSelect
                     label="Marque"
                     options={marqueNames}
+                    fallback={marqueNames[marqueNames.length - 1]}
                     value={formData.marque}
                     onChange={(val) => updateField('marque', val)}
+                    onPicked={() => setTimeout(() => modelRef.current?.open(hasKeyboard()), 0)}
                     placeholder="Rechercher une marque..."
                     error={errors.marque}
                   />
                   <SearchableSelect
+                    ref={modelRef}
                     label="Modèle"
                     options={modelNames}
+                    fallback="Autre modèle"
                     value={formData.modele}
                     onChange={(val) => updateField('modele', val)}
+                    onPicked={() => { if (!formData.immatriculation && hasKeyboard()) plateRef.current?.focus(); }}
                     placeholder={formData.marque ? 'Rechercher un modèle...' : 'Choisir la marque d\'abord'}
                     error={errors.modele}
                     disabled={!formData.marque}
                   />
                 </div>
 
-                <div className="grid sm:grid-cols-2 gap-4">
-                  <div className="space-y-2">
-                    <label className="text-sm font-semibold text-brand-navy ">Immatriculation</label>
-                    <input
-                      type="text"
-                      value={formData.immatriculation}
-                      onChange={(e) => updateField('immatriculation', e.target.value.toUpperCase())}
-                      placeholder="AA-123-BB"
-                      className="plate-input w-full h-12 px-4 rounded-xl border border-neutral-200 bg-white text-brand-navy focus:border-brand-red/40 focus:ring-2 focus:ring-brand-red/10 outline-none transition-all placeholder:text-neutral-400 uppercase"
-                    />
-                    {errors.immatriculation && <p className="text-xs text-brand-red font-semibold">{errors.immatriculation}</p>}
-                  </div>
-                  <SearchableSelect
-                    label="État"
-                    options={['Roulante', 'Non roulante', 'Accidentée']}
-                    value={formData.etat === 'roulante' ? 'Roulante' : formData.etat === 'non-roulante' ? 'Non roulante' : formData.etat === 'accidentee' ? 'Accidentée' : ''}
-                    onChange={(val) => {
-                      const map: Record<string, string> = { 'Roulante': 'roulante', 'Non roulante': 'non-roulante', 'Accidentée': 'accidentee' };
-                      updateField('etat', map[val] || '');
-                    }}
-                    placeholder="État du véhicule..."
-                    error={errors.etat}
+                <div className="space-y-2">
+                  <label htmlFor={`${uid}-plate`} className="block text-sm font-semibold text-brand-navy">Immatriculation</label>
+                  <input
+                    ref={plateRef}
+                    id={`${uid}-plate`}
+                    type="text"
+                    autoComplete="off"
+                    autoCapitalize="characters"
+                    autoCorrect="off"
+                    spellCheck={false}
+                    enterKeyHint="next"
+                    aria-invalid={!!errors.immatriculation}
+                    value={formData.immatriculation}
+                    onChange={(e) => updateField('immatriculation', formatPlate(e.target.value))}
+                    placeholder="AA-123-BB"
+                    className="plate-input w-full h-12 px-4 rounded-xl text-brand-navy outline-none uppercase"
                   />
+                  {errors.immatriculation && <p role="alert" className="text-xs text-brand-red font-semibold">{errors.immatriculation}</p>}
+                </div>
+
+                <div className="space-y-2" role="group" aria-label="État">
+                  <span className="lead__label">État</span>
+                  <div className="lead__opts" aria-invalid={!!errors.etat}>
+                    {([['roulante', 'Roulante'], ['non-roulante', 'Non roulante'], ['accidentee', 'Accidentée']] as const).map(([key, text]) => (
+                      <button key={key} type="button" aria-pressed={formData.etat === key} onClick={() => updateField('etat', key)}>
+                        {text}
+                      </button>
+                    ))}
+                  </div>
+                  {errors.etat && <p role="alert" className="text-xs text-brand-red font-semibold">{errors.etat}</p>}
                 </div>
               </div>
             )}
 
             {/* Step 3: Location */}
             {step === 3 && (
-              <div className="space-y-4 animate-fadeIn">
+              <div className="space-y-4 lead__in">
                 <PostalCodeSelect
                   value={formData.codePostal}
                   cityValue={formData.ville}
@@ -560,28 +614,10 @@ export default function ConversionFormNew({
                 />
 
                 <div className="space-y-2">
-                  <label className="text-sm font-semibold text-brand-navy ">Sous-sol / Parking difficile ?</label>
-                  <div className="flex gap-3">
-                    <button
-                      type="button"
-                      onClick={() => updateField('sousSol', true)}
-                      className={`flex-1 h-12 rounded-xl font-semibold transition-all border ${formData.sousSol
-                        ? 'bg-brand-red/5 border-brand-red/30 text-brand-red'
-                        : 'bg-white border-neutral-200 text-neutral-500 hover:border-neutral-300'
-                        }`}
-                    >
-                      OUI
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => updateField('sousSol', false)}
-                      className={`flex-1 h-12 rounded-xl font-semibold transition-all border ${!formData.sousSol
-                        ? 'bg-brand-red/5 border-brand-red/30 text-brand-red'
-                        : 'bg-white border-neutral-200 text-neutral-500 hover:border-neutral-300'
-                        }`}
-                    >
-                      NON
-                    </button>
+                  <span className="lead__label">Sous-sol / Parking difficile ?</span>
+                  <div className="lead__opts lead__opts--2">
+                    <button type="button" aria-pressed={formData.sousSol} onClick={() => updateField('sousSol', true)}>OUI</button>
+                    <button type="button" aria-pressed={!formData.sousSol} onClick={() => updateField('sousSol', false)}>NON</button>
                   </div>
                 </div>
               </div>
@@ -589,11 +625,14 @@ export default function ConversionFormNew({
 
             {/* Step 4: Contact */}
             {step === 4 && (
-              <div className="space-y-5 animate-fadeIn">
+              <div className="space-y-5 lead__in">
                 <div className="space-y-2">
-                  <label className="text-sm font-semibold text-brand-navy ">Prénom</label>
+                  <label htmlFor={`${uid}-prenom`} className="block text-sm font-semibold text-brand-navy">Prénom</label>
                   <input
                     type="text"
+                    id={`${uid}-prenom`}
+                    name="given-name" autoComplete="given-name" autoCapitalize="words" enterKeyHint="next"
+                    aria-invalid={!!errors.prenom}
                     value={formData.prenom}
                     onChange={(e) => updateField('prenom', e.target.value)}
                     placeholder="Votre prénom"
@@ -603,10 +642,13 @@ export default function ConversionFormNew({
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-sm font-semibold text-brand-navy ">Email</label>
+                  <label htmlFor={`${uid}-email`} className="block text-sm font-semibold text-brand-navy">Email</label>
                   <input
                     type="email"
                     inputMode="email"
+                    id={`${uid}-email`}
+                    name="email" autoComplete="email" autoCapitalize="none" spellCheck={false} enterKeyHint="next"
+                    aria-invalid={!!errors.email}
                     value={formData.email}
                     onChange={(e) => updateField('email', e.target.value)}
                     placeholder="votre@email.com"
@@ -616,12 +658,15 @@ export default function ConversionFormNew({
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-sm font-semibold text-brand-navy ">Téléphone</label>
+                  <label htmlFor={`${uid}-phone`} className="block text-sm font-semibold text-brand-navy">Téléphone</label>
                   <input
                     type="tel"
                     inputMode="tel"
-                    value={formData.phone}
-                    onChange={(e) => updateField('phone', e.target.value)}
+                    id={`${uid}-phone`}
+                    name="tel" autoComplete="tel" enterKeyHint="send"
+                    aria-invalid={!!errors.phone}
+                    value={inPairs(formData.phone)}
+                    onChange={(e) => updateField('phone', phoneDigits(e.target.value))}
                     placeholder="06 12 34 56 78"
                     className="w-full h-12 px-4 rounded-xl border border-neutral-200 bg-white text-brand-navy focus:border-brand-red/40 focus:ring-2 focus:ring-brand-red/10 outline-none transition-all placeholder:text-neutral-400"
                   />
@@ -662,6 +707,7 @@ export default function ConversionFormNew({
             )}
 
             <button
+              key={step === totalSteps ? 'send' : 'next'}
               type={step === totalSteps ? 'submit' : 'button'}
               onClick={step === totalSteps ? undefined : handleNext}
               disabled={isSubmitting}
