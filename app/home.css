@@ -42,7 +42,7 @@
 .hm-hero__truck img { width: 100%; height: auto; }
 
 @media (min-width: 1024px) {
-  .hm-hero { --fs: min(6.35vw, 11.5svh, 8.25rem); --h: clamp(43rem, 100svh, 64rem); --stage: calc(var(--h) - 10.75rem - 2 * var(--fs)); height: var(--h); padding-top: 7rem; display: block; }
+  .hm-hero { --fs: min(6.35vw, 11.5svh, 8.25rem); --h: clamp(43rem, min(100svh, 75vw), 64rem); --stage: calc(var(--h) - 10.75rem - 2 * var(--fs)); height: var(--h); padding-top: 7rem; display: block; }
   .hm-hero__title { font-size: var(--fs); margin-top: 1.125rem; white-space: nowrap; }
   .hm-hero__copy { position: absolute; left: var(--pad); bottom: 3.25rem; width: 29.5vw; max-width: 29rem; background: none; color: var(--navy); margin: 0; padding: 0; }
   .hm-hero__lead { font-size: clamp(1rem, 1.2vw, 1.25rem); line-height: 1.45; }
@@ -281,3 +281,4 @@
 @media (min-width: 1921px) { .hm-hero { --fs: min(11.5svh, 8.25rem); } .hm-hero__stage { left: auto; right: var(--pad); width: 62rem; } .hm-hero__stage::after { left: -100vw; right: -100vw; } }
 .hm-hero__copy button svg { flex: none; }
 @media (min-width: 1280px) and (max-width: 1439px) { .hm-hero__copy button { padding-inline: 1.125rem; font-size: 0.9375rem; } }
+@media (min-width: 1024px) and (max-width: 1279px) { .hm-hero { --h: clamp(48rem, min(100svh, 75vw), 64rem); } }
