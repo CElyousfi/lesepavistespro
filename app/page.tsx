@@ -1,18 +1,17 @@
-import IdfHero from '@/components/IdfHero';
-import IdfCoverage from '@/components/IdfCoverage';
-import NearMe from '@/components/NearMe';
-import ServiceSelector from '@/components/ServiceSelector';
-import ProcessNew from '@/components/ProcessNew';
-import Coverage from '@/components/Coverage';
+import './home.css';
+import IdfHero from '@/components/home/HomeHero';
+import IdfCoverage from '@/components/home/HomeDepartments';
+import HomeNearMe from '@/components/home/HomeNearMe';
+import HomeServices from '@/components/home/HomeServices';
+import HomeProcess from '@/components/home/HomeProcess';
+import HomeVhu from '@/components/home/HomeVhu';
+import Coverage from '@/components/home/HomeCoverage';
+import { HomeReviews, HomeClosing } from '@/components/home/HomeClosing';
 import type { CoverageRegion, CoverageCity } from '@/components/Coverage';
-import Testimonials from '@/components/Testimonials';
 import FAQ from '@/components/FAQ';
-import DualServiceCTA from '@/components/DualServiceCTA';
 import Footer from '@/components/Footer';
 import FloatingWhatsApp from '@/components/FloatingWhatsApp';
 import ConversionForm from '@/components/ConversionForm';
-import ScrollAnimation from '@/components/ScrollAnimation';
-import VHUCertification from '@/components/VHUCertification';
 import { getHomeStructuredData } from '@/lib/structured-data';
 import { generateHomeMeta } from '@/lib/seo';
 import { getEpaveRemovalHowToSchema } from '@/lib/schema';
@@ -79,71 +78,31 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }}
       />
 
-      <div className="min-h-screen bg-white">
+      <div className="hm min-h-screen bg-white">
         <main>
-          {/* Hero with Header inside — Île-de-France */}
           <IdfHero departments={idfDepartments} />
-
-          {/* The 8 IDF departments + most-searched communes, above the fold */}
           <IdfCoverage departments={idfDepartments} topCities={topIdfCities} />
+          <HomeNearMe />
+          <HomeServices />
+          <HomeProcess />
 
-          {/* « Autour de moi » searches (S3.4) */}
-          <NearMe service="epaviste" />
-
-          {/* Services Section */}
-          <section className="py-20 md:py-24 bg-white">
-            <div className="container mx-auto px-4">
-              <ScrollAnimation className="w-full">
-                <div className="max-w-6xl mx-auto">
-                  <div className="section-head mb-16">
-                    <span className="inline-block text-brand-red text-sm font-semibold mb-4">Nos services</span>
-                    <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-brand-navy mb-6 tracking-tight">
-                      Votre solution complète
-                    </h2>
-                    <p className="text-lg text-neutral-600 max-w-2xl mx-auto leading-relaxed">
-                      Choisissez le service dont vous avez besoin
-                    </p>
-                  </div>
-                  <ServiceSelector />
-                </div>
-              </ScrollAnimation>
-            </div>
-          </section>
-
-          {/* Process */}
-          <ProcessNew />
-
-          {/* Conversion Form Section */}
-          <section className="py-20 md:py-24 bg-brand-surface">
-            <div className="container mx-auto px-4 relative z-10">
-              <div className="form-split max-w-4xl mx-auto">
-                <div className="section-head mb-10">
-                  <span className="inline-block text-brand-red text-sm font-semibold mb-4">Devis gratuit</span>
-                  <h2 className="text-3xl md:text-5xl font-bold text-brand-navy mb-4 tracking-tight">
-                    Obtenez votre devis en 2 minutes
-                  </h2>
-                  <p className="text-lg text-neutral-600">
-                    Remplissez le formulaire&nbsp;: {RESPONSE_TIME_COPY.toLowerCase()}
-                  </p>
-                </div>
-                <ConversionForm trigger="inline" />
+          <section className="hm-quote">
+            <div className="hm-wrap">
+              <div className="hm-quote__head">
+                <span className="hm-kicker">Devis gratuit</span>
+                <h2 className="hm-h2">Obtenez votre devis en 2 minutes</h2>
+                <p className="hm-lead">
+                  Remplissez le formulaire&nbsp;: {RESPONSE_TIME_COPY.toLowerCase()}
+                </p>
               </div>
+              <ConversionForm trigger="inline" />
             </div>
           </section>
 
-          {/* VHU Certification */}
-          <VHUCertification />
-
-          {/* National coverage — "Nous intervenons aussi partout en France" */}
+          <HomeVhu />
           <Coverage regions={coverageRegions} topCities={coverageCities} />
-
-          {/* Testimonials */}
-          <Testimonials />
-
-          {/* CTA */}
-          <DualServiceCTA />
-
-          {/* FAQ */}
+          <HomeReviews />
+          <HomeClosing />
           <FAQ />
         </main>
 
