@@ -894,4 +894,4 @@ body:has(.lead input:focus, .combo.is-open) .call-bar { transform: translateY(10
 .hero-photo h1 { text-wrap: balance; overflow-wrap: break-word; }
 /* the two parts of a headline are balanced separately, so no word is left alone */
 .hero-photo h1 > br:has(+ span) { display: none; } .hero-photo h1 > br + span { display: block; text-wrap: balance; }
-@media (max-width: 359px) { main.pt-28 h1, main h1.text-3xl { font-size: 1.875rem !important; } }
+@media (max-width: 359px) { main.pt-28 h1, main h1:is(.text-3xl, .text-4xl):not(.hero-photo *) { font-size: 1.875rem !important; } }
