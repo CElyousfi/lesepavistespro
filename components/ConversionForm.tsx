@@ -2,11 +2,12 @@
 
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { Phone, CheckCircle, X, ArrowRight, ArrowLeft, Car, CurrencyEur, Motorcycle, Truck } from '@phosphor-icons/react';
+import { Phone, CheckCircle, X, ArrowRight, ArrowLeft, Car, Motorcycle } from '@phosphor-icons/react';
 import { trackFormStart, trackFormSubmit } from '@/lib/analytics';
 import { getLeadAttribution, type LeadAttribution } from '@/lib/lead-attribution';
 import { getMarqueNames, getModelsForMarque } from '@/lib/vehicle-data';
 import SearchableSelect from '@/components/SearchableSelect';
+import { Photo } from '@/components/Photo';
 import PostalCodeSelect from '@/components/PostalCodeSelect';
 import { BUSINESS_CLAIMS } from '@/lib/business-claims';
 import { REVIEW_CTA_ENABLED } from '@/lib/reviews';
@@ -375,7 +376,7 @@ export default function ConversionFormNew({
           {trigger === 'button' && (
             <button
               onClick={() => setIsOpen(false)}
-              className="absolute top-4 right-4 z-10 p-3 grid place-items-center text-brand-navy hover:text-brand-red"
+              className="absolute top-4 right-4 z-10 p-3 grid place-items-center text-white hover:text-brand-gold"
               aria-label="Fermer"
             >
               <X size={24} weight="bold" />
@@ -422,7 +423,7 @@ export default function ConversionFormNew({
             {/* Step 1: Service Selection */}
             {step === 1 && (
               <div className="space-y-4 animate-fadeIn">
-                <div className="grid gap-3">
+                <div className="lead__choices">
                   <button
                     type="button"
                     onClick={() => {
@@ -431,13 +432,13 @@ export default function ConversionFormNew({
                     }}
                     className={`lead__choice ${formData.service === 'epaviste' ? 'is-on' : ''}`}
                   >
-                    <span className="ico">
-                      <Truck size={26} weight="fill" />
+                    <span className="lead__pic">
+                      <Photo name="enlevement" sizes="(max-width: 639px) 200px, 280px" />
                       <span className="sr-only">1</span>
                     </span>
                     <div>
                       <h3>Enlèvement d&apos;Épave</h3>
-                      <p>Service 100% gratuit &bull; Certificat VHU</p>
+                      <p>Service 100% gratuit&nbsp;&bull; Certificat VHU</p>
                     </div>
                     <ArrowRight size={22} weight="bold" />
                   </button>
@@ -448,15 +449,15 @@ export default function ConversionFormNew({
                       updateField('service', 'rachat');
                       setStep(2);
                     }}
-                    className={`lead__choice is-gold ${formData.service === 'rachat' ? 'is-on' : ''}`}
+                    className={`lead__choice ${formData.service === 'rachat' ? 'is-on' : ''}`}
                   >
-                    <span className="ico">
-                      <CurrencyEur size={26} weight="fill" />
+                    <span className="lead__pic">
+                      <Photo name="cles" sizes="(max-width: 639px) 200px, 280px" />
                       <span className="sr-only">&euro;</span>
                     </span>
                     <div>
                       <h3>Rachat de Voiture</h3>
-                      <p>Paiement cash immédiat &bull; Meilleur prix</p>
+                      <p>Paiement cash immédiat&nbsp;&bull; Meilleur prix</p>
                     </div>
                     <ArrowRight size={22} weight="bold" />
                   </button>
@@ -665,7 +666,7 @@ export default function ConversionFormNew({
               onClick={step === totalSteps ? undefined : handleNext}
               disabled={isSubmitting}
               aria-busy={isSubmitting}
-              className={`flex-1 ${isSubmitting ? 'bg-neutral-200 text-neutral-400 cursor-not-allowed pointer-events-none' : 'bg-brand-red text-white hover:bg-brand-red/90'
+              className={`flex-1 ${isSubmitting ? 'bg-neutral-200 text-neutral-400 cursor-not-allowed pointer-events-none' : 'lead__go'
                 }`}
             >
               {isSubmitting ? (

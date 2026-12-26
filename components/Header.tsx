@@ -136,9 +136,9 @@ const Header = () => {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackWhatsAppClick('mobile_sticky')}
-            className="bg-whatsapp text-brand-navy"
+            className="border-2 border-brand-navy text-brand-navy"
           >
-            <WhatsappLogo size={20} weight="fill" />
+            <WhatsappLogo size={22} weight="fill" className="text-whatsapp" />
             <span>WhatsApp</span>
           </a>
 
