@@ -15,6 +15,7 @@ import { getIdfDeptContent, getIdfDeptHub, idfRegionContent } from '@/data/idf-e
 import { getIdfGuideLinks } from '@/lib/internal-linking';
 import IdfDepartmentPage from '@/components/IdfDepartmentPage';
 import IdfRegionPage from '@/components/IdfRegionPage';
+import PlaceMap from '@/components/map/PlaceMap';
 import Footer from '@/components/Footer';
 import AlsoInIdf from '@/components/AlsoInIdf';
 import CentreVhuLink from '@/components/CentreVhuLink';
@@ -127,6 +128,7 @@ export default async function DepartmentOrRegionEpavistePage({ params }: { param
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
         <RegionClientPage
+          map={<PlaceMap service="epaviste" region={region.slug} />}
           region={regionData}
           isIdf={isIdf}
           idfRegionContent={idfRegionContentData}
@@ -210,6 +212,7 @@ export default async function DepartmentOrRegionEpavistePage({ params }: { param
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
       <DepartmentClientPage
+        map={<PlaceMap service="epaviste" dept={dept.slug} />}
         dept={deptData}
         parentRegion={parentRegionData}
         isIdf={isIdf}

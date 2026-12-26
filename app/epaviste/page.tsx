@@ -7,6 +7,8 @@ import { regions } from '@/lib/locations-complete';
 import Header from '@/components/Header';
 import FAQ from '@/components/FAQ';
 import CTASection from '@/components/CTASection';
+import FranceNav from '@/components/map/FranceNav';
+import { METRO_REGIONS } from '@/components/map/regions';
 import Footer from '@/components/Footer';
 import FloatingWhatsApp from '@/components/FloatingWhatsApp';
 import ConversionForm from '@/components/ConversionForm';
@@ -132,6 +134,8 @@ export default function EpavistePage() {
           </div>
         </div>
       </section>
+
+      <FranceNav service="epaviste" regions={METRO_REGIONS} />
 
       {/* Service Description */}
       <section className="py-24 bg-brand-surface">

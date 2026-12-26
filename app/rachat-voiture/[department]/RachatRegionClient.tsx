@@ -27,10 +27,12 @@ interface RachatRegionClientProps {
   isIdf: boolean;
   idfRegionContent: IdfRegionContent | null;
   idfTestimonials: IdfTestimonial[];
+  /** « You are here » navigation map. */
+  map?: React.ReactNode;
   faqItems?: FaqItem[];
 }
 
-export default function RachatRegionClientPage({ region, isIdf, idfRegionContent, idfTestimonials, faqItems }: RachatRegionClientProps) {
+export default function RachatRegionClientPage({ region, isIdf, idfRegionContent, idfTestimonials, faqItems, map }: RachatRegionClientProps) {
   const totalCities = region.departments.reduce((sum, dept) => sum + dept.cityCount, 0);
 
   return (
@@ -117,6 +119,8 @@ export default function RachatRegionClientPage({ region, isIdf, idfRegionContent
           </div>
         </div>
       </LocationHero>
+
+      {map}
 
       {/* Service Description */}
       <section className="py-16 sm:py-24 bg-brand-surface">

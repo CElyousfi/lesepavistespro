@@ -105,7 +105,7 @@ export default function RootLayout({
   const webSiteSchema = getWebSiteSchema();
 
   return (
-    <html lang="fr" dir="ltr">
+    <html lang="fr" data-scroll-behavior="smooth" dir="ltr">
       <head>
         {/* Preconnect to critical third-party origins */}
         <link rel="preconnect" href="https://www.googletagmanager.com" />

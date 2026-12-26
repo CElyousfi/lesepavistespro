@@ -34,6 +34,8 @@ interface CityEpavisteClientProps {
   // Optional IDF-only data (passed only when isIdf=true)
   idfDeptTestimonials?: IdfTestimonial[];
   idfDeptContent?: IdfDeptContent | null;
+  /** « You are here » navigation map. */
+  map?: React.ReactNode;
   faqItems?: FaqItem[];
   /** Two guides (blog posts) relevant to this service — IDF pages only. */
   guides?: Array<{ title: string; href: string }>;
@@ -46,6 +48,7 @@ export default function CityEpavisteClient({
   isIdf,
   idfDeptTestimonials = [],
   idfDeptContent = null,
+  map,
   faqItems = [],
   guides = [],
 }: CityEpavisteClientProps) {
@@ -107,6 +110,8 @@ export default function CityEpavisteClient({
         {/* Trust Indicators */}
         <TrustBadges service="epaviste" isIdf={isIdf} />
       </LocationHero>
+
+      {map}
 
       {/* Service Description */}
       <section className="py-16 sm:py-24 bg-brand-surface">

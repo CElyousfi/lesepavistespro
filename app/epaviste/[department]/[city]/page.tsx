@@ -13,6 +13,7 @@ import { getIdfTestimonialsByDept } from '@/data/idf-testimonials';
 import { getIdfDeptContent } from '@/data/idf-extra-content';
 import { idfEpavisteFaq } from '@/data/idf-faq';
 import CityEpavisteClient from './CityClient';
+import PlaceMap from '@/components/map/PlaceMap';
 import Footer from '@/components/Footer';
 import IdfCityPage from '@/components/IdfCityPage';
 import { resolveIdfCity } from '@/lib/idf-city-content';
@@ -192,6 +193,7 @@ export default async function CityEpavistePage({
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       <CityEpavisteClient
+        map={<PlaceMap service="epaviste" dept={department.slug} city={city.slug} />}
         city={cityData}
         department={deptData}
         localData={localData}

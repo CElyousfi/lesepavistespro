@@ -1,3 +1,4 @@
+import PlaceMap from './map/PlaceMap';
 import { fr } from '@/lib/typo';
 import Link from 'next/link';
 import { photoForDepartment, AsidePhoto } from '@/components/Photo';
@@ -129,6 +130,8 @@ export default function IdfCityPage({ service, city, deptContent, regionFaq, gui
           </div>
         </div>
       </LocationHero>
+
+      <PlaceMap service={service} dept={ref.deptSlug} city={ref.slug} />
 
       {/* Rachat: the estimation block comes first (P3.3) */}
       {isRachat && (

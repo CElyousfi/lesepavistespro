@@ -15,6 +15,7 @@ import { getIdfDeptContent, getIdfDeptHub, idfRegionContent } from '@/data/idf-e
 import { getIdfGuideLinks } from '@/lib/internal-linking';
 import IdfDepartmentPage from '@/components/IdfDepartmentPage';
 import IdfRegionPage from '@/components/IdfRegionPage';
+import PlaceMap from '@/components/map/PlaceMap';
 import Footer from '@/components/Footer';
 import AlsoInIdf from '@/components/AlsoInIdf';
 import { idfRachatFaq } from '@/data/idf-faq';
@@ -117,6 +118,7 @@ export default async function DepartmentOrRegionRachatPage({ params }: { params:
       <>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
         <RachatRegionClientPage
+          map={<PlaceMap service="rachat-voiture" region={region.slug} />}
           region={regionData}
           isIdf={isIdf}
           idfRegionContent={idfRegionContentData}
@@ -191,6 +193,7 @@ export default async function DepartmentOrRegionRachatPage({ params }: { params:
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       <RachatDepartmentContent
+        map={<PlaceMap service="rachat-voiture" dept={dept.slug} />}
         dept={deptData}
         parentRegion={parentRegionData}
         isIdf={isIdf}

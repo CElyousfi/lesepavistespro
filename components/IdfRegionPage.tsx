@@ -1,3 +1,4 @@
+import IdfNav from './map/IdfNav';
 import Link from 'next/link';
 import IdfIntentLinks from '@/components/IdfIntentLinks';
 import { MapPin, CaretRight, Truck, CurrencyEur } from '@phosphor-icons/react/dist/ssr';
@@ -90,6 +91,8 @@ export default function IdfRegionPage({ service, faqItems, guides }: IdfRegionPa
           ))}
         </div>
       </LocationHero>
+
+      <IdfNav service={service} />
 
       {/* The 8 departments */}
       <section className="py-16 sm:py-24 bg-brand-surface" data-idf-content="hub">

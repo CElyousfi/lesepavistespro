@@ -30,6 +30,8 @@ interface DepartmentClientProps {
   isIdf: boolean;
   idfContent: IdfDeptContent | null;
   idfTestimonials: IdfTestimonial[];
+  /** « You are here » navigation map. */
+  map?: React.ReactNode;
   faqItems?: FaqItem[];
   /**
    * True when this department's city pages are indexable. Their links are
@@ -39,7 +41,7 @@ interface DepartmentClientProps {
   linkAllCities?: boolean;
 }
 
-export default function DepartmentClientPage({ dept, parentRegion, isIdf, idfContent, idfTestimonials, faqItems, linkAllCities = false }: DepartmentClientProps) {
+export default function DepartmentClientPage({ dept, parentRegion, isIdf, idfContent, idfTestimonials, faqItems, map, linkAllCities = false }: DepartmentClientProps) {
   const CITIES_PER_PAGE = 20;
   const [visibleCities, setVisibleCities] = useState(CITIES_PER_PAGE);
   const hasMoreCities = dept.cities.length > visibleCities;
@@ -122,6 +124,8 @@ export default function DepartmentClientPage({ dept, parentRegion, isIdf, idfCon
           </div>
         </div>
       </LocationHero>
+
+      {map}
 
       {/* Service Description */}
       <section className="py-16 sm:py-24 bg-brand-surface">

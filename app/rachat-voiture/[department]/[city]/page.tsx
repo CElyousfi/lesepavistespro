@@ -13,6 +13,7 @@ import { getIdfTestimonialsByDept } from '@/data/idf-testimonials';
 import { getIdfDeptContent } from '@/data/idf-extra-content';
 import { idfRachatFaq } from '@/data/idf-faq';
 import CityRachatClient from './CityClient';
+import PlaceMap from '@/components/map/PlaceMap';
 import Footer from '@/components/Footer';
 import IdfCityPage from '@/components/IdfCityPage';
 import { resolveIdfCity } from '@/lib/idf-city-content';
@@ -183,6 +184,7 @@ export default async function CityRachatPage({
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       <CityRachatClient
+        map={<PlaceMap service="rachat-voiture" dept={department.slug} city={city.slug} />}
         city={cityData}
         department={deptData}
         localData={localData}

@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { CheckCircle, FileText, Truck, Phone } from '@phosphor-icons/react/dist/ssr';
 import { AsidePhoto } from '@/components/Photo';
 import Header from '@/components/Header';
+import PlaceMap from '@/components/map/PlaceMap';
 import Footer from '@/components/Footer';
 import FloatingWhatsApp from '@/components/FloatingWhatsApp';
 import Breadcrumb from '@/components/Breadcrumb';
@@ -229,6 +230,7 @@ export default async function CentreVhuPage({ params }: { params: Promise<{ depa
           </div>
           <AsidePhoto name="vhu" />
         </div>
+        <PlaceMap service="epaviste" dept={d.slug} />
       </main>
       <Footer />
       <FloatingWhatsApp />

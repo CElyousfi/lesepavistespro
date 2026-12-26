@@ -816,3 +816,71 @@ a.bg-whatsapp:hover { background: var(--navy); color: #fff; }
 body:has(.lead input:focus, .combo.is-open) .call-bar { transform: translateY(100%); visibility: hidden; }
 @media (max-width: 479px) { .lead__opts:not(.lead__opts--2) button { font-size: 0.9375rem; letter-spacing: -0.015em; padding-inline: 0.125rem; } }
 @media (max-width: 359px) { .lead__opts:not(.lead__opts--2) { grid-template-columns: 1fr; } .lead__opts:not(.lead__opts--2) button { min-height: 2.875rem; } }
+
+/* --- Navigation maps ------------------------------------------------------
+   France > region > department > town. Navy leads somewhere, red is here. */
+[data-label]::before { content: attr(data-label); }
+.pm [data-name]::before, .plate[data-code]::before { content: attr(data-name); }
+.plate[data-code]::before { content: attr(data-code); }
+.svc { display: inline-flex; padding: 0.25rem; border-radius: 99px; background: var(--mist); max-width: 100%; }
+.svc button { min-height: 2.75rem; padding: 0 1.25rem; border-radius: 99px; font-weight: 700; font-size: 1rem; white-space: nowrap; color: var(--navy); transition: background 0.2s, color 0.2s; }
+.svc button[aria-pressed='true'] { background: var(--navy); color: #fff; }
+@media (hover: hover) { .svc button:hover:not([aria-pressed='true']) { background: rgba(20, 38, 65, 0.12); } }
+.idf__side .svc { margin-bottom: 1.5rem; }
+.hm-cover .svc { background: rgba(255, 255, 255, 0.12); margin-bottom: 1.25rem; } .hm-cover .svc button { color: #fff; } .hm-cover .svc button[aria-pressed='true'] { background: #fff; color: var(--navy); }
+
+.pm { background: #fff; padding-block: clamp(2.5rem, 5vw, 5rem); }
+.pm__grid { display: grid; gap: 1.75rem; }
+.pm__map { position: relative; aspect-ratio: 4 / 3; overflow: hidden; user-select: none; background: var(--mist); margin-inline: calc(var(--pad) * -1); }
+.pm__map > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pm use { cursor: pointer; transition: fill 0.2s; -webkit-tap-highlight-color: transparent; }
+.pm__land { fill: #D3DAE4; stroke: #fff; stroke-width: 1.5; stroke-linejoin: round; transform-origin: 0 0; }
+.pm__land .is-own { fill: var(--navy); }
+.pm__land .is-here { fill: var(--red); }
+.pm__land .is-still { cursor: default; }
+@media (hover: hover) { .pm__land use:hover:not(.is-own) { fill: #B9C3D1; } .pm__land .is-own:hover:not(.is-here) { fill: #2b4468; } .pm__land .is-here:hover:not(.is-still) { fill: #8f1b1b; } }
+.pm use.is-going { fill: var(--gold) !important; }
+.pm__map.is-wait .pm__land { transform: var(--from); }
+.pm__map.is-go .pm__land { animation: pm-zoom 1.1s cubic-bezier(0.65, 0, 0.2, 1) both; }
+@keyframes pm-zoom { from { transform: var(--from); } }
+.pm__map.is-wait > :is(i, b) { opacity: 0; }
+.pm__map.is-go > :is(i, b) { animation: pm-label 0.35s 0.95s ease-out both; }
+@keyframes pm-label { from { opacity: 0; } }
+.pm__map > i { position: absolute; transform: translate(-50%, -50%); pointer-events: none; font-style: normal; font-weight: 750; font-stretch: 118%; letter-spacing: -0.03em; line-height: 1; color: #7c879b; font-size: clamp(0.9375rem, 1.4vw, 1.375rem); }
+.pm__map > i.is-own { color: #fff; font-size: clamp(1.0625rem, 2vw, 2.125rem); }
+.pm__map > i::before { content: attr(data-code); }
+.pm__town { position: absolute; width: 0; height: 0; font-weight: 650; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.pm__town::after { content: ''; position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: #fff; border: 2.5px solid var(--navy); }
+.pm__town::before { position: absolute; top: -0.8125rem; line-height: 1.625rem; padding: 0 0.5rem; white-space: nowrap; border-radius: 5px; background: #fff; color: var(--navy); font-size: clamp(0.8125rem, 1vw, 0.9375rem); box-shadow: 0 1px 5px rgba(20, 38, 65, 0.28); transition: background 0.15s, color 0.15s; }
+.pm__town.is-r::before { left: 9px; } .pm__town.is-l::before { right: 9px; }
+.pm__town.is-here { z-index: 2; cursor: default; }
+.pm__town.is-here::before { background: var(--gold); color: var(--navy); font-weight: 750; line-height: 1.875rem; top: -0.9375rem; left: 14px; } .pm__town.is-here.is-l::before { left: auto; right: 14px; }
+.pm__town.is-here::after { left: -9px; top: -9px; width: 18px; height: 18px; border: 5px solid var(--gold); background: var(--navy); box-shadow: 0 0 0 2px var(--navy); }
+.pm__town.is-going::before { background: var(--gold); }
+@media (hover: hover) { .pm__town:hover:not(.is-here)::before { background: var(--navy); color: #fff; } .pm__town:hover { z-index: 3; } }
+@media (max-width: 767px) { .pm__town.is-wide { display: none; } }
+.pm__side { min-width: 0; display: grid; gap: 1.5rem; justify-items: start; align-content: center; }
+.pm__name { display: grid; gap: 0.75rem; justify-items: start; align-content: end; font-size: clamp(2rem, 3.4vw, 3.75rem); font-weight: 750; font-stretch: 118%; line-height: 1.02; letter-spacing: -0.045em; overflow-wrap: anywhere; }
+@media (hover: hover) and (min-width: 1024px) { .pm__name { min-height: 2.04em; } }
+.pm .idf__plates { width: 100%; max-width: 24rem; }
+.pm .pm__side .idf__plates { grid-template-columns: repeat(4, 1fr); }
+.pm .idf__plates button { min-height: 2.75rem; }
+.pm .idf__plates button.is-going { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+.pm__france svg { width: 9.5rem; height: auto; display: block; fill: #C9D1DD; stroke: #fff; stroke-width: 9; stroke-linejoin: round; }
+.pm__france .is-here { fill: var(--red); }
+@media (hover: hover) { .pm__france use:hover:not(.is-here) { fill: var(--navy); } }
+.pm__country { aspect-ratio: 1000 / 965; margin-inline: 0; background: none; }
+.pm__country svg { fill: var(--navy); stroke: #fff; stroke-width: 4; stroke-linejoin: round; }
+.pm__country .is-over { fill: var(--red); }
+.pm__regions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.pm__regions button { min-height: 2.75rem; padding: 0 1rem; border-radius: 99px; background: var(--mist); font-weight: 600; transition: background 0.15s, color 0.15s; }
+.pm__regions button.is-over { background: var(--red); color: #fff; } .pm__regions button.is-going { background: var(--gold); color: var(--navy); }
+.pm .idf__side .pm__name { margin-bottom: 1.5rem; }
+@media (min-width: 1024px) {
+  .pm__grid { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(2.5rem, 5vw, 6rem); }
+  .pm__map { margin-inline: 0; border-radius: 20px; width: 100%; max-width: calc(82svh * 4 / 3); min-width: 34rem; justify-self: center; }
+  .pm__country { max-width: calc(82svh * 1.036); min-width: 0; border-radius: 0; }
+}
+@media (max-width: 1023px) { .pm__side { grid-template-columns: 1fr auto; } .pm__side > .svc { grid-column: 1 / -1; } .pm__side > .pm__france { grid-row: 2; grid-column: 2; } .pm__side > :is(.idf__plates, .pm__regions) { grid-column: 1 / -1; } .pm__side > .pm__name { align-self: center; align-content: center; } .pm__france svg { width: 7rem; } }
+@media (max-width: 639px) { .pm__regions { display: none; } .pm__side { gap: 1.25rem; } }
+

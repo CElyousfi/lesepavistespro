@@ -28,6 +28,8 @@ interface RachatDepartmentProps {
   isIdf: boolean;
   idfContent: IdfDeptContent | null;
   idfTestimonials: IdfTestimonial[];
+  /** « You are here » navigation map. */
+  map?: React.ReactNode;
   faqItems?: FaqItem[];
   /**
    * True when this department's city pages are indexable. Their links are
@@ -37,7 +39,7 @@ interface RachatDepartmentProps {
   linkAllCities?: boolean;
 }
 
-export default function RachatDepartmentContent({ dept, parentRegion, isIdf, idfContent, idfTestimonials, faqItems, linkAllCities = false }: RachatDepartmentProps) {
+export default function RachatDepartmentContent({ dept, parentRegion, isIdf, idfContent, idfTestimonials, faqItems, map, linkAllCities = false }: RachatDepartmentProps) {
   const CITIES_PER_PAGE = 20;
   const [visibleCities, setVisibleCities] = useState(CITIES_PER_PAGE);
   const hasMoreCities = dept.cities.length > visibleCities;
@@ -120,6 +122,8 @@ export default function RachatDepartmentContent({ dept, parentRegion, isIdf, idf
           </div>
         </div>
       </LocationHero>
+
+      {map}
 
       {/* Service Description */}
       <section className="py-16 sm:py-24 bg-brand-surface">

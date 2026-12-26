@@ -1,3 +1,4 @@
+import IdfNav from './map/IdfNav';
 import { fr } from '@/lib/typo';
 import Link from 'next/link';
 import { CaretRight, CheckCircle, Clock, Shield, MapPin, Phone } from '@phosphor-icons/react/dist/ssr';
@@ -84,6 +85,8 @@ export default function IdfIntentPage({ intent, siblings }: IdfIntentPageProps) 
           </div>
         </div>
       </LocationHero>
+
+      <IdfNav service={service} />
 
       {/* Hand-written content */}
       <article className="py-16 sm:py-24 bg-white" data-idf-intent="unique">

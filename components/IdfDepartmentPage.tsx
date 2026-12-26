@@ -1,3 +1,4 @@
+import PlaceMap from './map/PlaceMap';
 import Link from 'next/link';
 import { photoForDepartment, AsidePhoto } from '@/components/Photo';
 import IdfIntentLinks from '@/components/IdfIntentLinks';
@@ -118,6 +119,8 @@ export default function IdfDepartmentPage({ service, dept, hub, faqItems, guides
           </div>
         </div>
       </LocationHero>
+
+      <PlaceMap service={service} dept={dept.slug} />
 
       {/* Department-specific hub content */}
       <section className="py-16 sm:py-24 bg-brand-surface" data-idf-content="hub">

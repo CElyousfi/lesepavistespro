@@ -2,13 +2,15 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import type { CoverageRegion } from '../Coverage';
+import ServiceToggle from '../map/ServiceToggle';
+import { useMapNav, type Service } from '../map/nav';
 
 /** The regions list and the outline of France light each other up. */
 export default function FranceMap({ regions }: { regions: CoverageRegion[] }) {
   const [over, setOver] = useState<string | null>(null);
-  const router = useRouter();
+  const [service, setService] = useState<Service>('epaviste');
+  const { go, warm, going } = useMapNav();
   return (
     <>
       <div className="fr__map" aria-hidden="true">
@@ -17,19 +19,21 @@ export default function FranceMap({ regions }: { regions: CoverageRegion[] }) {
             <use
               key={r.slug}
               href={`/cartes/france.svg#${r.slug}`}
-              className={`${r.slug === 'ile-de-france' ? 'is-base' : ''} ${over === r.slug ? 'is-over' : ''}`}
-              onPointerEnter={() => setOver(r.slug)}
+              className={`${r.slug === 'ile-de-france' ? 'is-base' : ''} ${over === r.slug || going === `/${service}/${r.slug}` ? 'is-over' : ''}`}
+              onPointerEnter={() => { setOver(r.slug); warm(`/${service}/${r.slug}`); }}
               onPointerLeave={() => setOver(null)}
-              onClick={() => router.push(`/epaviste/${r.slug}`)}
+              onClick={(e) => go(e, `/${service}/${r.slug}`)}
             />
           ))}
         </svg>
       </div>
+      <div>
+      <ServiceToggle value={service} onChange={setService} />
       <ul className="fr__list">
         {regions.map((r) => (
           <li key={r.slug}>
             <Link
-              href={`/epaviste/${r.slug}`}
+              href={`/${service}/${r.slug}`}
               className={over === r.slug ? 'is-over' : ''}
               onPointerEnter={() => setOver(r.slug)}
               onPointerLeave={() => setOver(null)}
@@ -42,6 +46,7 @@ export default function FranceMap({ regions }: { regions: CoverageRegion[] }) {
           </li>
         ))}
       </ul>
+      </div>
     </>
   );
 }

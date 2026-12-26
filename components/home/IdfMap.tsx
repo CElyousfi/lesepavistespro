@@ -4,6 +4,8 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight } from '@phosphor-icons/react';
 import type { IdfCoverageDepartment } from '../IdfCoverage';
+import ServiceToggle from '../map/ServiceToggle';
+import { useMapNav, type Service } from '../map/nav';
 
 /** Where each number sits on the map (viewBox units) — outlines: /cartes/ile-de-france.svg */
 const VIEW = { x: -130, y: 0, w: 1130, h: 1000 };
@@ -16,20 +18,26 @@ const pct = ([x, y]: [number, number]) => ({ left: `${((x - VIEW.x) / VIEW.w) * 
 
 /**
  * The 8 departments on their real outline; Paris and the inner suburbs are
- * magnified in the red sun. Every department stays in the HTML; the number
- * plates are the keyboard and screen-reader controls.
+ * magnified in the red sun. A click on the map opens the department's page for
+ * the chosen service. On the homepage every department also stays in the HTML
+ * and the number plates preview it; with `service` (inner pages) the plates
+ * lead straight to the pages.
  */
-export default function IdfMap({ departments }: { departments: IdfCoverageDepartment[] }) {
-  const [active, setActive] = useState(departments[0]?.code);
+export default function IdfMap({ departments, service }: { departments: Array<Pick<IdfCoverageDepartment, 'name' | 'code' | 'slug'> & { cityCount?: number }>; service?: Service }) {
+  const [picked, setPicked] = useState<Service>(service ?? 'epaviste');
+  const [chosen, setChosen] = useState(service ? '' : departments[0]?.code);
   const [over, setOver] = useState<string | null>(null);
+  const { go, warm, going } = useMapNav();
+  const active = over ?? chosen;
+  const href = (code: string) => `/${picked}/${departments.find((d) => d.code === code)?.slug}`;
   const area = (code: string, id: string, transform?: string) => (
     <use
       key={id}
       href={`/cartes/ile-de-france.svg#${id}`}
       transform={transform}
-      className={`${code === active ? 'is-on' : ''} ${code === over ? 'is-over' : ''}`}
-      onClick={() => setActive(code)}
-      onPointerEnter={() => setOver(code)}
+      className={code === active || going === href(code) ? 'is-on' : ''}
+      onClick={(e) => go(e, href(code))}
+      onPointerEnter={() => { setOver(code); warm(href(code)); }}
       onPointerLeave={() => setOver(null)}
     />
   );
@@ -48,12 +56,14 @@ export default function IdfMap({ departments }: { departments: IdfCoverageDepart
         {Object.entries(INNER).map(([c, p]) => <i key={c} data-code={c} className={`is-near ${c === active ? 'is-on' : ''}`} style={pct(lens(p))} />)}
       </div>
       <div className="idf__side">
+        <ServiceToggle value={picked} onChange={(to, e) => { if (!service) setPicked(to); else if (to !== service) go(e, `/${to}/ile-de-france`); }} />
+        {service && <div className="pm__name" aria-hidden="true"><span data-name={departments.find((d) => d.code === active)?.name ?? 'Île-de-France'} /></div>}
         <div className="idf__plates" role="group" aria-label="Choisir un département">
           {departments.map((d) => (
-            <button key={d.code} type="button" data-code={d.code} aria-label={`${d.name} (${d.code})`} aria-pressed={d.code === active} onClick={() => setActive(d.code)} onPointerEnter={() => setOver(d.code)} onPointerLeave={() => setOver(null)} />
+            <button key={d.code} type="button" data-code={d.code} aria-label={`${d.name} (${d.code})`} aria-pressed={d.code === active} onClick={(e) => (service ? go(e, href(d.code)) : setChosen(d.code))} onPointerEnter={() => setOver(d.code)} onPointerLeave={() => setOver(null)} />
           ))}
         </div>
-        <ul className="idf__cards">
+        {!service && <ul className="idf__cards">
           {departments.map((dept) => (
             <li key={dept.slug} className={dept.code === active ? 'is-on' : ''}>
               <span className="plate">{dept.code}</span>
@@ -65,7 +75,7 @@ export default function IdfMap({ departments }: { departments: IdfCoverageDepart
               </div>
             </li>
           ))}
-        </ul>
+        </ul>}
       </div>
     </div>
   );

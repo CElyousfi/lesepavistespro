@@ -32,6 +32,8 @@ interface CityRachatClientProps {
   isIdf: boolean;
   idfDeptTestimonials?: IdfTestimonial[];
   idfDeptContent?: IdfDeptContent | null;
+  /** « You are here » navigation map. */
+  map?: React.ReactNode;
   faqItems?: FaqItem[];
   /** Two guides (blog posts) relevant to this service — IDF pages only. */
   guides?: Array<{ title: string; href: string }>;
@@ -45,6 +47,7 @@ export default function CityRachatClient({
   isIdf,
   idfDeptTestimonials = [],
   idfDeptContent = null,
+  map,
   faqItems = [],
   guides = [],
 }: CityRachatClientProps) {
@@ -107,6 +110,8 @@ export default function CityRachatClient({
         {/* Trust Indicators */}
         <TrustBadges service="rachat" />
       </LocationHero>
+
+      {map}
 
       {/* Service Description */}
       <section className="py-16 sm:py-24 bg-brand-surface">

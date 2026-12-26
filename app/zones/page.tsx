@@ -3,6 +3,8 @@ import { HeroMedia } from '@/components/Photo';
 import Link from 'next/link';
 import { MapPin } from '@phosphor-icons/react/dist/ssr';
 import Header from '@/components/Header';
+import FranceNav from '@/components/map/FranceNav';
+import { METRO_REGIONS } from '@/components/map/regions';
 import Footer from '@/components/Footer';
 import FloatingWhatsApp from '@/components/FloatingWhatsApp';
 import { regions, allDepartments } from '@/lib/locations-complete';
@@ -81,6 +83,8 @@ export default function ZonesPage() {
           </div>
         </div>
       </section>
+
+      <FranceNav service="epaviste" choose regions={METRO_REGIONS} />
 
       {/* Departments & Cities List */}
       <section className="py-16 md:py-24 bg-brand-surface">

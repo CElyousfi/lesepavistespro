@@ -29,10 +29,12 @@ interface RegionClientProps {
   isIdf: boolean;
   idfRegionContent: IdfRegionContent | null;
   idfTestimonials: IdfTestimonial[];
+  /** « You are here » navigation map. */
+  map?: React.ReactNode;
   faqItems?: FaqItem[];
 }
 
-export default function RegionClientPage({ region, isIdf, idfRegionContent, idfTestimonials, faqItems }: RegionClientProps) {
+export default function RegionClientPage({ region, isIdf, idfRegionContent, idfTestimonials, faqItems, map }: RegionClientProps) {
   const totalCities = region.departments.reduce((sum, dept) => sum + dept.cityCount, 0);
 
   return (
@@ -119,6 +121,8 @@ export default function RegionClientPage({ region, isIdf, idfRegionContent, idfT
           </div>
         </div>
       </LocationHero>
+
+      {map}
 
       {/* Service Description */}
       <section className="py-16 sm:py-24 bg-brand-surface">
