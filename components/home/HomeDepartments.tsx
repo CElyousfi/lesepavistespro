@@ -1,8 +1,9 @@
 import Link from 'next/link';
 import { ArrowRight } from '@phosphor-icons/react/dist/ssr';
+import IdfMap from './IdfMap';
 import type { IdfCoverageCity, IdfCoverageDepartment } from '../IdfCoverage';
 
-/** The 8 departments as one large index; the towns as running text. */
+/** The 8 departments on a map; the towns as the signs at the entrance of each town. */
 export default function HomeDepartments({ departments, topCities }: { departments: IdfCoverageDepartment[]; topCities: IdfCoverageCity[] }) {
   return (
     <section id="ile-de-france" className="hm-wrap hm-depts">
@@ -17,19 +18,7 @@ export default function HomeDepartments({ departments, topCities }: { department
         </p>
       </div>
 
-      <ul className="hm-index">
-        {departments.map((dept) => (
-          <li key={dept.slug}>
-            <span className="plate hm-index__plate">{dept.code}</span>
-            <h3>{dept.name}</h3>
-            <p>{dept.cityCount} communes</p>
-            <div className="hm-index__links">
-              <Link href={`/epaviste/${dept.slug}`}>Épaviste {dept.name}</Link>
-              <Link href={`/rachat-voiture/${dept.slug}`}>Rachat voiture {dept.name}</Link>
-            </div>
-          </li>
-        ))}
-      </ul>
+      <IdfMap departments={departments} />
 
       <div className="hm-towns">
         <div>
@@ -37,12 +26,12 @@ export default function HomeDepartments({ departments, topCities }: { department
           <p>Chaque page détaille les situations locales&nbsp;: parkings souterrains, fourrière, accès, documents.</p>
         </div>
         <div>
-          <ul className="hm-flow">
+          <ul className="signs">
             {topCities.map((city) => (
               <li key={`${city.deptSlug}/${city.slug}`}>
                 <Link href={`/epaviste/${city.deptSlug}/${city.slug}`}>
                   <span>{city.name}</span>
-                  <span className="hm-flow__code">{city.deptCode}</span>
+                  <span className="signs__code">{city.deptCode}</span>
                 </Link>
               </li>
             ))}

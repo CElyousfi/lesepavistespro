@@ -47,7 +47,7 @@ export default function HomeHero({ departments }: HomeHeroProps) {
         <div className="hm-hero__stage" aria-hidden="true">
           <div className="hm-sun" />
           <div className="hm-hero__truck">
-            <Image src="/photos/camion.webp" alt="" width={1290} height={747} priority fetchPriority="high" sizes="(max-width: 1023px) 108vw, 66vw" />
+            <Image src="/photos/depanneuse-face.webp" alt="" width={1900} height={1056} priority fetchPriority="high" sizes="(max-width: 1023px) 108vw, 66vw" />
           </div>
         </div>
       </section>

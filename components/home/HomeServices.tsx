@@ -5,7 +5,7 @@ import { Photo } from '../Photo';
 const SERVICES = [
   {
     href: '/epaviste',
-    photo: 'pavillon' as const,
+    photo: 'enlevement' as const,
     title: "Enlèvement d'Épave",
     text: 'Service 100% gratuit pour tous véhicules. Intervention rapide sous 24h et remise immédiate du certificat de destruction.',
     points: ['100% Gratuit & Agréé VHU', 'Tous véhicules acceptés', 'Démarches administratives incluses'],
@@ -13,7 +13,7 @@ const SERVICES = [
   },
   {
     href: '/rachat-voiture',
-    photo: 'cles' as const,
+    photo: 'rachat' as const,
     title: 'Rachat Cash',
     text: "Nous rachetons votre véhicule au meilleur prix, qu'il soit roulant, en panne ou accidenté. Paiement immédiat.",
     points: ['Paiement Cash / Virement', 'Estimation en ligne gratuite', 'Reprise immédiate'],
@@ -21,7 +21,7 @@ const SERVICES = [
   },
 ];
 
-/** Two photographs, edge to edge. The one you point at takes the room. */
+/** Two photographs, edge to edge, with only a title. The text appears in place over the one you point at (always visible on touch screens). */
 export default function HomeServices() {
   return (
     <section className="hm-services">
@@ -35,9 +35,9 @@ export default function HomeServices() {
       <div className="hm-split">
         {SERVICES.map((s) => (
           <Link key={s.href} href={s.href} className="hm-panel">
-            <Photo name={s.photo} sizes="(max-width: 1023px) 160vw, 1300px" />
-            <div className="hm-panel__body">
-              <h3>{s.title}</h3>
+            <div className="hm-panel__photo"><Photo name={s.photo} sizes="(max-width: 1023px) 100vw, 70vw" /></div>
+            <h3>{s.title}</h3>
+            <div className="hm-panel__more">
               <p>{s.text}</p>
               <ul>
                 {s.points.map((p) => <li key={p}><span>{p}</span></li>)}

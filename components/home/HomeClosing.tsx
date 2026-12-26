@@ -53,7 +53,7 @@ export function HomeClosing() {
         </div>
       </div>
       <div className="hm-close__truck" aria-hidden="true">
-        <Image src="/photos/camion-depart.webp" alt="" width={949} height={549} sizes="(max-width: 1023px) 95vw, 56vw" />
+        <Image src="/photos/depanneuse-arriere.webp" alt="" width={1900} height={1067} sizes="(max-width: 1023px) 95vw, 56vw" />
       </div>
     </section>
   );

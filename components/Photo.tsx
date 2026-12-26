@@ -5,14 +5,16 @@ import Image from 'next/image';
  * unchanged and the pictures illustrate it, they do not document real jobs.
  */
 export const PHOTOS = {
-  paris: { src: '/photos/paris-plateau.webp', focus: '78% 60%' },
-  pavillon: { src: '/photos/pavillon-treuil.webp', focus: '62% 60%' },
-  parking: { src: '/photos/parking-souterrain.webp', focus: '70% 70%' },
-  route: { src: '/photos/route-campagne.webp', focus: '62% 60%' },
-  cles: { src: '/photos/remise-cles.webp', focus: '86% 30%' },
-  signature: { src: '/photos/signature-cession.webp', focus: '50% 60%' },
-  vhu: { src: '/photos/centre-vhu.webp', focus: '82% 60%' },
-  appel: { src: '/photos/appel-panne.webp', focus: '30% 35%' },
+  paris: { src: '/photos/paris-depanneuse.webp', focus: '72% 60%' },
+  pavillon: { src: '/photos/banlieue-depanneuse.webp', focus: '72% 60%' },
+  parking: { src: '/photos/sous-sol.webp', focus: '97% 60%' },
+  route: { src: '/photos/route-depart.webp', focus: '74% 60%' },
+  cles: { src: '/photos/remise-cle.webp', focus: '50% 40%' },
+  signature: { src: '/photos/signature-dossier.webp', focus: '78% 60%' },
+  vhu: { src: '/photos/parc-vhu.webp', focus: '62% 45%' },
+  enlevement: { src: '/photos/service-enlevement.webp', focus: '50% 60%' },
+  rachat: { src: '/photos/service-rachat.webp', focus: '50% 60%' },
+  appel: { src: '/photos/panne-appel.webp', focus: '55% 45%' },
 } as const;
 
 export type PhotoName = keyof typeof PHOTOS;

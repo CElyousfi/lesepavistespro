@@ -73,7 +73,7 @@ export default function RachatVoiturePage() {
             <p className="text-lg md:text-xl text-neutral-600 mb-12 leading-relaxed max-w-2xl mx-auto">
               Rachat de voiture partout en France sans CT. Paiement cash immédiat,
               tous véhicules acceptés : HS, accidentés, en panne.
-              Estimation gratuite. 06 02 42 73 45.
+              Estimation gratuite. 06&nbsp;02&nbsp;42&nbsp;73&nbsp;45.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">

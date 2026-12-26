@@ -1,12 +1,13 @@
 import Link from 'next/link';
 import { ArrowRight } from '@phosphor-icons/react/dist/ssr';
+import FranceMap from './FranceMap';
 import type { CoverageCity, CoverageRegion } from '../Coverage';
 
 export default function HomeCoverage({ regions, topCities }: { regions: CoverageRegion[]; topCities: CoverageCity[] }) {
   return (
     <section id="couverture" className="hm-cover">
-      <div className="hm-wrap hm-cover__grid">
-        <div className="hm-cover__side">
+      <div className="hm-wrap fr">
+        <div className="fr__text">
           <span className="hm-kicker">Couverture nationale</span>
           <h2 className="hm-h2">Nous intervenons aussi partout en France</h2>
           <p className="hm-lead">
@@ -20,21 +21,12 @@ export default function HomeCoverage({ regions, topCities }: { regions: Coverage
             <Link href="/zones">Toutes les zones</Link>
           </div>
         </div>
-        <ul className="hm-regions">
-          {regions.map((r) => (
-            <li key={r.slug}>
-              <Link href={`/epaviste/${r.slug}`}>
-                <h3>{r.name}</h3>
-                <p>{r.deptCount} dép. &middot; {r.cityCount} communes</p>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <FranceMap regions={regions} />
       </div>
       <div className="hm-wrap hm-towns">
         <h3 className="hm-h3">Principales villes desservies hors Île-de-France</h3>
         <div>
-          <ul className="hm-flow">
+          <ul className="signs">
             {topCities.map((c) => (
               <li key={`${c.deptSlug}/${c.slug}`}>
                 <Link href={`/epaviste/${c.deptSlug}/${c.slug}`}><span>{c.name}</span></Link>
