@@ -19,6 +19,8 @@ interface FormData {
   marque: string;
   modele: string;
   immatriculation: string;
+  /** Digits only. Optional: a car that no longer starts often can't show it. */
+  kilometrage: string;
   etat: 'roulante' | 'non-roulante' | 'accidentee' | '';
   // Step 2: Location
   codePostal: string;
@@ -62,6 +64,9 @@ function formatPlate(raw: string): string {
   return [c.slice(0, 2), c.slice(2, 5), c.slice(5, 7)].filter(Boolean).join('-');
 }
 
+/** « 185000 » → « 185 000 » */
+const inThousands = (n: string) => n.replace(/\B(?=(\d{3})+$)/g, ' ');
+
 /** Digits only, « +33 6… » → « 06… » (what phones autofill). */
 const phoneDigits = (raw: string) => {
   const c = raw.replace(/[^\d+]/g, '').replace(/(?!^)\+/g, '').replace(/^(?:\+33|0033)0?([1-9])/, '0$1');
@@ -98,6 +103,7 @@ export default function ConversionFormNew({
     marque: defaultMarque || '',
     modele: '',
     immatriculation: '',
+    kilometrage: '',
     etat: '',
     codePostal: postalCode && /^\d{5}$/.test(postalCode) ? postalCode : '',
     ville: cityName || '',
@@ -319,6 +325,7 @@ export default function ConversionFormNew({
           marque: '',
           modele: '',
           immatriculation: '',
+          kilometrage: '',
           etat: '',
           codePostal: '',
           ville: cityName || '',
@@ -564,6 +571,7 @@ export default function ConversionFormNew({
                   />
                 </div>
 
+                <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-2">
                   <label htmlFor={`${uid}-plate`} className="block text-sm font-semibold text-brand-navy">Immatriculation</label>
                   <input
@@ -582,6 +590,25 @@ export default function ConversionFormNew({
                     className="plate-input w-full h-12 px-4 rounded-xl text-brand-navy outline-none uppercase"
                   />
                   {errors.immatriculation && <p role="alert" className="text-xs text-brand-red font-semibold">{errors.immatriculation}</p>}
+                </div>
+
+                <div className="space-y-2">
+                  <label htmlFor={`${uid}-km`} className="block text-sm font-semibold text-brand-navy">Kilométrage <span className="font-normal text-neutral-500">(facultatif)</span></label>
+                  <div className="relative">
+                    <input
+                      id={`${uid}-km`}
+                      type="text"
+                      inputMode="numeric"
+                      autoComplete="off"
+                      enterKeyHint="next"
+                      value={inThousands(formData.kilometrage)}
+                      onChange={(e) => updateField('kilometrage', e.target.value.replace(/\D/g, '').replace(/^0+(?=\d)/, '').slice(0, 7))}
+                      placeholder="185 000"
+                      className="w-full h-12 pl-4 pr-12 rounded-xl border border-neutral-200 bg-white text-brand-navy outline-none placeholder:text-neutral-400"
+                    />
+                    <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-4 flex items-center text-sm text-neutral-500">km</span>
+                  </div>
+                </div>
                 </div>
 
                 <div className="space-y-2" role="group" aria-label="État">

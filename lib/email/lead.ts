@@ -5,6 +5,7 @@ export interface LeadFormData {
   marque?: string;
   modele?: string;
   immatriculation?: string;
+  kilometrage?: string;
   etat?: string;
   codePostal?: string;
   ville?: string;
@@ -57,6 +58,12 @@ export function vehicleName(lead: LeadFormData): string {
   const modele = words(lead.modele, 60, true);
   if (!marque || other.test(marque)) return '';
   return modele && !other.test(modele) ? `${marque} ${modele}` : marque;
+}
+
+/** "185000" → "185 000 km", or an empty string when not given. */
+export function mileage(lead: LeadFormData): string {
+  const d = String(lead.kilometrage ?? '').replace(/\D/g, '').slice(0, 7);
+  return d ? `${d.replace(/\B(?=(\d{3})+$)/g, ' ')} km` : '';
 }
 
 export const etatLabel = (etat?: string) =>

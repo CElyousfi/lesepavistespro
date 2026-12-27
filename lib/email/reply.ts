@@ -6,7 +6,7 @@
  * Needs GMAIL_APP_PASSWORD (Vercel, Production only). Without it nothing is sent.
  */
 import nodemailer from 'nodemailer';
-import { esc, firstName, vehicleName, type LeadFormData } from './lead';
+import { esc, firstName, mileage, vehicleName, type LeadFormData } from './lead';
 
 const MAILBOX = 'lesepavistespro@gmail.com';
 
@@ -32,6 +32,8 @@ export function buildReply(lead: LeadFormData) {
   const name = firstName(lead.prenom);
   const vehicle = vehicleName(lead);
   const about = vehicle ? `votre ${vehicle}` : lead.vehicleType === 'moto' ? 'votre moto' : 'votre véhicule';
+  // Already given in the form: not asked twice.
+  const items = mileage(lead) ? t.items.filter((i) => i !== 'Kilométrage.') : t.items;
   const lines = [
     name ? `Bonjour ${name},` : 'Bonjour,',
     '',
@@ -39,7 +41,7 @@ export function buildReply(lead: LeadFormData) {
     '',
     t.ask,
     '',
-    ...t.items,
+    ...items,
     '',
     "Dans l'attente de votre retour.",
     '',

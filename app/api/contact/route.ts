@@ -1,6 +1,6 @@
 import { after, NextResponse } from 'next/server';
 import { Resend } from 'resend';
-import { displayName, type LeadFormData } from '@/lib/email/lead';
+import { displayName, mileage, type LeadFormData } from '@/lib/email/lead';
 import { notificationHtml, notificationText } from '@/lib/email/notification';
 import { claimReply, sendReply } from '@/lib/email/reply';
 
@@ -123,6 +123,7 @@ export async function POST(request: Request) {
             marque: formData.marque,
             modele: formData.modele,
             immatriculation: formData.immatriculation,
+            kilometrage: mileage(formData),
             etat: formData.etat === 'roulante' ? 'Roulante' : formData.etat === 'non-roulante' ? 'Non roulante' : 'Accidentée',
             prenom: formData.prenom,
             phone: formData.phone,
@@ -132,6 +133,7 @@ export async function POST(request: Request) {
             sousSol: formData.sousSol ? 'Oui' : 'Non',
             source: formData.pageType || 'home',
             leadRegion: formData.leadRegionTag || 'lead_autre_region',
+            page: formData.pagePath || '',
           }),
         });
         if (sheetRes.ok) {
