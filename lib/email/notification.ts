@@ -51,7 +51,6 @@ export function notificationHtml(lead: LeadFormData, autoReply: boolean): string
   const from: [string, string][] = [];
   if (a.pagePath) {
     from.push(['Page du formulaire', link(a.pagePath)]);
-    if (a.landingPath && a.landingPath !== a.pagePath) from.push(["Page d'arrivée", link(a.landingPath)]);
     if (a.intent) from.push(['Situation', esc(a.intent)]);
     from.push(['Île-de-France', a.isIdf ? 'Oui' : 'Non']);
   }
@@ -184,7 +183,6 @@ Sous-sol : ${lead.sousSol ? 'Oui' : 'Non'}
 ${lead.message ? `\nMESSAGE\n${lead.message}\n` : ''}
 PROVENANCE
 Page du formulaire : ${a.pagePath || 'Non renseignée'}
-Page d'arrivée : ${a.landingPath || 'Non renseignée'}
 Situation : ${a.intent || '—'}
 Île-de-France : ${a.isIdf ? 'Oui' : 'Non'}
 `;
