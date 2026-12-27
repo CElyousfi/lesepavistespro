@@ -15,9 +15,10 @@ export const WHATSAPP_NUMBER = '33602427345';
  *
  * @example whatsappUrl("Bonjour, je souhaite un devis")
  *          → https://wa.me/33602427345?text=Bonjour%2C%20je%20souhaite%20un%20devis
+ * Pass `number` (digits, country code first) to write to someone else, e.g. a customer.
  */
-export function whatsappUrl(message?: string): string {
-  const base = `https://wa.me/${WHATSAPP_NUMBER}`;
+export function whatsappUrl(message?: string, number: string = WHATSAPP_NUMBER): string {
+  const base = `https://wa.me/${number.replace(/\D/g, '')}`;
   return message ? `${base}?text=${encodeURIComponent(message)}` : base;
 }
 
