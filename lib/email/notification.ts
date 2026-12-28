@@ -126,7 +126,7 @@ h1,h2,.tel{font-stretch:112%}
   <tr><td style="padding:30px 0 0;font-size:1px;line-height:1px;">&nbsp;</td></tr>
   <tr><td class="px" style="border-top:1px solid ${LINE};padding:18px 36px 22px;font:400 14px/21px ${FONT};color:${SOFT};">
     ${autoReply
-      ? `Votre réponse part toute seule vers ce client dans quelques minutes. Vous la retrouverez dans vos messages envoyés.`
+      ? `Votre réponse part toute seule vers ce client dans quelques minutes. Vous en recevrez une copie.`
       : `Aucune réponse n'a été envoyée à ce client. Répondez à cet email pour lui écrire.`}
   </td></tr>
 </table>

@@ -1,11 +1,8 @@
-import { after, NextResponse } from 'next/server';
+import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
 import { displayName, mileage, type LeadFormData } from '@/lib/email/lead';
 import { notificationHtml, notificationText } from '@/lib/email/notification';
-import { claimReply, sendReply } from '@/lib/email/reply';
-
-// The reply to the customer leaves a few minutes later, after the response.
-export const maxDuration = 300;
+import { scheduleReply } from '@/lib/email/reply';
 
 // Initialize Resend only if API key is available
 const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
@@ -77,7 +74,7 @@ export async function POST(request: Request) {
     }
     // ─────────────────────────────────────────────────────────────────────
 
-    const autoReply = claimReply(formData);
+    const autoReply = await scheduleReply(resend, formData);
 
     console.log('Form submission received:', formData);
 
@@ -168,19 +165,6 @@ export async function POST(request: Request) {
       // which are persisted by Vercel. Manual recovery possible.
     }
     // ─────────────────────────────────────────────────────────────────────
-
-    if (autoReply) {
-      after(async () => {
-        // Two to four minutes: the time it takes to read a request.
-        await new Promise((r) => setTimeout(r, (120 + Math.random() * 120) * 1000));
-        try {
-          await sendReply(formData);
-          console.log('✅ Réponse client envoyée');
-        } catch (e) {
-          console.error('❌ Réponse client non envoyée:', e instanceof Error ? e.message : e);
-        }
-      });
-    }
 
     return NextResponse.json({ 
       success: true, 
