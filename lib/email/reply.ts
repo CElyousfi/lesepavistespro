@@ -1,11 +1,12 @@
 /**
  * The reply a customer receives after sending the form.
  *
- * It leaves from the company's own Gmail mailbox, as a plain message: customers
- * answer it normally, and every reply sent is visible in Gmail's "Envoyés".
- * Needs GMAIL_APP_PASSWORD (Vercel, Production only). Without it nothing is sent.
+ * A plain message from the company's own domain (verified in Resend). Customers
+ * answer it normally: their answer goes to the Gmail mailbox, which also gets a
+ * copy of every reply sent. Production only, so tests never write to anyone.
  */
-import nodemailer from 'nodemailer';
+import { createHash } from 'node:crypto';
+import type { Resend } from 'resend';
 import { esc, firstName, mileage, vehicleName, type LeadFormData } from './lead';
 
 const MAILBOX = 'lesepavistespro@gmail.com';
@@ -59,14 +60,9 @@ const DAY = 24 * 60 * 60 * 1000;
 const sentTo = new Map<string, number>();
 const MAX_PER_DAY = 60;
 
-export function replyEnabled(): boolean {
-  return process.env.VERCEL_ENV === 'production' && !!process.env.GMAIL_APP_PASSWORD;
-}
-
-/** Reserve a reply for this lead, or return false when none should be sent. */
-export function claimReply(lead: LeadFormData): boolean {
-  const to = String(lead.email ?? '').trim().toLowerCase();
-  if (!replyEnabled() || to.length > 120 || !/^[^\s@,;<>"]+@[^\s@,;<>"]+\.[a-z]{2,}$/.test(to) || to === MAILBOX) return false;
+/** Reserve a reply for this address, or return false when none should be sent. */
+function claim(to: string): boolean {
+  if (process.env.VERCEL_ENV !== 'production' || to.length > 120 || !/^[^\s@,;<>"]+@[^\s@,;<>"]+\.[a-z]{2,}$/.test(to) || to === MAILBOX) return false;
   const now = Date.now();
   for (const [k, ts] of sentTo) if (now - ts > DAY) sentTo.delete(k);
   if (sentTo.has(to) || sentTo.size >= MAX_PER_DAY) return false;
@@ -74,18 +70,34 @@ export function claimReply(lead: LeadFormData): boolean {
   return true;
 }
 
-export async function sendReply(lead: LeadFormData): Promise<void> {
-  const transport = nodemailer.createTransport({
-    host: 'smtp.gmail.com',
-    port: 465,
-    secure: true,
-    auth: { user: MAILBOX, pass: process.env.GMAIL_APP_PASSWORD!.replace(/\s/g, '') },
-  });
-  await transport.sendMail({
-    from: { name: 'Les Epavistes Pro', address: MAILBOX },
-    to: String(lead.email).trim(),
-    ...buildReply(lead),
-    // Not visible to the reader: stops out-of-office robots from answering back.
-    headers: { 'Auto-Submitted': 'auto-generated' },
-  });
+/**
+ * Hand the reply to Resend, which sends it two to four minutes later.
+ * Returns true only when Resend accepted it. Never throws: a lead must always
+ * reach the team, whatever happens to the reply.
+ */
+export async function scheduleReply(resend: Resend | null, lead: LeadFormData): Promise<boolean> {
+  const to = String(lead.email ?? '').trim().toLowerCase();
+  if (!resend || !claim(to)) return false;
+  try {
+    const { error } = await resend.emails.send(
+      {
+        from: 'Les Epavistes Pro <contact@lesepavistespro.fr>',
+        to,
+        bcc: MAILBOX,
+        replyTo: MAILBOX,
+        ...buildReply(lead),
+        scheduledAt: new Date(Date.now() + (120 + Math.random() * 120) * 1000).toISOString(),
+        // Not visible to the reader: stops out-of-office robots from answering back.
+        headers: { 'Auto-Submitted': 'auto-generated' },
+      },
+      // Same address within 24 h, even on another server: refused by Resend.
+      { idempotencyKey: `reply-${createHash('sha256').update(to).digest('hex').slice(0, 32)}` },
+    );
+    if (!error) return true;
+    console.error('❌ Réponse client refusée:', error.message);
+  } catch (e) {
+    console.error('❌ Réponse client non envoyée:', e instanceof Error ? e.message : e);
+  }
+  sentTo.delete(to);
+  return false;
 }
